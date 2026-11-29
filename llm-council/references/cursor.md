@@ -2,9 +2,9 @@
 
 ## Discovery and dispatch
 
-Select `council-advisor`, `council-reviewer`, and `council-chair` when available. Send the full relevant [assignment](subagents.md#dispatch-templates-and-records) in each invocation; the role files alone do not contain the five lenses or verdict structure. If custom roles are unavailable, use a suitable fresh general subagent with the full assignment and the same boundaries. Do not substitute a specialized code-search worker for decision analysis.
+Select registered `council-advisor`, `council-reviewer`, and `council-chair`. Send the full relevant [assignment](subagents.md#dispatch-templates-and-records) in each invocation; the role files alone do not contain the five lenses or verdict structure. If any of the three custom roles is missing or unregistered, stop and report the setup gap rather than falling back to an unrestricted generic subagent or code-search worker.
 
-**Important scope distinction:** Cursor loads personal subagents from `~/.cursor/agents/` in the **Cursor desktop editor** and on self-hosted workers, but the **Cursor CLI and hosted Cloud Agents do not read `~/.cursor/agents/`**. For CLI or Cloud Agent runs, install the three role files inside the project's `.cursor/agents/` folder. [Cursor subagent file locations](https://cursor.com/docs/subagents#file-locations)
+**Important scope distinction:** Cursor loads personal subagents from `~/.cursor/agents/` in the **Cursor editor** and on self-hosted workers, but the **Cursor CLI and hosted Cloud Agents do not read `~/.cursor/agents/`**. For CLI or Cloud Agent runs, install the three role files inside the project's `.cursor/agents/` folder. [Cursor subagent file locations](https://cursor.com/docs/subagents#file-locations)
 
 ## Fresh context
 

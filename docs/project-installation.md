@@ -2,15 +2,13 @@
 
 Choose **personal installation** ("for all my projects") when you want the council available in every folder you open on your computer. Choose **project-only installation** when you want the council limited to one repository, or shared with teammates through Git.
 
-## Portable skill (any Agent Skills app)
+## Required project paths (7 supported harnesses)
 
-Copy the complete `llm-council/` folder into `.agents/skills/llm-council/` inside your project root (or your app's native project skills folder, such as `.claude/skills/llm-council/`, `.grok/skills/llm-council/`, `.opencode/skills/llm-council/`, or `.devin/skills/llm-council/`).
+A full isolated blind-review council requires **both** the shared `llm-council/` skill folder **and** the three native role files (`council-advisor`, `council-reviewer`, `council-chair`, or `council_*` in Codex) for your harness. All supported harnesses fail closed if any of the three roles is missing rather than silently falling back to an unrestricted generic worker.
 
-## Optional native sub-agent project paths (7 verified harnesses)
+All paths below are relative to the **target project root**.
 
-Because custom sub-agent file formats and discovery directories are harness-specific, this repository bundles native `council-advisor`, `council-reviewer`, and `council-chair` definitions only for the seven verified harnesses below. All paths are relative to the **target project root**.
-
-| Harness | Project skill destination | Project agent destination | Source role files in bundle |
+| Supported harness | Project skill destination | Project agent destination (required) | Source role files in bundle |
 | --- | --- | --- | --- |
 | Claude Code (including Claude Desktop Code tab) | `.claude/skills/llm-council/` | `.claude/agents/` | `claude-llm-council/claude-subagents/*.md` |
 | Codex (including ChatGPT Desktop Codex) | `.agents/skills/llm-council/` | `.codex/agents/` | `codex-llm-council/codex-subagents/*.toml` |
@@ -33,7 +31,7 @@ cp -n droid-llm-council/droid-subagents/*.md "$council_project/.factory/droids/"
 
 `-n` skips existing files so you do not overwrite local edits; back up and replace older copies deliberately when updating.
 
-Start your app in the target project and confirm it discovers both the `llm-council` skill and (where bundled) all three council roles. Remember that personal copies in your home directory can still load alongside project files, and precedence varies by app (for example, Claude Code gives personal skills higher priority than project skills while project agents override personal agents; Command Code gives personal agents higher priority than project agents).
+Start your harness in the target project and confirm it discovers both the `llm-council` skill and all three required council roles. Remember that personal copies in your home directory can still load alongside project files, and precedence varies by harness (for example, Claude Code gives personal skills higher priority than project skills while project agents override personal agents; Command Code gives personal agents higher priority than project agents).
 
 ## Official references (checked 2026-11-29)
 

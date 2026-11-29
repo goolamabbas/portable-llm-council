@@ -4,34 +4,43 @@
 
 Ask one AI "How much of a discount should I offer to win this client?" and it will happily calculate 10% off your margin without ever asking whether price is the real problem.
 
-**Portable LLM Council** runs your consequential decision through **five independent AI advisors**, **five blind peer reviews** (with rotated reading order to cancel position bias), and **one separate chair** that weighs the arguments and recommends a concrete next step. Built on the open [Agent Skills](https://agentskills.io/) standard (`SKILL.md`), it works with **one AI subscription and one model** across compatible AI apps — from point-and-click ZIP upload to any desktop, TUI, or CLI agent with local file access.
+**Portable LLM Council** runs your consequential decision through **five independent AI advisors**, **five blind peer reviews** (with rotated reading order to cancel position bias), and **one separate chair** that weighs the arguments and recommends a concrete next step. It works with **one AI subscription and one model**, pairing one shared [Agent Skill](https://agentskills.io/) (`SKILL.md`) with three isolated native sub-agent roles (`council-advisor`, `council-reviewer`, `council-chair`) so reviewers cannot peek at files, memory, or who wrote each answer.
+
+## Where the full isolated council works
+
+Because custom sub-agent file formats, isolation settings, and discovery directories are harness-specific, this package enforces **fail-closed isolation** across **seven verified harnesses** (if the three council roles are missing or unregistered, the coordinator stops and reports the setup gap rather than silently falling back to an unrestricted generic worker):
+
+- **Claude Code** (including Claude Desktop's **Code** tab)
+- **Codex** (including **ChatGPT Desktop Codex**, Codex CLI, and IDE extension)
+- **OpenCode 2.x** (desktop, TUI, and CLI)
+- **Droid** (Factory, desktop and CLI)
+- **Cursor** (editor and CLI)
+- **Command Code** (CLI; Desktop beta does not yet include `/agents`)
+- **Grok Build**
+
+Additional harnesses may be added in future releases once their sub-agent schemas, isolation controls, and file locations are verified.
 
 ## Install in two minutes
 
-### 1. Point-and-click ZIP upload (GUI apps, including Free plans)
+### 1. Local file install (1-line prompt) — full isolated blind council
 
-For **Claude** (Web, Desktop, or Cowork — including Free plans) or any GUI app that accepts single-skill ZIP uploads:
-
-1. Download [`llm-council.zip`](https://github.com/goolamabbas/portable-llm-council/releases/latest/download/llm-council.zip) (checksums in [`SHA256SUMS`](https://github.com/goolamabbas/portable-llm-council/releases/latest/download/SHA256SUMS)).
-2. In Claude, open **Settings -> Capabilities** and turn on **Create and edit files** (called **Code execution and file creation** on some accounts).
-3. Go to **Customize -> Skills -> + Create skill -> Upload a skill** and upload `llm-council.zip`, then toggle **llm-council** on.
-
-Because single-chat surfaces without custom sub-agents cannot run isolated hidden reviewers, the skill never fakes blind review: it explains that honestly and offers an opt-in, clearly labeled **5-lens single-chat stress test** instead. Uploading on claude.ai also syncs the skill into Claude Code (v2.1.273+).
-
-### 2. Any app or agent with local file access (1-line prompt)
-
-Paste this one line into **OpenCode**, **Command Code**, **Claude Code**, **Codex**, **ChatGPT Desktop**, **Cursor**, **Droid**, **Windsurf**, or any other Agent Skills app across desktop, TUI, or CLI:
+Paste this one line into **Claude Code**, **Codex / ChatGPT Desktop**, **OpenCode 2.x**, **Droid**, **Cursor**, **Command Code**, or **Grok Build**:
 
 ```text
 Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/main/install.md and install llm-council and its three sub-agents for all my projects.
 ```
 
-Your assistant downloads the verified release archive from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/latest), checks its SHA-256 hash against `SHA256SUMS`, backs up any older copy, installs the portable `llm-council` skill (plus the three matching native sub-agent roles when your app is one of the seven harnesses with bundled profiles below), and checks discovery. Say **"for this project only"** instead of **"for all my projects"** if you only want it inside one folder.
+Your assistant downloads the verified release bundle from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/latest), checks its SHA-256 hash against `SHA256SUMS`, backs up any older copy, installs the shared `llm-council` skill plus the three required isolated role files for your harness, and checks discovery. Say **"for this project only"** instead of **"for all my projects"** if you only want it inside one folder.
 
-## Portable skill vs. optional native sub-agents
+### 2. Point-and-click ZIP upload (Claude Web, Desktop, or Cowork — including Free plans)
 
-- **Portable core skill (`llm-council/`):** Follows the open Agent Skills standard (`SKILL.md` + `references/subagents.md`). Works in any compatible app.
-- **Optional bundled native sub-agent roles (7 verified harnesses):** Custom sub-agent file formats and discovery directories are harness-specific, so this repository ships pre-tuned `council-advisor`, `council-reviewer`, and `council-chair` files only for the seven harnesses whose exact schemas and locations we have verified (listed below). Other Agent Skills apps with generic sub-agent delegation can still run the full council directly from `references/subagents.md` without guessing unverified role directories; single-chat surfaces use the opt-in labeled 5-lens fallback.
+If you use **Claude** (Web, Desktop Chat, or Cowork, including Free plans) without local sub-agent role files:
+
+1. Download [`llm-council.zip`](https://github.com/goolamabbas/portable-llm-council/releases/latest/download/llm-council.zip) (checksums in [`SHA256SUMS`](https://github.com/goolamabbas/portable-llm-council/releases/latest/download/SHA256SUMS)).
+2. Open **Settings -> Capabilities** and turn on **Create and edit files** (called **Code execution and file creation** on some accounts).
+3. Go to **Customize -> Skills -> + Create skill -> Upload a skill**, upload `llm-council.zip`, and toggle **llm-council** on.
+
+Because single-chat surfaces cannot run the three isolated sub-agent role files, the skill never fakes blind review: it explains that plainly and offers an opt-in, clearly labeled **5-lens single-chat stress test (not a blind council)** instead. Uploading on claude.ai also syncs the skill into Claude Code (v2.1.273+); you still install the three role files in `~/.claude/agents/` for isolated blind review in Claude Code.
 
 ## How the council works
 
@@ -51,11 +60,11 @@ Each advisor receives the exact same decision brief and examines it through one 
 
 See [when to use the council and example prompts](docs/when-to-use.md) and the [ClearFold Laundry worked example](examples/commercial-laundry/) (two full observed runs in Claude Code and Droid).
 
-## Optional native sub-agent profiles (7 verified harnesses)
+## Supported harness installation paths
 
-Install **one shared skill** (`llm-council/`) plus **three optional native role files** (advisor, reviewer, chair) if you use one of the harnesses below. See [project-only installation](docs/project-installation.md) for per-project directory mappings.
+Install **both** the shared skill (`llm-council/`) **and** the three required native role files (advisor, reviewer, chair) for your harness. See [project-only installation](docs/project-installation.md) for per-project directory mappings.
 
-| Harness | Personal skill directory | Personal agent directory | Execution notes |
+| Supported harness | Personal skill directory | Personal agent directory (required) | Execution notes |
 | --- | --- | --- | --- |
 | **Claude Code** (including Claude Desktop Code tab) | `~/.claude/skills/llm-council/` (or symlink to `~/.agents/skills/llm-council/`) | `~/.claude/agents/` | [Claude notes](llm-council/references/claude-code.md) |
 | **Codex** (including ChatGPT Desktop Codex) | `~/.agents/skills/llm-council/` | `~/.codex/agents/` | [Codex notes](llm-council/references/codex.md) |
@@ -80,14 +89,14 @@ if available. Do not run a council yet.
 
 Download `portable-llm-council-bundle.zip` and `SHA256SUMS` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/latest), verify the checksum (`shasum -a 256 -c SHA256SUMS`), unzip it, and `cd portable-llm-council`:
 
-**1. Shared portable skill (standard `~/.agents/skills/` location read by Codex, OpenCode, Droid, Cursor, Command Code, Grok Build, Windsurf / Devin Local, and other Agent Skills tools):**
+**1. Shared skill (for Codex, OpenCode 2.x, Droid, Cursor, Command Code, Grok Build):**
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
 cp -R -n llm-council "$HOME/.agents/skills/"
 ```
 
-**2. Optional native sub-agents (run only the block for your harness, if listed):**
+**2. Required isolated sub-agent roles (run the block for your harness):**
 
 ```bash
 # Claude Code (including Claude Desktop Code tab)
@@ -126,8 +135,8 @@ cp -n grok-llm-council/grok-subagents/*.md "$HOME/.grok/agents/"
 
 ## Package layout & maintenance
 
-- `llm-council/`: the portable Agent Skill (`SKILL.md`), shared assignments (`references/subagents.md`), optional app execution notes (`references/*.md`), and Codex UI metadata (`agents/openai.yaml`).
-- `*-llm-council/*-subagents/`: optional native role definitions for the seven verified harnesses (21 files total).
+- `llm-council/`: the shared Agent Skill (`SKILL.md`), shared assignments (`references/subagents.md`), harness execution notes (`references/*.md`), and Codex UI metadata (`agents/openai.yaml`).
+- `*-llm-council/*-subagents/`: required isolated native role definitions for the seven supported harnesses (21 files total).
 - `install.md`: assistant-led verified installation guide.
 - `scripts/package-release.py`: deterministic builder for `dist/llm-council.zip`, `dist/portable-llm-council-bundle.zip`, and `dist/SHA256SUMS`.
 - `site/`: static GitHub Pages builder (`node site/build.mjs`, zero npm packages required; see [website maintenance](site/README.md)).

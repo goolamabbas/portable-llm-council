@@ -376,7 +376,7 @@ write(
   'skill/index.html',
   pageChrome({
     title: 'Skill & roles',
-    description: 'Read the portable llm-council SKILL.md instructions, shared subagent assignments, and optional harness execution notes.',
+    description: 'Read the llm-council SKILL.md instructions, shared subagent assignments, and fail-closed harness execution notes.',
     canonicalPath: '/skill/',
     depth: 1,
     activeNav: '',
@@ -384,9 +384,9 @@ write(
     breadcrumbLabel: 'Back to overview',
     eyebrow: 'Source methodology',
     heading: 'The llm-council skill & roles',
-    lead: 'One portable Agent Skill (SKILL.md) defines the council method for any compatible app. Optional native role files (advisor, reviewer, chair) add pre-tuned isolated sub-agent profiles for seven verified harnesses.',
+    lead: 'One shared Agent Skill (SKILL.md) defines the council method, paired with three required isolated role files (advisor, reviewer, chair) verified across seven harnesses. All seven harnesses fail closed if any role is missing.',
     bodyHtml:
-      `<p>Inspect the exact skill instructions below or open the shared assignment contract and optional harness notes:</p>${skillCards}` +
+      `<p>Inspect the exact skill instructions below or open the shared assignment contract and harness execution notes:</p>${skillCards}` +
       renderMarkdown(read('llm-council/SKILL.md').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '').replace(/^#\s+.*\n+/, ''), {
         linkTransform: refLinkTransform,
         idPrefix: 'skill',
