@@ -6,7 +6,7 @@ This package installs plain Markdown and TOML instruction files only. It does no
 
 ## 1. Check the minimum harness requirement and scope
 
-Portable LLM Council has a clear minimum requirement: a harness and surface that can load **both** the shared `llm-council` skill **and** the three isolated native sub-agent roles (`council-advisor`, `council-reviewer`, `council-chair`, or `council_*` in Codex). All supported harnesses fail closed when any role is missing rather than silently falling back to an unrestricted generic sub-agent, and single-chat surfaces are not supported.
+Portable LLM Council has a clear minimum requirement: a harness and surface that can load **both** the shared `llm-council` skill **and** the three isolated native sub-agent roles (`council-advisor`, `council-reviewer`, `council-chair`, or `council_*` in Codex). If any role is missing or unregistered, stop and report what is missing rather than quietly falling back to an unrestricted generic sub-agent, and do not install on unsupported single-chat surfaces.
 
 1. Identify the active harness from the current runtime (not the model name):
    - **Supported harnesses (7 verified):**

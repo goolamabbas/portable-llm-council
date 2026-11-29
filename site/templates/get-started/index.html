@@ -49,7 +49,7 @@
           <article class="card">
             <span class="pill">Supported · 7 verified harnesses</span>
             <h3>Isolated sub-agent harnesses</h3>
-            <p>All seven below load the shared skill plus three locked-down worker roles and <strong>fail closed</strong> if any role is missing:</p>
+            <p>All seven below load the shared skill plus three locked-down worker roles, and stop with a clear message if any role is missing:</p>
             <ul>
               <li><strong>OpenCode 2.x</strong> &amp; <strong>Command Code</strong>: run the full blind council worldwide (including in emerging markets) on the best open-source, open-weight, or paid models you can afford</li>
               <li><strong>Claude Code</strong> (including Claude Desktop’s <strong>Code</strong> tab)</li>
@@ -68,8 +68,8 @@
         </div>
 
         <div class="callout" style="margin-top:20px">
-          <h3>Why fail-closed isolation matters</h3>
-          <p>Custom sub-agent schemas, tool lockouts, and file locations are harness-specific. Every supported harness here requires registered <code>council-advisor</code>, <code>council-reviewer</code>, and <code>council-chair</code> roles (<code>council_*</code> in Codex). If any role is missing or unregistered, the coordinator stops and reports the gap instead of silently falling back to an unrestricted generic worker.</p>
+          <h3>Why all three role files are required</h3>
+          <p>Custom sub-agent schemas, tool lockouts, and file locations are harness-specific. Every supported harness here requires registered <code>council-advisor</code>, <code>council-reviewer</code>, and <code>council-chair</code> roles (<code>council_*</code> in Codex). If any role is missing or unregistered, your assistant stops and tells you what is missing instead of quietly falling back to an unrestricted worker.</p>
           <p>Additional harnesses may be added in future releases once their sub-agent schemas, isolation controls, and file locations are verified.</p>
         </div>
       </section>

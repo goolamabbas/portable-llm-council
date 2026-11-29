@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4 — 2026-11-29
+
+- Replace terse security jargon ("fails closed") with plain English across the guide, `README.md`, `install.md`, `docs/project-installation.md`, `llm-council/SKILL.md`, `llm-council/references/subagents.md`, `llm-council/references/commandcode.md`, and `AGENTS.md`, keeping the exact stop-and-report behavior when any role file is missing.
+
 ## 0.4.3 — 2026-11-29
 
 - State the minimum harness requirement explicitly across the skill, adapters, `install.md`, `README.md`, `AGENTS.md`, and the website: a full isolated blind-review council requires a supported sub-agent harness with both `llm-council` and its three isolated role files installed.
