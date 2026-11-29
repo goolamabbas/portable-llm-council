@@ -4,14 +4,16 @@
 
 Ask one AI "How much of a discount should I offer to win this client?" and it will happily calculate 10% off your margin without ever asking whether price is the real problem.
 
-**Portable LLM Council** runs your consequential decision through **five independent AI advisors**, **five blind peer reviews** (with rotated reading order to cancel position bias), and **one separate chair** that weighs the arguments and recommends a concrete next step. It works with **one AI subscription or API key and one model**, pairing one shared [Agent Skill](https://agentskills.io/) (`SKILL.md`) with three isolated native sub-agent roles (`council-advisor`, `council-reviewer`, `council-chair`) so reviewers cannot peek at files, memory, or who wrote each answer.
+**Portable LLM Council** runs your consequential decision through **five independent AI advisors**, **five blind peer reviews** (with rotated reading order to cancel position bias), and **one separate chair** that weighs the arguments and recommends a concrete next step. It pairs one shared [Agent Skill](https://agentskills.io/) (`SKILL.md`) with three isolated native sub-agent roles (`council-advisor`, `council-reviewer`, `council-chair`) so reviewers cannot peek at files, memory, or who wrote each answer.
+
+**Why "portable"?** You are not locked into one AI vendor, app, or price tier. With **OpenCode 2.x** and **Command Code**, low-cost plans unlock capable open-source and open-weight models so readers everywhere (including in emerging markets) are not priced out of rigorous decision review. And if you use more than one AI app across **Claude Code**, **Codex / ChatGPT Desktop**, **Droid**, **Cursor**, or **Grok Build**, you can run the exact same council on different models and see how model choice changes the verdict.
 
 ## Minimum harness requirement & supported harnesses
 
 True blind peer review has a clear minimum requirement: a harness and surface that can load **both** the shared `llm-council` skill **and** three isolated native sub-agent role files, launching 11 separate blank-slate workers.
 
 - **7 verified harnesses:**
-  - **OpenCode 2.x** (desktop, TUI, and CLI) and **Command Code** (CLI; Desktop beta does not yet include `/agents`) — making the full isolated council accessible worldwide, including for emerging-market users running the best open-source or open-weight models they can afford
+  - **OpenCode 2.x** (desktop, TUI, and CLI) and **Command Code** (CLI; Desktop beta does not yet include `/agents`): low-cost plans unlock capable open-source and open-weight models globally, including for emerging-market users
   - **Claude Code** (including Claude Desktop's **Code** tab)
   - **Codex** (including **ChatGPT Desktop Codex**, Codex CLI, and IDE extension)
   - **Droid** (Factory, desktop and CLI)

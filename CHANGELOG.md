@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.5 — 2026-11-29
+
+- Explain **why "portable"** directly in the homepage hero and `README.md` (and document both goals in `AGENTS.md`): low-cost plans on **OpenCode 2.x** and **Command Code** unlock capable open-source and open-weight models so readers everywhere (including in emerging markets) are not priced out, while multi-subscription users can run the exact same council across different apps and models to see how model choice changes the verdict.
+
 ## 0.4.4 — 2026-11-29
 
 - Replace terse security jargon ("fails closed") with plain English across the guide, `README.md`, `install.md`, `docs/project-installation.md`, `llm-council/SKILL.md`, `llm-council/references/subagents.md`, `llm-council/references/commandcode.md`, and `AGENTS.md`, keeping the exact stop-and-report behavior when any role file is missing.
