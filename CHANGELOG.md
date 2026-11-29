@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.6 — 2026-11-29
+
+- Refine the "Why portable?" copy in the homepage hero, `README.md`, and `AGENTS.md` so all seven harnesses are listed together rather than split into two buckets, making clear that model comparison works both by switching models inside multi-model harnesses (like OpenCode 2.x, Command Code, Droid, and Cursor) and by running across multiple subscriptions.
+
 ## 0.4.5 — 2026-11-29
 
 - Explain **why "portable"** directly in the homepage hero and `README.md` (and document both goals in `AGENTS.md`): low-cost plans on **OpenCode 2.x** and **Command Code** unlock capable open-source and open-weight models so readers everywhere (including in emerging markets) are not priced out, while multi-subscription users can run the exact same council across different apps and models to see how model choice changes the verdict.
