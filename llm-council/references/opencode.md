@@ -1,12 +1,12 @@
 # OpenCode 2.x execution notes
 
-Check `opencode --version` on the executing host (or check your OpenCode Desktop version). This adapter requires OpenCode major version 2.
+Check `opencode --version` on the executing host (or check your app version). This adapter requires OpenCode major version 2.
 
 ## Installation and discovery
 
-Install the shared skill once in `~/.agents/skills/llm-council/` (or `~/.config/opencode/skills/llm-council/`) and the three Markdown role files in OpenCode's `agents/` folder (normally `~/.config/opencode/agents/`). Both **OpenCode Desktop** and the **OpenCode CLI** read these locations when running locally. For project scope, use `.agents/skills/llm-council/` (or `.opencode/skills/llm-council/`) and `.opencode/agents/`.
+Install the shared skill once in `~/.agents/skills/llm-council/` (or `~/.config/opencode/skills/llm-council/`) and the three Markdown role files in OpenCode's `agents/` folder (normally `~/.config/opencode/agents/`). OpenCode reads these same local paths across desktop, TUI, and CLI sessions. For project scope, use `.agents/skills/llm-council/` (or `.opencode/skills/llm-council/`) and `.opencode/agents/`.
 
-Run `opencode debug agents` in the target project (or inspect available agents in OpenCode Desktop) to verify that `council-advisor`, `council-reviewer`, and `council-chair` resolve as subagents. Check skill discovery in a fresh session. If the client connects to a remote OpenCode server, verify the skill and role files on that server.
+Run `opencode debug agents` in the target project (or inspect available agents in the app) to verify that `council-advisor`, `council-reviewer`, and `council-chair` resolve as subagents. Check skill discovery in a fresh session. If the client connects to a remote OpenCode server, verify the skill and role files on that server.
 
 ## Workers and permissions
 
@@ -18,4 +18,4 @@ Use the active V2 `subagent` tool. Launch a fresh child for each slot, select it
 
 Collect all five advisor answers before dispatching the five fresh reviewers. Collect all five reviews before dispatching the separate chair. If capacity is limited, use independent batches. For a missing result, use recovery supported by the active harness and the shared skill's incomplete-run rules. Keep capture status and remaining uncertainties in the transcript.
 
-Sources checked 2026-11-29: [OpenCode 2.x agents](https://opencode.ai/v2/docs/agents), [OpenCode 2.x skills](https://opencode.ai/v2/docs/skills), and [OpenCode Desktop & CLI](https://opencode.ai/v2/docs).
+Sources checked 2026-11-29: [OpenCode 2.x agents](https://opencode.ai/v2/docs/agents), [OpenCode 2.x skills](https://opencode.ai/v2/docs/skills), and [OpenCode 2.x docs](https://opencode.ai/v2/docs).

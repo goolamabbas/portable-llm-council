@@ -359,11 +359,11 @@ const refLinkTransform = href => {
 
 const adapterList = [
   ['subagents', 'Shared assignments & dispatch templates', 'references/subagents.md'],
-  ['claude-code', 'Claude Code & Claude Desktop (Code)', 'references/claude-code.md'],
+  ['claude-code', 'Claude Code', 'references/claude-code.md'],
   ['codex', 'Codex & ChatGPT Desktop', 'references/codex.md'],
-  ['opencode', 'OpenCode 2.x (Desktop & CLI)', 'references/opencode.md'],
-  ['factory-droid', 'Factory Desktop & Droid CLI', 'references/factory-droid.md'],
-  ['cursor', 'Cursor (Editor & CLI)', 'references/cursor.md'],
+  ['opencode', 'OpenCode 2.x', 'references/opencode.md'],
+  ['factory-droid', 'Droid (Factory)', 'references/factory-droid.md'],
+  ['cursor', 'Cursor', 'references/cursor.md'],
   ['commandcode', 'Command Code', 'references/commandcode.md'],
   ['grok-build', 'Grok Build', 'references/grok-build.md'],
 ];
@@ -376,7 +376,7 @@ write(
   'skill/index.html',
   pageChrome({
     title: 'Skill & roles',
-    description: 'Read the full llm-council SKILL.md instructions, shared subagent assignments, and per-app execution notes.',
+    description: 'Read the portable llm-council SKILL.md instructions, shared subagent assignments, and optional harness execution notes.',
     canonicalPath: '/skill/',
     depth: 1,
     activeNav: '',
@@ -384,9 +384,9 @@ write(
     breadcrumbLabel: 'Back to overview',
     eyebrow: 'Source methodology',
     heading: 'The llm-council skill & roles',
-    lead: 'One portable skill defines the three-round method. Each supported AI app adds three tiny role files (advisor, reviewer, chair) so workers stay isolated.',
+    lead: 'One portable Agent Skill (SKILL.md) defines the council method for any compatible app. Optional native role files (advisor, reviewer, chair) add pre-tuned isolated sub-agent profiles for seven verified harnesses.',
     bodyHtml:
-      `<p>Inspect the exact instructions below or jump directly to the shared assignment contract and app-specific notes:</p>${skillCards}` +
+      `<p>Inspect the exact skill instructions below or open the shared assignment contract and optional harness notes:</p>${skillCards}` +
       renderMarkdown(read('llm-council/SKILL.md').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '').replace(/^#\s+.*\n+/, ''), {
         linkTransform: refLinkTransform,
         idPrefix: 'skill',
