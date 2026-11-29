@@ -14,7 +14,7 @@ The coordinator loads the shared skill. The role filenames supply agent IDs and 
 
 ## Dispatch and completion
 
-Use the active V2 `subagent` tool. Launch a fresh child for each slot, select its named role, and send its complete [assignment and input packet](subagents.md#dispatch-templates-and-records). Keep the mapping and other reviews out of reviewer inputs. Children run in the background. When a child goes idle, the parent receives a report. Match each report to its slot and collect the final answer. An idle event or progress message alone is insufficient.
+Use the active V2 `subagent` tool. Launch a fresh child for each slot, select its registered named role (`council-advisor`, `council-reviewer`, or `council-chair`), and send its complete [assignment and input packet](subagents.md#dispatch-templates-and-records). If any of the three roles is missing or unregistered, stop and report the setup gap rather than falling back to a built-in generic subagent. Keep the mapping and other reviews out of reviewer inputs. Children run in the background. When a child goes idle, the parent receives a report. Match each report to its slot and collect the final answer. An idle event or progress message alone is insufficient.
 
 Collect all five advisor answers before dispatching the five fresh reviewers. Collect all five reviews before dispatching the separate chair. If capacity is limited, use independent batches. For a missing result, use recovery supported by the active harness and the shared skill's incomplete-run rules. Keep capture status and remaining uncertainties in the transcript.
 

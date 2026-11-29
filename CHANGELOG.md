@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2 — 2026-11-29
+
+- Enforce fail-closed sub-agent isolation across all seven supported harnesses (`claude-code.md`, `codex.md`, `cursor.md`, `opencode.md`, `grok-build.md`, matching `factory-droid.md` and `commandcode.md`, plus `SKILL.md` and `subagents.md`): if the three isolated council roles are missing or unregistered, stop and report the setup gap rather than silently falling back to an unrestricted generic sub-agent.
+- Make unmistakable across the guide, `README.md`, `install.md`, `docs/project-installation.md`, and `AGENTS.md` which seven harnesses currently support the full isolated blind-review council (skill + required native sub-agents), while keeping the optional Claude ZIP upload path transparent as a labeled opt-in single-chat stress test.
+
 ## 0.4.1 — 2026-11-29
 
 - Reorder installation around two universal methods (point-and-click ZIP upload and local file access) instead of a closed app list, and clearly separate the open Agent Skills core (`SKILL.md`) from the seven optional bundled native sub-agent packs whose exact directories and schemas are verified.

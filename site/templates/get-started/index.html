@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Install Portable LLM Council in two minutes via point-and-click ZIP upload or a one-line prompt in any Agent Skills app with local file access.">
+  <meta name="description" content="Install Portable LLM Council and its three required isolated sub-agent roles in two minutes across seven supported harnesses, or upload the verified ZIP in Claude.">
   <title>Get started · Portable LLM Council</title>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/site.js" defer></script>
@@ -11,7 +11,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Get started · Portable LLM Council">
-  <meta property="og:description" content="Install Portable LLM Council in two minutes via point-and-click ZIP upload or a one-line prompt in any Agent Skills app with local file access.">
+  <meta property="og:description" content="Install Portable LLM Council and its three required isolated sub-agent roles in two minutes across seven supported harnesses, or upload the verified ZIP in Claude.">
   <meta property="og:url" content="https://goolamabbas.github.io/portable-llm-council/get-started/">
   <meta property="og:image" content="https://goolamabbas.github.io/portable-llm-council/assets/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -39,57 +39,45 @@
         <p class="breadcrumb"><a href="../">← Back to overview</a></p>
         <div class="eyebrow">Get started</div>
         <h1>Set up in two minutes.<br>Bring a real decision.</h1>
-        <p class="lead"><code>llm-council</code> follows the open <a href="https://agentskills.io/" target="_blank" rel="noopener noreferrer">Agent Skills <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a> standard (<code>SKILL.md</code>). Pick whichever install method fits your AI app.</p>
+        <p class="lead">True blind peer review requires <strong>both</strong> the shared <code>llm-council</code> skill <strong>and</strong> three isolated native role files so reviewers cannot peek at tools, memory, or earlier runs.</p>
       </section>
 
       <section class="step" id="choose-session">
         <div class="eyebrow">Step 1 · Choose your install method</div>
-        <h2>Two ways to install</h2>
+        <h2>Full isolated council vs. single-chat ZIP upload</h2>
         <div class="two">
           <article class="card">
-            <span class="pill">Method 1 · GUI upload · Works on Free plans</span>
-            <h3>Point-and-click ZIP upload</h3>
-            <p>Best for <strong>Claude</strong> (Web, Desktop, or Cowork, including Free plans) or any GUI app that accepts single-skill ZIP uploads.</p>
-            <p>Download one verified ZIP, upload it in settings, and toggle it on — zero files or folders to manage.</p>
-            <p><a href="#claude-zip">Follow the 4-step ZIP upload ↓</a></p>
+            <span class="pill">Recommended · Full isolated blind council</span>
+            <h3>Local file install (1-line prompt)</h3>
+            <p>Installs the shared skill plus the three required isolated sub-agent roles across our <strong>7 verified harnesses</strong> (desktop, TUI, and CLI):</p>
+            <ul>
+              <li><strong>Claude Code</strong> (including Claude Desktop’s <strong>Code</strong> tab)</li>
+              <li><strong>Codex</strong> (including <strong>ChatGPT Desktop Codex</strong>)</li>
+              <li><strong>OpenCode 2.x</strong> · <strong>Droid</strong> · <strong>Cursor</strong> · <strong>Command Code</strong> · <strong>Grok Build</strong></li>
+            </ul>
+            <p><a href="#install-prompt">Copy the 1-line install prompt ↓</a></p>
           </article>
 
           <article class="card">
-            <span class="pill">Method 2 · 1-line prompt · Local files</span>
-            <h3>Any app or agent with local file access</h3>
-            <p>Best for <strong>OpenCode</strong>, <strong>Command Code</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>ChatGPT Desktop</strong>, <strong>Cursor</strong>, <strong>Droid</strong>, <strong>Windsurf</strong>, or any other Agent Skills app across desktop, TUI, or CLI.</p>
-            <p>Paste one prompt so your app downloads the verified release, checks SHA-256, and installs cleanly.</p>
-            <p><a href="#install-prompt">Copy the 1-line install prompt ↓</a></p>
+            <span class="pill">Works on Free plans · Single-chat substitute</span>
+            <h3>Point-and-click ZIP upload</h3>
+            <p>For <strong>Claude</strong> (Web, Desktop Chat, or Cowork, including Free plans) where local sub-agent role files are not loaded.</p>
+            <p>The skill never fakes blind review: it tells you honestly and offers an opt-in, clearly labeled <strong>5-lens single-chat stress test</strong> instead (and syncs the skill into Claude Code v2.1.273+).</p>
+            <p><a href="#claude-zip">Follow the 4-step ZIP upload ↓</a></p>
           </article>
         </div>
 
         <div class="callout" style="margin-top:20px">
-          <h3>Portable core skill vs. optional native sub-agents</h3>
-          <p>The portable <code>llm-council</code> skill works in any compatible Agent Skills app. Running true 11-worker <strong>blind peer review</strong> requires an app that can launch separate fresh sub-agents so reviewers cannot see who wrote each answer:</p>
-          <ul>
-            <li><strong>Apps with bundled native role profiles (7 verified harnesses):</strong> Because custom sub-agent file formats and folders are harness-specific, this repo bundles verified <code>council-advisor</code>, <code>council-reviewer</code>, and <code>council-chair</code> files for <strong>Claude Code</strong>, <strong>Codex / ChatGPT Desktop</strong>, <strong>OpenCode 2.x</strong>, <strong>Droid</strong>, <strong>Cursor</strong>, <strong>Command Code</strong>, and <strong>Grok Build</strong>.</li>
-            <li><strong>Other Agent Skills apps with local file access:</strong> Install the portable skill cleanly; if your app can spawn fresh generic sub-agents, it runs the council directly from <code>references/subagents.md</code> without guessing unverified role paths.</li>
-            <li><strong>Single-chat surfaces without custom sub-agents</strong> (such as Claude Web, Desktop Chat, or Cowork): The skill never fakes blind review in one context window. It tells you honestly and offers an opt-in, clearly labeled <strong>5-lens single-chat stress test</strong> instead (and uploading on claude.ai automatically syncs the skill into Claude Code v2.1.273+).</li>
-          </ul>
+          <h3>Why the three role files are required (fail-closed isolation)</h3>
+          <p>Custom sub-agent schemas, tool lockouts, and file locations are harness-specific. Every supported harness here is configured to <strong>fail closed</strong>: if <code>council-advisor</code>, <code>council-reviewer</code>, or <code>council-chair</code> (<code>council_*</code> in Codex) are missing or unregistered, the coordinator stops and reports the setup gap rather than silently falling back to an unrestricted generic worker.</p>
+          <p>Additional harnesses may be added in future releases once their exact sub-agent schemas and directory locations are verified.</p>
         </div>
       </section>
 
-      <section class="step" id="claude-zip">
-        <div class="eyebrow">Step 2A · Method 1</div>
-        <h2>Point-and-click ZIP upload</h2>
-        <p>Use this path in <strong>Claude</strong> (Web, Desktop, or Cowork, including Free plans) or any GUI app that accepts a single-skill ZIP file:</p>
-        <ol>
-          <li>Download <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/llm-council.zip">llm-council.zip ↓</a> (optional: <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/SHA256SUMS">SHA256SUMS ↓</a> or the <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/portable-llm-council-bundle.zip">full bundle with optional native roles ↓</a>).</li>
-          <li>In Claude, open <strong>Settings → Capabilities</strong> and turn on <strong>Create and edit files</strong> (labeled <strong>Code execution and file creation</strong> on some accounts).</li>
-          <li>Go to <strong>Customize → Skills</strong>, click <strong>+ → + Create skill → Upload a skill</strong>, and select <code>llm-council.zip</code>.</li>
-          <li>Toggle <strong>llm-council</strong> on.</li>
-        </ol>
-      </section>
-
       <section class="step" id="install-prompt">
-        <div class="eyebrow">Step 2B · Method 2</div>
-        <h2>Any app or agent with local file access (1-line prompt)</h2>
-        <p>Open <strong>OpenCode</strong>, <strong>Command Code</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>ChatGPT Desktop</strong>, <strong>Cursor</strong>, <strong>Droid</strong>, <strong>Windsurf</strong>, or any other Agent Skills app across desktop, TUI, or CLI and paste:</p>
+        <div class="eyebrow">Step 2A · Method 1 (Full blind council)</div>
+        <h2>Local file install (1-line prompt)</h2>
+        <p>Open any of the seven supported harnesses (<strong>Claude Code</strong>, <strong>Codex / ChatGPT Desktop</strong>, <strong>OpenCode 2.x</strong>, <strong>Droid</strong>, <strong>Cursor</strong>, <strong>Command Code</strong>, or <strong>Grok Build</strong>) and paste:</p>
         <div class="codebox">
           <div class="codebox-bar">
             <button type="button" class="copy" data-copy="install">Copy install prompt</button>
@@ -97,39 +85,38 @@
           </div>
           <pre id="install">{{INSTALL_PROMPT}}</pre>
         </div>
-        <p><strong>Why “for all my projects”?</strong> That installs the council into your personal folder so it stays available no matter which folder or project you open next. If you only want it inside one folder (or shared with teammates via Git), change the ending to <em>“for this project only”</em>.</p>
-        <p class="caption">Your assistant downloads the verified release archive, checks its SHA-256 hash against <code>SHA256SUMS</code>, backs up any older copy outside active discovery folders, installs the portable skill (plus the three matching native roles if your app is one of the seven verified harnesses), and never guesses unverified sub-agent paths for unlisted tools.</p>
+        <p><strong>Why “for all my projects”?</strong> That installs the skill and three roles into your personal folders so they stay available no matter which folder or project you open next. If you only want them inside one folder (or shared with teammates via Git), change the ending to <em>“for this project only”</em>.</p>
+        <p class="caption">Your assistant downloads the verified release bundle, checks its SHA-256 hash against <code>SHA256SUMS</code>, backs up any older copy outside active discovery folders, installs both the shared skill and your harness’s three required role files, and verifies discovery.</p>
 
         <details class="card-drawer">
-          <summary>Optional native sub-agent notes (7 verified harnesses)</summary>
+          <summary>Harness notes &amp; exact discovery paths (7 verified harnesses)</summary>
           <p class="caption">Surface qualifiers appear below only where a concrete behavior or folder path differs by surface.</p>
           <ul>
-            <li><strong>Claude Code (including the Code tab in Claude Desktop):</strong> Uses local <code>~/.claude/skills/llm-council/</code> and <code>~/.claude/agents/</code>. Regular Claude Web, Desktop Chat, and Cowork use ZIP upload and the single-chat fallback. <a href="../skill/claude-code.html">Execution notes →</a> · <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer">Claude Code docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>Claude Code (including the Code tab in Claude Desktop):</strong> Installs to <code>~/.claude/skills/llm-council/</code> and <code>~/.claude/agents/</code>. Regular Claude Web, Desktop Chat, and Cowork do not load local role files and use the ZIP upload path below. <a href="../skill/claude-code.html">Execution notes →</a> · <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer">Claude Code docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
             <li><strong>Codex (including ChatGPT Desktop Codex):</strong> Open any local folder in Codex (or use Codex CLI / IDE extension) to load local <code>~/.agents/skills/</code> and <code>~/.codex/agents/</code>. ChatGPT Web and hosted ChatGPT Work use plugins rather than local folders. <a href="../skill/codex.html">Execution notes →</a> · <a href="https://developers.openai.com/codex/app" target="_blank" rel="noopener noreferrer">ChatGPT Desktop docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
             <li><strong>OpenCode 2.x:</strong> Uses <code>~/.agents/skills/llm-council/</code> and <code>~/.config/opencode/agents/</code> across desktop, TUI, and CLI (requires version 2.x). <a href="../skill/opencode.html">Execution notes →</a> · <a href="https://opencode.ai/v2/docs" target="_blank" rel="noopener noreferrer">OpenCode 2.x docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
             <li><strong>Droid (Factory):</strong> Uses <code>~/.agents/skills/llm-council/</code> and <code>~/.factory/droids/</code> across desktop and CLI. <a href="../skill/factory-droid.html">Execution notes →</a> · <a href="https://docs.factory.ai/harness/subagents" target="_blank" rel="noopener noreferrer">Custom droids docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
             <li><strong>Cursor:</strong> The Cursor editor reads personal <code>~/.cursor/agents/</code>. Cursor CLI and hosted Cloud Agents do not read your home folder, so install role files in project <code>.cursor/agents/</code> for CLI or Cloud runs. <a href="../skill/cursor.html">Execution notes →</a> · <a href="https://cursor.com/docs/subagents" target="_blank" rel="noopener noreferrer">Cursor subagents docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
-            <li><strong>Command Code:</strong> Uses <code>~/.agents/skills/llm-council/</code> and <code>~/.commandcode/agents/</code> (note: Desktop is in beta and does not yet include <code>/agents</code>; CLI has full support). <a href="../skill/commandcode.html">Execution notes →</a> · <a href="https://commandcode.ai/docs/agents" target="_blank" rel="noopener noreferrer">Command Code agents docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>Command Code:</strong> Uses <code>~/.agents/skills/llm-council/</code> and <code>~/.commandcode/agents/</code> (CLI supports full <code>/agents</code>; Desktop beta does not yet include <code>/agents</code>). <a href="../skill/commandcode.html">Execution notes →</a> · <a href="https://commandcode.ai/docs/agents" target="_blank" rel="noopener noreferrer">Command Code agents docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
             <li><strong>Grok Build:</strong> Uses <code>~/.agents/skills/llm-council/</code> and <code>~/.grok/agents/</code> (ordinary Grok web chat does not load local files). <a href="../skill/grok-build.html">Execution notes →</a> · <a href="https://docs.x.ai/build/features/subagents" target="_blank" rel="noopener noreferrer">Grok Build subagents docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
           </ul>
         </details>
 
         <details class="card-drawer">
           <summary>Manual folder install &amp; CLI commands (macOS / Linux)</summary>
-          <p>Download and unzip <code>portable-llm-council-bundle.zip</code> from <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>, verify <code>shasum -a 256 -c SHA256SUMS</code>, and run only the lines you need from inside <code>portable-llm-council/</code>:</p>
+          <p>Download and unzip <code>portable-llm-council-bundle.zip</code> from <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>, verify <code>shasum -a 256 -c SHA256SUMS</code>, and run only the lines for your harness from inside <code>portable-llm-council/</code>:</p>
           <div class="codebox">
             <div class="codebox-bar">
-              <button type="button" class="copy" data-copy="manual-skill">Copy portable skill command</button>
+              <button type="button" class="copy" data-copy="manual-skill">Copy shared skill command</button>
               <span class="copy-status" role="status" aria-live="polite"></span>
             </div>
-            <pre id="manual-skill"># Portable skill (standard ~/.agents/skills/ folder read by Codex, OpenCode,
-# Droid, Cursor, Command Code, Grok Build, Windsurf / Devin Local, and others)
+            <pre id="manual-skill"># Shared skill (Codex, OpenCode 2.x, Droid, Cursor, Command Code, Grok Build)
 mkdir -p "$HOME/.agents/skills"
 cp -R -n llm-council "$HOME/.agents/skills/"</pre>
           </div>
           <div class="codebox">
             <div class="codebox-bar">
-              <button type="button" class="copy" data-copy="manual-agents">Copy optional native sub-agent commands</button>
+              <button type="button" class="copy" data-copy="manual-agents">Copy required sub-agent commands</button>
               <span class="copy-status" role="status" aria-live="polite"></span>
             </div>
             <pre id="manual-agents"># Claude Code (including Claude Desktop Code tab)
@@ -165,10 +152,22 @@ cp -n grok-llm-council/grok-subagents/*.md "$HOME/.grok/agents/"</pre>
         </details>
       </section>
 
+      <section class="step" id="claude-zip">
+        <div class="eyebrow">Step 2B · Method 2 (Claude Free / Single-chat)</div>
+        <h2>Point-and-click ZIP upload</h2>
+        <p>Use this path in <strong>Claude</strong> (Web, Desktop Chat, or Cowork, including Free plans). Because single-chat surfaces cannot run isolated sub-agent role files, the skill offers an opt-in, labeled <strong>5-lens single-chat stress test</strong> rather than faking blind peer review:</p>
+        <ol>
+          <li>Download <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/llm-council.zip">llm-council.zip ↓</a> (optional: <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/SHA256SUMS">SHA256SUMS ↓</a> or the <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/portable-llm-council-bundle.zip">full bundle with all 7 harness role packs ↓</a>).</li>
+          <li>In Claude, open <strong>Settings → Capabilities</strong> and turn on <strong>Create and edit files</strong> (labeled <strong>Code execution and file creation</strong> on some accounts).</li>
+          <li>Go to <strong>Customize → Skills</strong>, click <strong>+ → + Create skill → Upload a skill</strong>, and select <code>llm-council.zip</code>.</li>
+          <li>Toggle <strong>llm-council</strong> on.</li>
+        </ol>
+      </section>
+
       <section class="step" id="verify">
         <div class="eyebrow">Step 3 · Quick check</div>
-        <h2>Confirm your app sees the skill (and optional roles)</h2>
-        <p>Start a fresh chat in your app and paste:</p>
+        <h2>Confirm your harness sees the skill and all three roles</h2>
+        <p>Start a fresh chat in your harness and paste:</p>
         <div class="codebox">
           <div class="codebox-bar">
             <button type="button" class="copy" data-copy="check">Copy check prompt</button>
@@ -176,7 +175,7 @@ cp -n grok-llm-council/grok-subagents/*.md "$HOME/.grok/agents/"</pre>
           </div>
           <pre id="check">{{DISCOVERY_PROMPT}}</pre>
         </div>
-        <p class="caption">Look for confirmation that this session discovers <code>llm-council</code> (and the advisor, reviewer, and chair roles if your app uses bundled native roles). If anything is missing right after copying files, restart the app or open a fresh session and re-check.</p>
+        <p class="caption">Look for confirmation that this session discovers <code>llm-council</code> plus all three council roles (advisor, reviewer, chair). If any role is missing right after copying files, restart the app or open a fresh session and re-check.</p>
       </section>
 
       <section class="step" id="write-your-brief">
@@ -225,8 +224,8 @@ and give me one concrete first step. Distinguish facts from assumptions.</pre>
       <section class="step" id="check-result">
         <div class="eyebrow">Step 5 · Review your output</div>
         <h2>Read the report, audit the transcript</h2>
-        <p>In apps with local file access, your assistant saves two files in your current folder: an interactive <strong>HTML report</strong> (open it in any browser to scan the recommendation, agreements, and disagreements) and a complete <strong>Markdown transcript</strong> containing all five advisor answers, all five blind reviews, the revealed A–E mapping, and the chair’s verdict.</p>
-        <p class="caption">A complete council runs 11 separate workers, so allow a couple of minutes and more usage than a single reply. If any round could not finish, the report marks itself incomplete instead of guessing.</p>
+        <p>Your assistant saves two files in your current folder: an interactive <strong>HTML report</strong> (open it in any browser to scan the recommendation, agreements, and disagreements) and a complete <strong>Markdown transcript</strong> containing all five advisor answers, all five blind reviews, the revealed A–E mapping, and the chair’s verdict.</p>
+        <p class="caption">A complete council runs 11 separate workers, so allow a couple of minutes and more usage than a single reply. If any round could not finish or roles are missing, the skill stops rather than silently downgrading.</p>
         <div class="actions">
           <a class="button secondary" href="../sample/">See a worked example →</a>
           <a class="button secondary" href="../when-to-use/">When to use a council →</a>
