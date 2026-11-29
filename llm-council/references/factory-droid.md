@@ -1,6 +1,6 @@
 # Factory Droid execution notes
 
-This adapter maps the shared council assignments to Factory Droid capabilities (Factory Desktop app and Droid CLI). The requirements are independent advisor inputs, blind fresh reviews, a separate synthesis, complete round results, and coordinator-owned artifacts. A tool-free runtime is not a methodological requirement.
+This adapter maps the shared council assignments to Droid capabilities across desktop and CLI sessions. The requirements are independent advisor inputs, blind fresh reviews, a separate synthesis, complete round results, and coordinator-owned artifacts. A tool-free runtime is not a methodological requirement.
 
 ## Dispatch and fresh context
 

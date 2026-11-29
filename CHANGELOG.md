@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 — 2026-11-29
+
+- Reorder installation around two universal methods (point-and-click ZIP upload and local file access) instead of a closed app list, and clearly separate the open Agent Skills core (`SKILL.md`) from the seven optional bundled native sub-agent packs whose exact directories and schemas are verified.
+- Update `install.md` so any Agent Skills app with local file access installs the portable `llm-council` skill cleanly without guessing unverified sub-agent directories for unlisted tools.
+- Standardize natural tool names (`OpenCode`, `Command Code`, `Droid`, `Cursor`, `Claude Code`, `Codex`, `Grok Build`) across the site, skill, references, and `AGENTS.md`, keeping surface qualifiers only where behavior or paths actually differ.
+
 ## 0.4.0 — 2026-11-29
 
 - Fix Codex custom-agent isolation: replace ignored `sandbox_mode = "read-only"` with documented `[features]` and `[skills]` disable keys in all three Codex TOML definitions and update `references/codex.md`.

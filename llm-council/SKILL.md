@@ -10,15 +10,15 @@ Help the user examine a consequential decision beyond the framing and assumption
 ## Prepare
 
 1. **Frame a neutral decision brief** from the user's question and available context: objective, options, constraints, stakes, facts, and unknowns. Ask only when a missing detail would materially change the choice and cannot be handled with an explicit conditional assumption. Keep facts clearly separate from assumptions.
-2. **Load the method and adapter.** Read [subagent assignments and dispatch templates](references/subagents.md) for the roles, lenses, packet templates, and recording rules. Identify the active AI app from the current runtime (not the selected model) and read only the matching adapter when dispatch, isolation, or capacity needs clarification: [Claude Code](references/claude-code.md), [Codex](references/codex.md), [Cursor](references/cursor.md), [Command Code](references/commandcode.md), [Factory Droid](references/factory-droid.md), [Grok Build](references/grok-build.md), or [OpenCode 2.x](references/opencode.md).
+2. **Load the portable method and optional app notes.** This skill follows the open Agent Skills standard and works in any compatible app or agent. Read [subagent assignments and dispatch templates](references/subagents.md) for the roles, lenses, packet templates, and recording rules. Identify the active app from the current runtime (not the selected model) and read a matching optional adapter note only if one applies and dispatch, isolation, or capacity needs clarification: [Claude Code](references/claude-code.md), [Codex](references/codex.md), [Cursor](references/cursor.md), [Command Code](references/commandcode.md), [Factory Droid](references/factory-droid.md), [Grok Build](references/grok-build.md), or [OpenCode 2.x](references/opencode.md). For any other app that supports subagent delegation, dispatch directly using the shared templates in `references/subagents.md` after verifying fresh-worker isolation.
 3. **Check subagent capability.** Verify that this session can launch separate fresh workers before starting. Reuse capability checks already established in the current session unless the runtime or config changes.
 
 ## If your app cannot launch separate workers
 
 True blind peer review requires isolated worker contexts so reviewers cannot see who wrote each answer or each other's critiques.
 
-- If this environment has no subagent delegation or cannot isolate fresh contexts (for example, a single-chat web or desktop session), **never fake a blind council** by roleplaying all 11 voices in one context window.
-- State the limitation plainly and let the user know which desktop or terminal apps run the full council (Claude Desktop Code tab, ChatGPT Desktop Codex, OpenCode Desktop/CLI 2.x, Factory Desktop/Droid, Cursor, Command Code, or Grok Build).
+- If this environment has no subagent delegation or cannot isolate fresh contexts (for example, a single-chat web, desktop, or Cowork session without separate subagents), **never fake a blind council** by roleplaying all 11 voices in one context window.
+- State the limitation plainly and let the user know that full blind peer review runs in any app or agent that can spawn isolated subagents (for example Claude Code, Codex / ChatGPT Desktop, OpenCode, Command Code, Cursor, Droid, Grok Build, or other Agent Skills agents with fresh subagent support).
 - Offer an explicit opt-in substitute: ask whether they want a clearly labeled **5-lens single-chat stress test (not a blind council)** right now, and run it only if they say yes.
 
 ## Run the council

@@ -2,13 +2,14 @@
 
 Standing editorial, skill, and technical rules for updating this repository and its GitHub Pages site.
 
-## Audience & Voice
-- **Primary audience:** Everyday AI users (founders, managers, analysts, writers, and developers) running Claude Desktop/Code, ChatGPT Desktop/Codex, OpenCode 2.x, Factory Droid, Cursor, Command Code, or Grok Build.
-- **Plain, confident prose:** Lead with why blind peer review beats asking one AI (or five models in one chat). Cut repeated disclaimers, textbook hedging, and unexplained developer jargon.
-- **Verify live before claiming:** Check official vendor docs before changing onboarding paths, plan details, or subagent frontmatter/TOML fields, and update the check date in the matching `llm-council/references/*.md`.
+## Audience, Surfaces & Voice
+- **Primary audience:** Everyday AI users (founders, managers, analysts, writers, and developers) across any compatible Agent Skills app — from point-and-click ZIP upload (such as Claude Web, Desktop, or Cowork, including Free plans) to local-file apps and agents across desktop, TUI, or CLI.
+- **Method-first, never closed-list:** Lead installation with the method (ZIP upload vs. local file access), not a closed app count. Clearly separate the portable open-standard `llm-council` skill (`SKILL.md`) from the optional bundled native sub-agent packs (shipped only for the 7 harnesses whose exact sub-agent schemas and directories are verified; never guess unverified sub-agent paths for unlisted tools).
+- **Natural tool names:** Refer to **OpenCode**, **Command Code**, **Droid**, **Cursor**, **Claude Code**, **Codex**, and **Grok Build** naturally; add a surface qualifier (Web, Desktop, Cowork, TUI, CLI, Code tab) only when a concrete instruction or limitation depends on that surface.
+- **Plain, confident prose & live verification:** Lead with why blind peer review beats asking one AI (or five models in one chat). Cut repeated disclaimers and verify official vendor docs before changing onboarding paths, plan details, or sub-agent schemas (updating the check date in `llm-council/references/*.md`).
 
 ## Single Source of Truth & Skill Hygiene
-- Keep one shared methodology in `llm-council/SKILL.md` and `llm-council/references/subagents.md`; keep app-specific behavior in `llm-council/references/*.md` and `*-llm-council/*-subagents/`.
+- Keep one shared methodology in `llm-council/SKILL.md` and `llm-council/references/subagents.md`; keep harness-specific details in `llm-council/references/*.md` and `*-llm-council/*-subagents/`.
 - Keep root `SKILL.md` lean with plain-English triggers + crisp negative triggers; never allow faking blind peer review in a single context window (offer the opt-in labeled 5-lens single-chat stress test instead).
 - Preserve historical run records in `examples/` unchanged; put editorial summaries in `site/templates/` and verification notes in separate files.
 
