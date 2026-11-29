@@ -1,24 +1,23 @@
 # Install Portable LLM Council
 
-Instructions for an AI app or agent receiving an installation request for `llm-council` and its three required isolated sub-agent roles from `https://github.com/goolamabbas/portable-llm-council`.
+Instructions for an AI harness receiving an installation request for `llm-council` and its three required isolated sub-agent roles from `https://github.com/goolamabbas/portable-llm-council`.
 
 This package installs plain Markdown and TOML instruction files only. It does not install runtime packages, create accounts, store credentials, or run paid API calls.
 
-## 1. Identify the active harness and scope
+## 1. Check the minimum harness requirement and scope
 
-A full 11-worker blind-review council requires **both** the shared `llm-council` skill **and** the three isolated native role files (`council-advisor`, `council-reviewer`, `council-chair`, or `council_*` in Codex). All supported harnesses fail closed when any role is missing rather than silently falling back to an unrestricted generic sub-agent.
+Portable LLM Council has a clear minimum requirement: a harness and surface that can load **both** the shared `llm-council` skill **and** the three isolated native sub-agent roles (`council-advisor`, `council-reviewer`, `council-chair`, or `council_*` in Codex). All supported harnesses fail closed when any role is missing rather than silently falling back to an unrestricted generic sub-agent, and single-chat surfaces are not supported.
 
 1. Identify the active harness from the current runtime (not the model name):
-   - **Supported harnesses for the full isolated council (7 verified):**
+   - **Supported harnesses (7 verified):**
      - **Claude Code** (including Claude Desktop's **Code** tab)
      - **Codex** (including **ChatGPT Desktop Codex**, Codex CLI, and IDE extension)
      - **OpenCode 2.x** (check `opencode --version` first; proceed only on major version 2)
+     - **Command Code** (note: CLI supports full `/agents`; Desktop beta does not yet include `/agents`)
      - **Droid** (Factory)
      - **Cursor** (note: the Cursor editor reads `~/.cursor/agents/`; Cursor CLI and hosted Cloud Agents do **not** read your home folder and require project `.cursor/agents/`)
-     - **Command Code** (note: CLI supports full `/agents`; Desktop beta does not yet include `/agents`)
      - **Grok Build**
-   - **No local filesystem access** (for example Claude Web, Desktop Chat, or Cowork): stop before trying to copy files. Point the user to `llm-council.zip` on [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/latest) (**Settings -> Capabilities -> Create and edit files**, then **Customize -> Skills -> + Create skill -> Upload a skill**) and note clearly that single-chat surfaces run the opt-in labeled 5-lens stress test rather than an isolated 11-worker blind council.
-   - **Another Agent Skills app not in the 7 verified harnesses above:** stop before copying files. Explain clearly that custom sub-agent formats and directories are harness-specific and this release only ships verified isolated roles for the 7 harnesses above. **Never guess or invent a sub-agent directory path for an unlisted app.** Install only the portable `llm-council/` skill folder if the user explicitly asks to install it for the labeled single-chat 5-lens stress test.
+   - **Unsupported or single-chat surfaces** (for example Claude Web, Claude Desktop Chat, Cowork, ChatGPT Web/Work, ordinary Grok chat, or an unlisted app without verified sub-agent locations): **stop before copying files**. Explain plainly that this council requires one of the seven supported sub-agent harnesses with isolated worker roles (noting **OpenCode 2.x** and **Command Code** work with open-source/open-weight and affordable models globally), and **never guess or invent a sub-agent directory path for an unlisted app**.
 
 2. Honor the scope the user asked for:
    - Treat **"for all my projects"** (or "personally" / "globally") as a **personal** installation for the **current harness only** (do not write into every AI app on the machine).
@@ -32,9 +31,9 @@ A full 11-worker blind-review council requires **both** the shared `llm-council`
 | Claude Code (including Claude Desktop Code tab) | `~/.claude/skills/llm-council/` (or symlink to `~/.agents/skills/llm-council/`) | `~/.claude/agents/` | `.claude/skills/llm-council/` | `.claude/agents/` | `claude-llm-council/claude-subagents/*.md` |
 | Codex (including ChatGPT Desktop Codex) | `~/.agents/skills/llm-council/` | `~/.codex/agents/` | `.agents/skills/llm-council/` | `.codex/agents/` | `codex-llm-council/codex-subagents/*.toml` |
 | OpenCode 2.x | `~/.agents/skills/llm-council/` | `~/.config/opencode/agents/` | `.agents/skills/llm-council/` | `.opencode/agents/` | `opencode-llm-council/opencode-subagents/*.md` |
+| Command Code | `~/.agents/skills/llm-council/` | `~/.commandcode/agents/` | `.agents/skills/llm-council/` | `.commandcode/agents/` | `commandcode-llm-council/commandcode-subagents/*.md` |
 | Droid (Factory) | `~/.agents/skills/llm-council/` | `~/.factory/droids/` | `.agents/skills/llm-council/` | `.factory/droids/` | `droid-llm-council/droid-subagents/*.md` |
 | Cursor | `~/.agents/skills/llm-council/` | `~/.cursor/agents/` (editor only) | `.agents/skills/llm-council/` | `.cursor/agents/` (editor + CLI) | `cursor-llm-council/cursor-subagents/*.md` |
-| Command Code | `~/.agents/skills/llm-council/` | `~/.commandcode/agents/` | `.agents/skills/llm-council/` | `.commandcode/agents/` | `commandcode-llm-council/commandcode-subagents/*.md` |
 | Grok Build | `~/.agents/skills/llm-council/` | `~/.grok/agents/` | `.grok/skills/llm-council/` | `.grok/agents/` | `grok-llm-council/grok-subagents/*.md` |
 
 If a sandbox blocks writes to the chosen directory, request permission for that specific path using the app's normal approval prompt. Do not disable sandbox protections or silently change scope.

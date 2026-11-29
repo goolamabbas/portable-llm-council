@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3 — 2026-11-29
+
+- State the minimum harness requirement explicitly across the skill, adapters, `install.md`, `README.md`, `AGENTS.md`, and the website: a full isolated blind-review council requires a supported sub-agent harness with both `llm-council` and its three isolated role files installed.
+- Remove the opt-in single-chat stress-test fallback and Claude Web/Cowork ZIP upload path so unsupported single-chat surfaces stop cleanly instead of faking or approximating a council.
+- Highlight **OpenCode 2.x** and **Command Code** alongside the other supported harnesses so users worldwide (including in emerging markets) can run the real isolated council on the best open-source or open-weight models they can afford.
+
 ## 0.4.2 — 2026-11-29
 
 - Enforce fail-closed sub-agent isolation across all seven supported harnesses (`claude-code.md`, `codex.md`, `cursor.md`, `opencode.md`, `grok-build.md`, matching `factory-droid.md` and `commandcode.md`, plus `SKILL.md` and `subagents.md`): if the three isolated council roles are missing or unregistered, stop and report the setup gap rather than silently falling back to an unrestricted generic sub-agent.

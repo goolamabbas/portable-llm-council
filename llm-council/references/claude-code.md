@@ -4,7 +4,7 @@
 
 Use Claude Code, including local **Code** sessions in Claude Desktop. Personal locations are `~/.claude/skills/llm-council/` and `~/.claude/agents/`; project locations are `.claude/skills/llm-council/` and `.claude/agents/`. A skill-directory symlink can expose the shared `~/.agents/skills/llm-council/` installation.
 
-If you uploaded `llm-council.zip` on claude.ai (**Customize -> Skills**), Claude Code v2.1.273+ automatically syncs that skill into your session too (a local copy in `~/.claude/skills/llm-council/` takes precedence over the synced short name). Either way, the three local role files in `~/.claude/agents/` (or `.claude/agents/`) are still required for custom roles. Verify effective role discovery; files on disk alone are insufficient.
+Verify effective discovery of both `llm-council` and all three local role files (`council-advisor`, `council-reviewer`, `council-chair`); files on disk alone are insufficient.
 
 ## Dispatch
 
@@ -24,6 +24,6 @@ Definitions use `model: inherit`, `tools: []`, and no memory or preloaded skills
 
 ## Known limits
 
-Ordinary Claude Web/Desktop Chat and Cowork conversations do not load the three local Claude Code role files for isolated blind review. In those single-chat environments, follow the shared skill's opt-in single-chat stress-test rule rather than faking a blind council. Verify discovery on the executing host for remote or cloud sessions. If `council-advisor`, `council-reviewer`, or `council-chair` are missing or unregistered in Claude Code, stop and report the setup gap rather than falling back to a generic unrestricted subagent. If fresh review inputs or completion cannot be established, report an incomplete stage.
+Ordinary Claude Web, Claude Desktop Chat, and Cowork conversations do not load the three local Claude Code role files for isolated blind review. Those single-chat surfaces are unsupported; stop cleanly and state the minimum harness requirement rather than faking a blind council or running a single-chat substitute. Verify discovery on the executing host for remote or cloud sessions. If `council-advisor`, `council-reviewer`, or `council-chair` are missing or unregistered in Claude Code, stop and report the setup gap rather than falling back to a generic unrestricted subagent. If fresh review inputs or completion cannot be established, report an incomplete stage.
 
 Sources checked 2026-11-29: [subagents and frontmatter](https://code.claude.com/docs/en/sub-agents), [empty-tool distinction](https://code.claude.com/docs/en/errors#agent-would-be-spawned-with-zero-tools), [skills](https://code.claude.com/docs/en/skills), [Desktop scope](https://code.claude.com/docs/en/desktop). Documentation checks do not establish runtime enforcement.
