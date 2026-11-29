@@ -1,13 +1,297 @@
-import { readFileSync, copyFileSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, copyFileSync, mkdirSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, '_site');
 const example = 'examples/commercial-laundry/';
+const siteBase = 'https://goolamabbas.github.io/portable-llm-council';
+
 const read = path => readFileSync(resolve(root, path), 'utf8');
-const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const write = (path, text) => { const target = resolve(output, path); mkdirSync(dirname(target), { recursive: true }); writeFileSync(target, text); };
+const escapeHtml = text =>
+  text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+
+const write = (path, text) => {
+  const target = resolve(output, path);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, text);
+};
+
+function slugify(text) {
+  return text
+    .toLowerCase()
+    .replace(/[`*_[\]()]/g, '')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+}
+
+function extLink(href, label) {
+  return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>`;
+}
+
+function formatInline(raw, linkTransform) {
+  const tokens = [];
+  const stash = html => {
+    const idx = tokens.length;
+    tokens.push(html);
+    return `\u0000T${idx}\u0000`;
+  };
+
+  let text = escapeHtml(raw);
+
+  // Inline code first so markdown syntax inside code stays literal.
+  text = text.replace(/`([^`]+)`/g, (_, code) => stash(`<code>${code}</code>`));
+
+  // Links [label](url)
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+    const unescapedHref = href.replaceAll('&amp;', '&');
+    const resolved = linkTransform ? linkTransform(unescapedHref) : unescapedHref;
+    const inner = formatInline(label.replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"'), null);
+    if (/^https?:\/\//.test(resolved)) {
+      return stash(extLink(resolved, inner));
+    }
+    return stash(`<a href="${escapeHtml(resolved)}">${inner}</a>`);
+  });
+
+  // Bold and italic (never single-tilde strikethrough).
+  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
+
+  return text.replace(/\u0000T(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
+}
+
+function renderMarkdown(markdown, { linkTransform = null, copyableTextBlocks = false, idPrefix = 'md' } = {}) {
+  // Strip YAML frontmatter if present.
+  const stripped = markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '');
+  const lines = stripped.replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  const usedIds = new Map();
+  let codeCounter = 0;
+
+  const uniqueId = text => {
+    const base = slugify(text) || 'section';
+    const count = usedIds.get(base) || 0;
+    usedIds.set(base, count + 1);
+    return count === 0 ? base : `${base}-${count}`;
+  };
+
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+
+    if (/^\s*$/.test(line)) {
+      i += 1;
+      continue;
+    }
+
+    // Fenced code blocks (3 or 4 backticks)
+    const fence = line.match(/^(`{3,4})(.*)$/);
+    if (fence) {
+      const marker = fence[1];
+      const lang = fence[2].trim().toLowerCase();
+      const body = [];
+      i += 1;
+      while (i < lines.length && !lines[i].startsWith(marker)) {
+        body.push(lines[i]);
+        i += 1;
+      }
+      if (i < lines.length) i += 1;
+      const codeText = body.join('\n');
+      if (copyableTextBlocks && (lang === 'text' || lang === 'bash' || lang === 'sh')) {
+        codeCounter += 1;
+        const cid = `${idPrefix}-code-${codeCounter}`;
+        const btnLabel = lang === 'text' ? 'Copy prompt' : 'Copy command';
+        out.push(
+          `<div class="codebox"><div class="codebox-bar"><button type="button" class="copy" data-copy="${cid}">${btnLabel}</button><span class="copy-status" role="status" aria-live="polite"></span></div><pre id="${cid}">${escapeHtml(codeText)}</pre></div>`
+        );
+      } else {
+        out.push(`<pre><code>${escapeHtml(codeText)}</code></pre>`);
+      }
+      continue;
+    }
+
+    // Headings
+    const heading = line.match(/^(#{1,4})\s+(.+?)\s*$/);
+    if (heading) {
+      const level = heading[1].length;
+      const text = heading[2];
+      const id = uniqueId(text);
+      out.push(`<h${level} id="${id}">${formatInline(text, linkTransform)}</h${level}>`);
+      i += 1;
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^---+$/.test(line.trim())) {
+      out.push('<hr>');
+      i += 1;
+      continue;
+    }
+
+    // Markdown table
+    if (line.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) {
+      const splitRow = row =>
+        row
+          .trim()
+          .replace(/^\|/, '')
+          .replace(/\|$/, '')
+          .split('|')
+          .map(cell => cell.trim());
+      const headers = splitRow(line);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].includes('|') && !/^\s*$/.test(lines[i])) {
+        rows.push(splitRow(lines[i]));
+        i += 1;
+      }
+      const headHtml = headers.map(h => `<th>${formatInline(h, linkTransform)}</th>`).join('');
+      const bodyHtml = rows
+        .map(r => `<tr>${r.map(cell => `<td>${formatInline(cell, linkTransform)}</td>`).join('')}</tr>`)
+        .join('');
+      out.push(
+        `<div class="table-scroll" role="region" tabindex="0"><table><thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>`
+      );
+      continue;
+    }
+
+    // Blockquote
+    if (line.startsWith('>')) {
+      const quoteLines = [];
+      while (i < lines.length && lines[i].startsWith('>')) {
+        quoteLines.push(lines[i].replace(/^>\s?/, ''));
+        i += 1;
+      }
+      out.push(`<blockquote>${formatInline(quoteLines.join(' '), linkTransform)}</blockquote>`);
+      continue;
+    }
+
+    // Unordered list
+    if (/^\s*[-*]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        items.push(lines[i].replace(/^\s*[-*]\s+/, ''));
+        i += 1;
+      }
+      out.push(`<ul>${items.map(item => `<li>${formatInline(item, linkTransform)}</li>`).join('')}</ul>`);
+      continue;
+    }
+
+    // Ordered list
+    if (/^\s*\d+\.\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        items.push(lines[i].replace(/^\s*\d+\.\s+/, ''));
+        i += 1;
+      }
+      out.push(`<ol>${items.map(item => `<li>${formatInline(item, linkTransform)}</li>`).join('')}</ol>`);
+      continue;
+    }
+
+    // Paragraph
+    const para = [];
+    while (
+      i < lines.length &&
+      !/^\s*$/.test(lines[i]) &&
+      !/^(#{1,4})\s+/.test(lines[i]) &&
+      !/^(`{3,4})/.test(lines[i]) &&
+      !/^\s*[-*]\s+/.test(lines[i]) &&
+      !/^\s*\d+\.\s+/.test(lines[i]) &&
+      !lines[i].startsWith('>') &&
+      !(lines[i].includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1]))
+    ) {
+      para.push(lines[i].trim());
+      i += 1;
+    }
+    out.push(`<p>${formatInline(para.join(' '), linkTransform)}</p>`);
+  }
+
+  return out.join('\n');
+}
+
+function pageChrome({ title, description, canonicalPath, depth = 1, activeNav = '', breadcrumbHref, breadcrumbLabel, eyebrow, heading, lead = '', bodyHtml }) {
+  const prefix = depth === 0 ? './' : '../'.repeat(depth);
+  const canonical = `${siteBase}${canonicalPath}`;
+  const navItems = [
+    { key: 'how', href: `${prefix}#how-it-works`, label: 'How it works' },
+    { key: 'sample', href: `${prefix}sample/`, label: 'Example' },
+    { key: 'when', href: `${prefix}when-to-use/`, label: 'When to use' },
+    { key: 'start', href: `${prefix}get-started/`, label: 'Get started' },
+  ];
+  const navHtml = navItems
+    .map(item => `<a${item.key === activeNav ? ' aria-current="page"' : ''} href="${item.href}">${item.label}</a>`)
+    .join('');
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="${escapeHtml(description)}">
+  <title>${escapeHtml(title)} · Portable LLM Council</title>
+  <link rel="stylesheet" href="${prefix}assets/style.css">
+  <script src="${prefix}assets/site.js" defer></script>
+  <link rel="canonical" href="${canonical}">
+  <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtml(title)} · Portable LLM Council">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${siteBase}/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portable LLM Council: five advisors, five blind reviews, one chair.">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="${prefix}"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Portable LLM Council</a>
+      <nav aria-label="Main navigation">${navHtml}</nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap reading">
+      <section class="subhero">
+        <p class="breadcrumb"><a href="${breadcrumbHref}">← ${escapeHtml(breadcrumbLabel)}</a></p>
+        <div class="eyebrow">${escapeHtml(eyebrow)}</div>
+        <h1>${escapeHtml(heading)}</h1>
+        ${lead ? `<p class="lead">${escapeHtml(lead)}</p>` : ''}
+      </section>
+      <section class="section rendered-md">
+        ${bodyHtml}
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div>
+        <p>Adapted from ${extLink('https://x.com/itsolelehmann/status/2038661433626333649', 'Ole Lehmann’s council workflow')}, which draws on ${extLink('https://github.com/karpathy/llm-council', 'Andrej Karpathy’s LLM Council')}.</p>
+        <p>By Yusuf Goolamabbas · <a href="${prefix}license/">MIT License</a> for the author’s contributions.</p>
+      </div>
+      <div class="footerlinks">
+        <a href="${prefix}skill/">Skill &amp; roles</a>
+        <a href="${prefix}credits/">Credits</a>
+        <a href="${prefix}license/">License</a>
+        ${extLink('https://github.com/goolamabbas/portable-llm-council/releases', 'Releases')}
+        ${extLink('https://github.com/goolamabbas/portable-llm-council', 'GitHub')}
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+`;
+}
+
+// Clean output dir
+rmSync(output, { recursive: true, force: true });
+mkdirSync(output, { recursive: true });
+
 const transcript = read(example + 'council-transcript-20260928T231041Z.md');
 const readme = read('README.md');
 const scenario = read(example + 'decision-brief.md');
@@ -25,27 +309,185 @@ function promptStarting(prefix) {
   return found[0];
 }
 
-// The README and Get Started use the same surface guidance, including vendor links.
-const surfaces = readme.match(/<!-- council-surfaces:start -->\s*([\s\S]*?)\s*<!-- council-surfaces:end -->/);
-if (!surfaces) throw new Error('Missing installation surface guidance in README');
-
 const replacements = {
-  COUNCIL_SURFACES: surfaces[1],
-  SCENARIO: escape(scenario),
-  INSTALL_PROMPT: escape(promptStarting('Read the installation instructions at')),
-  DISCOVERY_PROMPT: escape(promptStarting('Check whether you discover the llm-council skill')),
-  ...Object.fromEntries([...returns.slice(0, 10), returns[11]].map((text, i) => ['ANSWER_' + i, escape(text)]))
+  SCENARIO_HTML: renderMarkdown(scenario, { idPrefix: 'brief' }),
+  INSTALL_PROMPT: escapeHtml(promptStarting('Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/main/install.md')),
+  DISCOVERY_PROMPT: escapeHtml(promptStarting('Check whether you discover the llm-council skill')),
+  ...Object.fromEntries(
+    [...returns.slice(0, 10), returns[11]].map((text, i) => [
+      'ANSWER_' + i,
+      renderMarkdown(text, { idPrefix: `ans-${i}` }),
+    ])
+  ),
 };
+
 for (const path of ['index.html', 'sample/index.html', 'get-started/index.html']) {
   const html = read('site/templates/' + path).replace(/\{\{([A-Z_0-9]+)\}\}/g, (_, token) => {
     if (!(token in replacements)) throw new Error('Unknown template token: ' + token);
     return replacements[token];
   });
-  if (/\{\{[A-Z_0-9]+\}\}/.test(html)) throw new Error('Unresolved template');
+  if (/\{\{[A-Z_0-9]+\}\}/.test(html)) throw new Error('Unresolved template in ' + path);
   write(path, html);
 }
+
+// Rendered subpages inside site chrome
+write(
+  'when-to-use/index.html',
+  pageChrome({
+    title: 'When to use the council',
+    description: 'Decide when a decision warrants a five-advisor blind council, a single AI reply, or a small experiment, with copyable example prompts.',
+    canonicalPath: '/when-to-use/',
+    depth: 1,
+    activeNav: 'when',
+    breadcrumbHref: '../',
+    breadcrumbLabel: 'Back to overview',
+    eyebrow: 'Decision guide',
+    heading: 'When to use the council',
+    lead: 'How to pick between a full council, a quick single chat, and a small real-world test, plus copyable decision prompts.',
+    bodyHtml: renderMarkdown(read('docs/when-to-use.md').replace(/^#\s+.*\n+/, ''), {
+      copyableTextBlocks: true,
+      idPrefix: 'when',
+    }),
+  })
+);
+
+const refLinkTransform = href => {
+  const m = href.match(/^(?:references\/)?([a-z0-9-]+)\.md(#.*)?$/);
+  if (m) return `${m[1]}.html${m[2] || ''}`;
+  return href;
+};
+
+const adapterList = [
+  ['subagents', 'Shared assignments & dispatch templates', 'references/subagents.md'],
+  ['claude-code', 'Claude Code & Claude Desktop (Code)', 'references/claude-code.md'],
+  ['codex', 'Codex & ChatGPT Desktop', 'references/codex.md'],
+  ['opencode', 'OpenCode 2.x (Desktop & CLI)', 'references/opencode.md'],
+  ['factory-droid', 'Factory Desktop & Droid CLI', 'references/factory-droid.md'],
+  ['cursor', 'Cursor (Editor & CLI)', 'references/cursor.md'],
+  ['commandcode', 'Command Code', 'references/commandcode.md'],
+  ['grok-build', 'Grok Build', 'references/grok-build.md'],
+];
+
+const skillCards = `<div class="agent-links">${adapterList
+  .map(([slug, label]) => `<a href="${slug}.html">${escapeHtml(label)} →</a>`)
+  .join('')}</div>`;
+
+write(
+  'skill/index.html',
+  pageChrome({
+    title: 'Skill & roles',
+    description: 'Read the full llm-council SKILL.md instructions, shared subagent assignments, and per-app execution notes.',
+    canonicalPath: '/skill/',
+    depth: 1,
+    activeNav: '',
+    breadcrumbHref: '../',
+    breadcrumbLabel: 'Back to overview',
+    eyebrow: 'Source methodology',
+    heading: 'The llm-council skill & roles',
+    lead: 'One portable skill defines the three-round method. Each supported AI app adds three tiny role files (advisor, reviewer, chair) so workers stay isolated.',
+    bodyHtml:
+      `<p>Inspect the exact instructions below or jump directly to the shared assignment contract and app-specific notes:</p>${skillCards}` +
+      renderMarkdown(read('llm-council/SKILL.md').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '').replace(/^#\s+.*\n+/, ''), {
+        linkTransform: refLinkTransform,
+        idPrefix: 'skill',
+      }) +
+      `<div class="actions"><a class="button" href="../get-started/">Install the council →</a><a class="button secondary" href="../sample/">See a real example →</a></div>`,
+  })
+);
+
+for (const [slug, label, relPath] of adapterList) {
+  const md = read('llm-council/' + relPath).replace(/^#\s+.*\n+/, '');
+  write(
+    `skill/${slug}.html`,
+    pageChrome({
+      title: label,
+      description: `${label} — execution and isolation notes for Portable LLM Council.`,
+      canonicalPath: `/skill/${slug}.html`,
+      depth: 1,
+      activeNav: '',
+      breadcrumbHref: './',
+      breadcrumbLabel: 'Back to Skill & roles',
+      eyebrow: slug === 'subagents' ? 'Shared contract' : 'App execution notes',
+      heading: label,
+      bodyHtml: renderMarkdown(md, { linkTransform: refLinkTransform, idPrefix: slug }),
+    })
+  );
+}
+
+write(
+  'credits/index.html',
+  pageChrome({
+    title: 'Credits & attribution',
+    description: 'Origins, methodological lineage, and source terms for Portable LLM Council.',
+    canonicalPath: '/credits/',
+    depth: 1,
+    activeNav: '',
+    breadcrumbHref: '../',
+    breadcrumbLabel: 'Back to overview',
+    eyebrow: 'Attribution',
+    heading: 'Credits & source terms',
+    bodyHtml: renderMarkdown(read('docs/attribution.md').replace(/^#\s+.*\n+/, ''), { idPrefix: 'credits' }),
+  })
+);
+
+write(
+  'license/index.html',
+  pageChrome({
+    title: 'MIT License',
+    description: 'MIT License for Yusuf Goolamabbas’s contributions to Portable LLM Council.',
+    canonicalPath: '/license/',
+    depth: 1,
+    activeNav: '',
+    breadcrumbHref: '../',
+    breadcrumbLabel: 'Back to overview',
+    eyebrow: 'Open-source license',
+    heading: 'MIT License',
+    lead: 'MIT License for Yusuf Goolamabbas’s contributions. See Credits & source terms for upstream attribution.',
+    bodyHtml: `<pre class="license-text">${escapeHtml(read('LICENSE'))}</pre><p><a href="../credits/">Read credits &amp; source terms →</a></p>`,
+  })
+);
+
+write(
+  'sample/claude-check.html',
+  pageChrome({
+    title: 'Claude Code verification notes',
+    description: 'Publication review and verification notes for the September 28, 2026 Claude Code ClearFold run.',
+    canonicalPath: '/sample/claude-check.html',
+    depth: 1,
+    activeNav: 'sample',
+    breadcrumbHref: './',
+    breadcrumbLabel: 'Back to ClearFold example',
+    eyebrow: 'Verification notes · Claude Code run',
+    heading: 'Claude Code publication check',
+    bodyHtml:
+      renderMarkdown(read(example + 'publication-review.md').replace(/^#\s+.*\n+/, ''), { idPrefix: 'claude-check' }) +
+      `<div class="actions"><a class="button secondary" href="original-report.html">Open the Claude Code report →</a><a class="button secondary" href="transcript.md" download>Download transcript ↓</a></div>`,
+  })
+);
+
+write(
+  'sample/factory-check.html',
+  pageChrome({
+    title: 'Factory Droid verification notes',
+    description: 'Verification notes for the November 20, 2026 Factory Droid ClearFold run.',
+    canonicalPath: '/sample/factory-check.html',
+    depth: 1,
+    activeNav: 'sample',
+    breadcrumbHref: './',
+    breadcrumbLabel: 'Back to ClearFold example',
+    eyebrow: 'Verification notes · Factory Droid run',
+    heading: 'Factory Droid verification check',
+    bodyHtml:
+      renderMarkdown(read(example + 'factory-droid/verification.md').replace(/^#\s+.*\n+/, ''), { idPrefix: 'factory-check' }) +
+      `<div class="actions"><a class="button secondary" href="factory-report.html">Open the Factory Droid report →</a><a class="button secondary" href="factory-transcript.md" download>Download transcript ↓</a></div>`,
+  })
+);
+
+// Copy static assets and byte-preserved sample artifacts
 mkdirSync(resolve(output, 'assets'), { recursive: true });
-for (const filename of readdirSync(resolve(root, 'site/assets'))) copyFileSync(resolve(root, 'site/assets', filename), resolve(output, 'assets', filename));
+for (const filename of readdirSync(resolve(root, 'site/assets'))) {
+  copyFileSync(resolve(root, 'site/assets', filename), resolve(output, 'assets', filename));
+}
 copyFileSync(resolve(root, example, 'council-report-20260928T231041Z.html'), resolve(output, 'sample/original-report.html'));
 const factoryExample = resolve(root, example, 'factory-droid');
 for (const [source, destination] of [
@@ -59,4 +501,5 @@ write('sample/transcript.md', transcript);
 write('sample/publication-review.md', read(example + 'publication-review.md'));
 write('sample/decision-brief.md', scenario);
 write('.nojekyll', '');
-console.log('Built three pages from repository sources into _site/.');
+
+console.log('Built Portable LLM Council site into _site/.');

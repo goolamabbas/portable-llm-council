@@ -1,30 +1,244 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Install Portable LLM Council and give it a decision with objectives, evidence, and constraints."><title>Get started · Portable LLM Council</title><link rel="stylesheet" href="../assets/style.css"><script src="../assets/site.js" defer></script><link rel="canonical" href="https://goolamabbas.github.io/portable-llm-council/get-started/"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:title" content="Get started · Portable LLM Council"><meta property="og:description" content="Install Portable LLM Council and give it a decision with objectives, evidence, and constraints."><meta property="og:url" content="https://goolamabbas.github.io/portable-llm-council/get-started/"><meta property="og:image" content="https://goolamabbas.github.io/portable-llm-council/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Portable LLM Council: five advisors, five blind reviews, one chair."><meta name="twitter:card" content="summary_large_image"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Portable LLM Council</a><nav aria-label="Main navigation"><a  href="../sample/">Example decision</a><a aria-current="page" href="../get-started/">Get started</a></nav></div></header><main id="main"><div class="wrap reading"><section class="subhero"><p><a href="../">← Back to overview</a></p><div class="eyebrow">Get started</div><h1>Install the council.<br>Bring a decision.</h1><p class="lead">Install the shared skill and the native roles for your AI assistant, then ask the council to examine a decision that matters to you.</p></section><div class="steps"><section class="step" id="choose-session"><div class="eyebrow">01 · Choose your AI assistant</div><h2>Choose the session that will run the council.</h2><p>The council needs a shared skill and three roles: advisor, reviewer, and chair. The session you open determines which files it can discover.</p>
-{{COUNCIL_SURFACES}}
-<p>Execution notes for each assistant</p><div class="agent-links"><a href="https://github.com/goolamabbas/portable-llm-council/blob/main/llm-council/references/codex.md" target="_blank" rel="noopener noreferrer">Codex ↗ <span class="sr-only">(opens in a new tab)</span></a><a href="https://github.com/goolamabbas/portable-llm-council/blob/main/llm-council/references/cursor.md" target="_blank" rel="noopener noreferrer">Cursor ↗ <span class="sr-only">(opens in a new tab)</span></a><a href="https://github.com/goolamabbas/portable-llm-council/blob/main/llm-council/references/commandcode.md" target="_blank" rel="noopener noreferrer">Command Code ↗ <span class="sr-only">(opens in a new tab)</span></a><a href="https://github.com/goolamabbas/portable-llm-council/blob/main/llm-council/references/grok-build.md" target="_blank" rel="noopener noreferrer">Grok Build ↗ <span class="sr-only">(opens in a new tab)</span></a><a href="https://github.com/goolamabbas/portable-llm-council/blob/main/llm-council/references/opencode.md" target="_blank" rel="noopener noreferrer">OpenCode 2.x ↗ <span class="sr-only">(opens in a new tab)</span></a><a href="https://github.com/goolamabbas/portable-llm-council/blob/main/llm-council/references/factory-droid.md" target="_blank" rel="noopener noreferrer">Factory Droid ↗ <span class="sr-only">(opens in a new tab)</span></a><a href="https://github.com/goolamabbas/portable-llm-council/blob/main/llm-council/references/claude-code.md" target="_blank" rel="noopener noreferrer">Claude Code ↗ <span class="sr-only">(opens in a new tab)</span></a></div></section>
-<section class="step"><div class="eyebrow">02 · Install</div><h2>Ask your assistant to set it up.</h2><p>Paste this into your supported AI assistant.</p><div class="codebox"><button type="button" class="copy" data-copy="install">Copy prompt</button><span class="copy-status" role="status" aria-live="polite"></span><pre id="install">{{INSTALL_PROMPT}}</pre></div><p>Your assistant may request permission to change installation files. A new session may be needed before the skill and roles are discoverable.</p><a href="https://github.com/goolamabbas/portable-llm-council#install-the-shared-skill-once" target="_blank" rel="noopener noreferrer">Prefer manual installation? Follow the maintained instructions ↗ <span class="sr-only">(opens in a new tab)</span></a></section>
-<section class="step"><div class="eyebrow">03 · Check discovery</div><h2>Confirm the skill and roles are discoverable.</h2><div class="codebox"><button type="button" class="copy" data-copy="check">Copy prompt</button><span class="copy-status" role="status" aria-live="polite"></span><pre id="check">{{DISCOVERY_PROMPT}}</pre></div><p>Look for confirmation that this session can find the <code>llm-council</code> skill and select the advisor, reviewer, and chair roles. If anything is missing after installation, open a fresh session in the same project and repeat the check. Your first council run will show whether the workers can receive assignments and return their answers.</p></section>
-<section class="step" id="write-your-brief"><div class="eyebrow">04 · Give it your decision</div>
-<h2>How much does the council need to know?</h2>
-<p>A decision brief is a short description of the choice you face and what matters to you. A few sentences can be enough. Include any limits that would rule an option out.</p>
-<h3>A paid pilot or the full product?</h3>
-<blockquote>Should we run a paid pilot or build the full product first? We have two developers and eight weeks to find a customer problem worth solving. Six prospects described the same problem. None has agreed to pay. We’d have to support the pilot by hand, and building the full product would take most of those eight weeks. We can’t hire this quarter.</blockquote>
-<p>That’s enough to start. The staffing limit makes the tradeoff concrete. The interviews give the council evidence that the problem exists. Whether anyone will pay is a separate question the pilot could test.</p>
-<h3>Help me draft my brief</h3>
-<p>“Our weekends fill up. Should I hire someone?” is enough to start a draft. Are you turning away profitable bookings, trying to get some weekends back, or both? Your answer could change the recommendation. If you haven’t counted lost bookings, leave that figure open. If it would decide the question, check your bookings before running the council.</p>
-<p>Paste the prompt below with your rough notes. You get to review the draft first.</p>
-<div class="codebox"><button type="button" class="copy" data-copy="prepare-brief">Copy drafting prompt</button><span class="copy-status" role="status" aria-live="polite"></span><pre id="prepare-brief">Help me turn this into a neutral decision brief. Use what I’ve told you, flag assumptions, and ask only about missing details that could change the choice. Show me the brief and wait for my go-ahead before running the council.
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Install Portable LLM Council in two minutes with one copy-paste prompt or a verified ZIP upload, then run your first decision brief.">
+  <title>Get started · Portable LLM Council</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
+  <link rel="canonical" href="https://goolamabbas.github.io/portable-llm-council/get-started/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Get started · Portable LLM Council">
+  <meta property="og:description" content="Install Portable LLM Council in two minutes with one copy-paste prompt or a verified ZIP upload, then run your first decision brief.">
+  <meta property="og:url" content="https://goolamabbas.github.io/portable-llm-council/get-started/">
+  <meta property="og:image" content="https://goolamabbas.github.io/portable-llm-council/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portable LLM Council: five advisors, five blind reviews, one chair.">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Portable LLM Council</a>
+      <nav aria-label="Main navigation">
+        <a href="../#how-it-works">How it works</a>
+        <a href="../sample/">Example</a>
+        <a href="../when-to-use/">When to use</a>
+        <a aria-current="page" href="../get-started/">Get started</a>
+      </nav>
+    </div>
+  </header>
 
-My question and what I know so far: [Add your rough notes here.]</pre></div>
-<h3>Run the council on my brief</h3>
-<p>If you drafted the brief with your assistant, review it and reply, “Run the llm-council skill on this brief.” If you already know what you want to ask, fill in the template below.</p>
-<div class="codebox"><button type="button" class="copy" data-copy="decision">Copy council prompt</button><span class="copy-status" role="status" aria-live="polite"></span><pre id="decision">Use the llm-council skill to evaluate this decision.
+  <main id="main">
+    <div class="wrap reading">
+      <section class="subhero">
+        <p class="breadcrumb"><a href="../">← Back to overview</a></p>
+        <div class="eyebrow">Get started</div>
+        <h1>Set up in two minutes.<br>Bring a real decision.</h1>
+        <p class="lead">You do not need to be a programmer or use a terminal. Pick the path that matches the AI app you already use.</p>
+      </section>
+
+      <section class="step" id="choose-session">
+        <div class="eyebrow">Step 1 · Pick your app path</div>
+        <h2>Full blind council vs. single-chat apps</h2>
+        <div class="two">
+          <article class="card">
+            <span class="pill">Recommended · Full 11-worker blind council</span>
+            <h3>Desktop &amp; terminal apps with sub-agents</h3>
+            <p>True blind peer review needs an app that can launch separate blank-slate workers so reviewers cannot see who wrote each answer. Point-and-click desktop apps work with zero terminal setup:</p>
+            <ul>
+              <li><strong>Claude Desktop</strong> (open the <strong>Code</strong> tab, local computer) or Claude Code CLI</li>
+              <li><strong>ChatGPT Desktop</strong> (choose <strong>Codex</strong>, open any local folder) or Codex CLI</li>
+              <li><strong>OpenCode 2.x</strong> (Desktop or CLI)</li>
+              <li><strong>Factory Desktop</strong> or Droid CLI</li>
+              <li><strong>Cursor</strong>, <strong>Command Code</strong>, or <strong>Grok Build</strong></li>
+            </ul>
+            <p><a href="#install-prompt">Jump to the 1-line install prompt ↓</a></p>
+          </article>
+
+          <article class="card">
+            <span class="pill">Works on Free plans · 3-click ZIP upload</span>
+            <h3>Claude Web &amp; Claude Desktop Chat</h3>
+            <p>You can upload <code>llm-council.zip</code> directly in Claude (including Free plans). Because regular chat cannot run separate hidden reviewers, the skill will never fake blind review: it tells you honestly and offers an opt-in, labeled <strong>5-lens single-chat stress test</strong> instead.</p>
+            <p>Bonus: uploading the ZIP in Claude automatically syncs the shared skill into Claude Code (v2.1.273+) on the same account.</p>
+            <p><a href="#claude-zip">Jump to the 3-click ZIP upload ↓</a></p>
+          </article>
+        </div>
+
+        <details class="card-drawer">
+          <summary>Which session to open in each of the 7 apps (official docs &amp; notes)</summary>
+          <ul>
+            <li><strong>Claude Desktop / Claude Code:</strong> Open the <strong>Code</strong> tab on your local computer (or use the Claude Code CLI). Regular Chat and unified Cowork do not load the three local Claude Code role files. <a href="../skill/claude-code.html">Execution notes →</a> · <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer">Claude Code Desktop docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>ChatGPT Desktop / Codex:</strong> Switch to <strong>Codex</strong> and pick any ordinary folder on your computer where you want reports saved (also applies to Codex CLI and IDE extension). Hosted ChatGPT Work does not load local <code>~/.codex/agents/</code> files. <a href="../skill/codex.html">Execution notes →</a> · <a href="https://developers.openai.com/codex/app" target="_blank" rel="noopener noreferrer">ChatGPT Desktop docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>OpenCode 2.x:</strong> Use OpenCode Desktop or CLI version 2.x (check <code>opencode --version</code> if using the CLI). <a href="../skill/opencode.html">Execution notes →</a> · <a href="https://opencode.ai/v2/docs" target="_blank" rel="noopener noreferrer">OpenCode 2.x docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>Factory Desktop / Droid CLI:</strong> Any local session with the Task tool and custom droids enabled. <a href="../skill/factory-droid.html">Execution notes →</a> · <a href="https://docs.factory.ai/harness/subagents" target="_blank" rel="noopener noreferrer">Custom droids docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>Cursor:</strong> Use Agent in the Cursor desktop editor (loads personal <code>~/.cursor/agents/</code>). For Cursor CLI or Cloud Agents, install into the project’s <code>.cursor/agents/</code> folder because CLI/Cloud do not read your home folder. <a href="../skill/cursor.html">Execution notes →</a> · <a href="https://cursor.com/docs/subagents" target="_blank" rel="noopener noreferrer">Cursor subagents docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>Command Code:</strong> Use the local CLI (Desktop is in beta and does not yet include <code>/agents</code>). <a href="../skill/commandcode.html">Execution notes →</a> · <a href="https://commandcode.ai/docs/agents" target="_blank" rel="noopener noreferrer">Command Code agents docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>Grok Build:</strong> Use a Grok Build session (ordinary Grok chat is outside scope). <a href="../skill/grok-build.html">Execution notes →</a> · <a href="https://docs.x.ai/build/features/subagents" target="_blank" rel="noopener noreferrer">Grok Build subagents docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="step" id="install-prompt">
+        <div class="eyebrow">Step 2 · Install</div>
+        <h2>Option A: Paste one line into your AI app</h2>
+        <p>Open any of the 7 supported desktop or terminal apps above and paste this single instruction:</p>
+        <div class="codebox">
+          <div class="codebox-bar">
+            <button type="button" class="copy" data-copy="install">Copy install prompt</button>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <pre id="install">{{INSTALL_PROMPT}}</pre>
+        </div>
+        <p><strong>Why “for all my projects”?</strong> That installs the council into your personal folder so it works no matter which folder or project you open next. If you only want it inside one folder (or shared with teammates via Git), change the ending to <em>“for this project only”</em>.</p>
+        <p class="caption">Your assistant downloads the latest verified release archive, checks its SHA-256 hash against <code>SHA256SUMS</code>, backs up any older copy outside active skill folders, installs the shared skill plus the three matching roles, and reports what it installed. Approve file writes if prompted, then open a fresh chat if needed.</p>
+
+        <h3 id="claude-zip">Option B: Upload the verified ZIP (Claude Web &amp; Desktop, including Free plans)</h3>
+        <ol>
+          <li>Download <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/llm-council.zip">llm-council.zip ↓</a> (you can also download the <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/portable-llm-council-bundle.zip">full bundle with all 7 adapters ↓</a> and <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/SHA256SUMS">SHA256SUMS ↓</a>).</li>
+          <li>In Claude, open <strong>Settings → Capabilities</strong> and turn on <strong>Create and edit files</strong> (labeled <strong>Code execution and file creation</strong> on some accounts).</li>
+          <li>Go to <strong>Customize → Skills</strong>, click <strong>+ → + Create skill → Upload a skill</strong>, and select <code>llm-council.zip</code>.</li>
+          <li>Toggle <strong>llm-council</strong> on.</li>
+        </ol>
+
+        <details class="card-drawer">
+          <summary>Manual folder install &amp; CLI commands (macOS / Linux)</summary>
+          <p>Download and unzip <code>portable-llm-council-bundle.zip</code> from <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>, verify <code>shasum -a 256 -c SHA256SUMS</code>, and run only the lines for your app from inside <code>portable-llm-council/</code>:</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <button type="button" class="copy" data-copy="manual-skill">Copy shared skill command</button>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <pre id="manual-skill"># Shared skill (Codex, OpenCode 2.x, Factory Droid, Cursor, Command Code, Grok Build)
+mkdir -p "$HOME/.agents/skills"
+cp -R -n llm-council "$HOME/.agents/skills/"</pre>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <button type="button" class="copy" data-copy="manual-agents">Copy sub-agent commands</button>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <pre id="manual-agents"># Claude Code / Claude Desktop (Code tab)
+mkdir -p "$HOME/.claude/skills" "$HOME/.claude/agents"
+cp -R -n llm-council "$HOME/.claude/skills/"
+cp -n claude-llm-council/claude-subagents/*.md "$HOME/.claude/agents/"
+
+# Codex / ChatGPT Desktop (Codex)
+mkdir -p "$HOME/.codex/agents"
+cp -n codex-llm-council/codex-subagents/*.toml "$HOME/.codex/agents/"
+
+# OpenCode 2.x (verify `opencode --version` is 2.x first)
+mkdir -p "$HOME/.config/opencode/agents"
+cp -n opencode-llm-council/opencode-subagents/*.md "$HOME/.config/opencode/agents/"
+
+# Factory Desktop / Droid CLI
+mkdir -p "$HOME/.factory/droids"
+cp -n droid-llm-council/droid-subagents/*.md "$HOME/.factory/droids/"
+
+# Cursor Desktop Editor (for Cursor CLI, use &lt;project&gt;/.cursor/agents/ instead)
+mkdir -p "$HOME/.cursor/agents"
+cp -n cursor-llm-council/cursor-subagents/*.md "$HOME/.cursor/agents/"
+
+# Command Code
+mkdir -p "$HOME/.commandcode/agents"
+cp -n commandcode-llm-council/commandcode-subagents/*.md "$HOME/.commandcode/agents/"
+
+# Grok Build
+mkdir -p "$HOME/.grok/agents"
+cp -n grok-llm-council/grok-subagents/*.md "$HOME/.grok/agents/"</pre>
+          </div>
+          <p class="caption">Need per-project paths for sharing with a team? See <a href="https://github.com/goolamabbas/portable-llm-council/blob/main/docs/project-installation.md" target="_blank" rel="noopener noreferrer">project-only installation <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>.</p>
+        </details>
+      </section>
+
+      <section class="step" id="verify">
+        <div class="eyebrow">Step 3 · Quick check</div>
+        <h2>Confirm your app sees the skill and roles</h2>
+        <p>Start a fresh chat in your app and paste:</p>
+        <div class="codebox">
+          <div class="codebox-bar">
+            <button type="button" class="copy" data-copy="check">Copy check prompt</button>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <pre id="check">{{DISCOVERY_PROMPT}}</pre>
+        </div>
+        <p class="caption">Look for confirmation that this session discovers <code>llm-council</code> plus the advisor, reviewer, and chair roles. If anything is missing right after copying files, restart the app or open a fresh session and re-check.</p>
+      </section>
+
+      <section class="step" id="write-your-brief">
+        <div class="eyebrow">Step 4 · Bring your decision</div>
+        <h2>How much does the council need to know?</h2>
+        <p>A few honest sentences are plenty. Tell the council what you are choosing, what matters most, and any hard limit that would rule an option out.</p>
+
+        <h3>Example of a great short brief</h3>
+        <blockquote>Should we run a paid pilot or build the full product first? We have two developers and eight weeks to find a customer problem worth solving. Six prospects described the same problem. None has agreed to pay. We’d have to support the pilot by hand, and building the full product would take most of those eight weeks. We can’t hire this quarter.</blockquote>
+        <p>That is enough to start: the staffing cap makes the tradeoff concrete, the six interviews establish real evidence of the problem, and willingness to pay is clearly left open.</p>
+
+        <h3>Starting from rough notes? Let your AI draft the brief first</h3>
+        <p>Even “Our weekends fill up; should I hire someone?” is enough to begin. Paste this prompt with your rough notes and review the brief before spending a full council run:</p>
+        <div class="codebox">
+          <div class="codebox-bar">
+            <button type="button" class="copy" data-copy="prepare-brief">Copy drafting prompt</button>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <pre id="prepare-brief">Help me turn this into a neutral decision brief. Use what I’ve told you, flag assumptions, and ask only about missing details that could change the choice. Show me the brief and wait for my go-ahead before running the council.
+
+My question and what I know so far: [Add your rough notes here.]</pre>
+        </div>
+
+        <h3>Ready to run the council?</h3>
+        <p>If you drafted a brief together, just reply: <em>“Run the llm-council skill on this brief.”</em> Or fill in this template directly:</p>
+        <div class="codebox">
+          <div class="codebox-bar">
+            <button type="button" class="copy" data-copy="decision">Copy council prompt</button>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <pre id="decision">Use the llm-council skill to evaluate this decision.
 
 Decision: [What must I decide, and by when?]
 Objective: [What outcome matters most?]
 Options: [What alternatives am I considering?]
-Constraints: [Time, budget, people, and commitments.]
+Constraints: [Time, budget, people, and hard limits.]
 Evidence: [What do I know, and how do I know it?]
 Unknowns: [What am I assuming or still need to learn?]
 
 Recommend a course of action, explain what evidence would change it,
-and give me one concrete first step. Distinguish facts from assumptions.</pre></div><p>A complete run uses five advisors, five fresh reviewers, and one separate chair. Expect an HTML report and a Markdown transcript. Read the recommendation alongside its assumptions and limitations.</p><p><a href="https://github.com/goolamabbas/portable-llm-council/blob/main/docs/when-to-use.md#how-much-input-is-enough" target="_blank" rel="noopener noreferrer">How much input is enough? ↗ <span class="sr-only">(opens in a new tab)</span></a> · <a href="../sample/#original-brief">Read the completed ClearFold Laundry brief</a></p></section><section class="step"><div class="eyebrow">05 · Check the result</div><h2>Check your first completed run.</h2><p>By default, your assistant saves both files in the current project folder. Open the HTML report in your browser to read the recommendation. Open the Markdown transcript in a text editor to see the five advisor answers, five fresh reviews, and chair’s verdict. Check that the report reflects the returned answers. Incomplete rounds or an inability to preserve separate review contexts must be disclosed.</p><p class="caption">A full council uses 11 agent runs, so allow more time and tokens than for a direct answer.</p><div class="actions"><a class="button secondary" href="../sample/">See an example result</a><a href="https://github.com/goolamabbas/portable-llm-council/blob/main/docs/when-to-use.md" target="_blank" rel="noopener noreferrer">More decision examples ↗ <span class="sr-only">(opens in a new tab)</span></a></div></section></div></div></main><footer><div class="wrap"><div><p>Adapted from <a href="https://x.com/itsolelehmann/status/2038661433626333649">Ole Lehmann’s council workflow</a>, which draws on <a href="https://github.com/karpathy/llm-council">Andrej Karpathy’s LLM Council</a>. Shared methodology, with native execution for different environments.</p><p>By Yusuf Goolamabbas · MIT for the author’s contributions.</p></div><div class="footerlinks"><a href="https://github.com/goolamabbas/portable-llm-council/blob/main/docs/attribution.md" target="_blank" rel="noopener noreferrer">Credits & source terms ↗ <span class="sr-only">(opens in a new tab)</span></a><a href="https://github.com/goolamabbas/portable-llm-council/releases" target="_blank" rel="noopener noreferrer">Releases ↗ <span class="sr-only">(opens in a new tab)</span></a><a href="https://github.com/goolamabbas/portable-llm-council" target="_blank" rel="noopener noreferrer">Source ↗ <span class="sr-only">(opens in a new tab)</span></a></div></div></footer></body></html>
+and give me one concrete first step. Distinguish facts from assumptions.</pre>
+        </div>
+        <p><a href="../when-to-use/">More copyable decision prompts →</a> · <a href="../sample/#original-brief">Read the full ClearFold Laundry brief →</a></p>
+      </section>
+
+      <section class="step" id="check-result">
+        <div class="eyebrow">Step 5 · Review your output</div>
+        <h2>Read the report, audit the transcript</h2>
+        <p>Your assistant saves two files in your current folder: an interactive <strong>HTML report</strong> (open it in any browser to scan the recommendation, agreements, and disagreements) and a complete <strong>Markdown transcript</strong> containing all five advisor answers, all five blind reviews, the revealed A–E mapping, and the chair’s verdict.</p>
+        <p class="caption">A complete council runs 11 separate workers, so allow a couple of minutes and more usage than a single reply. If any round could not finish, the report marks itself incomplete instead of guessing.</p>
+        <div class="actions">
+          <a class="button secondary" href="../sample/">See a worked example →</a>
+          <a class="button secondary" href="../when-to-use/">When to use a council →</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <p>Adapted from <a href="https://x.com/itsolelehmann/status/2038661433626333649" target="_blank" rel="noopener noreferrer">Ole Lehmann’s council workflow <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>, which draws on <a href="https://github.com/karpathy/llm-council" target="_blank" rel="noopener noreferrer">Andrej Karpathy’s LLM Council <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>.</p>
+        <p>By Yusuf Goolamabbas · <a href="../license/">MIT License</a> for the author’s contributions.</p>
+      </div>
+      <div class="footerlinks">
+        <a href="../skill/">Skill &amp; roles</a>
+        <a href="../credits/">Credits</a>
+        <a href="../license/">License</a>
+        <a href="https://github.com/goolamabbas/portable-llm-council/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+        <a href="https://github.com/goolamabbas/portable-llm-council" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
