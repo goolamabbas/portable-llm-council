@@ -2,15 +2,15 @@
 
 Standing editorial, skill, and technical rules for updating this repository and its GitHub Pages site.
 
-## Audience, Harnesses & Voice
-- **Primary audience:** Everyday AI users (founders, managers, analysts, writers, and developers) who want real blind peer review on consequential decisions.
-- **Fail-closed isolation & honest harness coverage:** A full 11-worker blind council requires **both** the shared `llm-council` skill **and** the three isolated native role files (`council-advisor`, `council-reviewer`, `council-chair`, or `council_*` in Codex). All **7 supported harnesses** (Claude Code, Codex / ChatGPT Desktop, OpenCode 2.x, Droid, Cursor, Command Code, Grok Build) fail closed if any role is missing — never silently fall back to an unrestricted generic sub-agent, and never guess sub-agent paths for unlisted harnesses. Keep single-chat ZIP upload (Claude Web, Desktop, or Cowork, including Free plans) transparent as an opt-in labeled 5-lens stress test (not a blind council).
+## Audience, Minimum Requirement & Voice
+- **Primary audience:** Everyday AI users worldwide (founders, managers, analysts, writers, developers, and emerging-market readers running open-source/open-weight or commercial models via harnesses like OpenCode 2.x and Command Code).
+- **Minimum harness requirement (fail closed, no single-chat fallback):** A real blind-review council requires **both** the shared `llm-council` skill **and** the three isolated native role files (`council-advisor`, `council-reviewer`, `council-chair`, or `council_*` in Codex) on one of the **7 verified harnesses** (OpenCode 2.x, Command Code, Claude Code, Codex / ChatGPT Desktop, Droid, Cursor, Grok Build). All seven fail closed if any role is missing, and single-chat surfaces (Claude Web, Desktop Chat, Cowork, ChatGPT Web/Work, ordinary Grok chat) are unsupported — stop cleanly rather than faking blind review or offering a single-chat substitute. Never guess sub-agent paths for unlisted harnesses.
 - **Natural tool names:** Refer to **OpenCode**, **Command Code**, **Droid**, **Cursor**, **Claude Code**, **Codex**, and **Grok Build** naturally; add a surface qualifier (Web, Desktop, Cowork, TUI, CLI, Code tab) only when a concrete instruction, behavior, or path depends on that surface.
 - **Plain, confident prose & live verification:** Lead with why blind peer review beats asking one AI (or five models in one chat). Cut repeated disclaimers and verify official vendor docs before changing onboarding paths, plan details, or sub-agent schemas (updating the check date in `llm-council/references/*.md`).
 
 ## Single Source of Truth & Skill Hygiene
 - Keep one shared methodology in `llm-council/SKILL.md` and `llm-council/references/subagents.md`; keep harness-specific details in `llm-council/references/*.md` and `*-llm-council/*-subagents/`.
-- Keep root `SKILL.md` lean with plain-English triggers + crisp negative triggers; never allow faking blind peer review in a single context window or running an unisolated council silently.
+- Keep root `SKILL.md` lean with plain-English triggers + crisp negative triggers; never allow faking blind peer review in a single context window or running an unisolated council.
 - Preserve historical run records in `examples/` unchanged; put editorial summaries in `site/templates/` and verification notes in separate files.
 
 ## Site Build, Markdown & QA Gate
