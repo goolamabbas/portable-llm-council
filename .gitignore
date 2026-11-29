@@ -8,5 +8,6 @@ __pycache__/
 /council-report-*.html
 /council-transcript-*.md
 
-# Generated GitHub Pages output
+# Generated GitHub Pages output and release archives
 _site/
+dist/

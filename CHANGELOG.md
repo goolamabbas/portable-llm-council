@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-11-29
+
+- Fix Codex custom-agent isolation: replace ignored `sandbox_mode = "read-only"` with documented `[features]` and `[skills]` disable keys in all three Codex TOML definitions and update `references/codex.md`.
+- Broaden `llm-council/SKILL.md` frontmatter triggers for everyday phrasing, trim forensic repetition out of the root skill, relax reviewer target length to 150-250 words for arithmetic verification, and add an explicit opt-in labeled 5-lens single-chat stress test fallback when subagent isolation is unavailable.
+- Harmonize Factory Droid subagent prompt bodies and refresh adapter docs against live official vendor documentation (Cursor CLI project-only agent scope, Grok Build `run_in_background`, Claude synced skills, OpenCode Desktop, Factory pin fallback).
+- Add root `install.md`, root `AGENTS.md`, and deterministic `scripts/package-release.py` shipping `llm-council.zip`, `portable-llm-council-bundle.zip`, and `SHA256SUMS`.
+- Overhaul the GitHub Pages site for everyday users: sharper hero and comparison card, consolidated ClearFold section, non-programmer onboarding first, rendered subpages (`when-to-use`, `skill`, `credits`, `license`, verification checks) inside site chrome with parent back-links, rendered Markdown for embedded brief/answers, standardized arrows/accessibility, and clean `minmax(0, 1fr)` responsive CSS.
+
 ## 0.3.0 — 2026-11-20
 
 - OpenCode now requires 2.x. Package the V2 council roles and use background child reports to collect each round. Update the shared skill alongside existing role files when upgrading.

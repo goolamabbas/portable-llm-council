@@ -1,29 +1,31 @@
 # When to use the council
 
-Use the council when a decision has meaningful consequences and examining competing arguments could change what you do. You do not need a huge company or a particular budget. Consider what a wrong decision would cost you in time, money, or missed opportunities, and how difficult it would be to undo.
+Use Portable LLM Council when getting a decision wrong would cost you real time, money, or trust, and testing competing angles could change what you choose. You do not need to be a developer or run a large company. The same structure works for hiring, pricing, signing a major contract, picking a job offer, or deciding a product roadmap.
 
-The full council uses 11 worker runs and asks you to read a synthesis. It costs more time and model usage than one response. These guidelines are practical heuristics, not a benchmark proving when the council outperforms a single assistant.
+A full run uses 11 separate worker calls (five advisors, five blind reviewers, one chair), so it takes a couple of minutes and uses more model allowance than a single chat reply. Save it for choices that are hard to undo.
 
-## Is it worth invoking?
+## Council, single chat, or small experiment?
 
-A good candidate has three features:
+A strong council candidate has three traits:
 
-- **Consequences:** getting it wrong would consume meaningful time, money, opportunity, or trust.
-- **Tradeoffs:** plausible options serve different goals, or you suspect the framing itself is wrong.
-- **Useful inputs:** you can describe your objective, constraints, and what you know well enough for specific analysis.
+- **Real stakes:** Getting it wrong costs meaningful time, money, runway, or credibility.
+- **Genuine tradeoffs:** Two or more plausible paths serve competing goals, or you suspect you might be asking the wrong question.
+- **Concrete facts:** You can describe what you want, what limits you cannot cross, and what you actually know versus what you are guessing.
 
-Skip it when a factual lookup, a direct edit, a short comparison, or a small reversible experiment will settle the question. If missing evidence is the main obstacle, gather that evidence first. Eleven analyses of the same unsupported assumption do not make it true.
+Skip the council when a quick lookup, a direct edit, or a cheap reversible test will settle the question faster. If missing facts are the real bottleneck, gather those facts first: eleven perspectives on the same guess still cannot prove it true.
 
-| Request | Better starting point |
+| Decision or task | Better starting point |
 | --- | --- |
-| Fix a typo, summarize an article, or explain a setting | One ordinary assistant response |
-| Choose between two easily reversible button labels | Try a version or run a small test |
-| Find whether a service supports a required feature | Check current documentation or test it |
-| Choose a migration strategy with downtime, staffing, and rollback tradeoffs | Council after collecting the technical facts |
-| Decide between a paid pilot and a full launch with limited runway | Council with customer evidence and capacity constraints |
-| Decide something consequential but provide no objective or context | Clarify the decision and gather inputs first |
+| Fix a draft, summarize a document, or explain a setting | One ordinary AI reply |
+| Pick between two reversible landing-page headlines | Run a small test |
+| Check whether a vendor supports a required feature | Read the docs or test it directly |
+| Sign a long-term client contract that strains cash flow or capacity | Full council with your real numbers and floor |
+| Choose between hiring full-time, using a contractor, or saying no to work | Full council with budget, workload, and goals |
+| Decide between a paid pilot and building the full product first | Full council with customer evidence and runway |
+| Choose a risky technical migration with downtime and rollback tradeoffs | Full council after collecting system facts |
+| Evaluate a career move or job offer with competing personal priorities | Full council with your constraints and non-negotiables |
 
-If unsure, ask for a scope check before invoking the skill:
+If you are unsure whether a choice warrants a full council, ask for a quick scope check first:
 
 ```text
 Help me decide whether this needs a full council, a single analysis,
@@ -35,64 +37,67 @@ What I know and what remains uncertain: ...
 
 ## How much input is enough?
 
-A few focused paragraphs can be enough. Aim to supply the following, rather than meeting a word count:
+A few focused paragraphs are plenty. Aim to cover these five pieces instead of trying to write a long memo:
 
-- The decision and intended outcome.
-- The options you see, including doing nothing when relevant.
-- Constraints: available time, budget, people, deadline, and reversibility.
-- Evidence so far, with assumptions and unknowns labeled separately.
-- What would make an option unacceptable or change your mind.
+- **The decision and deadline:** What you must choose and by when.
+- **Your real objective:** What a good outcome looks like for you.
+- **The options on the table:** Including doing nothing if that is realistic.
+- **Hard limits:** Time, cash floor, staffing, or commitments you will not break.
+- **Facts vs. unknowns:** What you know for sure, and what you are still assuming.
 
-Attach relevant evidence when needed, but avoid a large unsorted dump. The coordinator can ask for missing details and prepare a common brief. More text is useful only when it changes the analysis. Do not invent numbers to fill the template.
+Attach supporting notes when useful, but skip dumping unrelated files. Do not invent numbers to fill a blank; marking a number as unknown helps the council tell you whether you need to check it before deciding.
 
-## Example prompts
+## Copyable example prompts
 
-These are illustrative scenarios. Replace their facts with your own. Each invokes the full council, not a shortened substitute.
+Replace these illustrative scenarios with your own facts.
 
-### Product scope
+### Small business: hire help or cap weekend bookings?
+
+```text
+Use the llm-council skill to evaluate whether I should hire a part-time
+assistant for weekends, raise prices, or cap bookings where they are.
+
+Goal: grow net take-home pay while getting at least two weekends off each month.
+Facts: We turn away 3 to 4 weekend bookings most months at $450 average revenue
+and about $120 in direct supplies per job. Training a part-timer would take
+three weekends of my time and cost $28/hour for 12 hours a weekend.
+Constraints: I cannot risk quality drops with repeat clients, and cash reserve
+must stay above $6,000.
+Unknowns: Whether raising weekend prices by 15% would cut demand or just filter
+out lower-margin jobs.
+Recommend a direction, tell me what would change it, and give one concrete first step.
+```
+
+### Startup / product: paid pilot or full product first?
 
 ```text
 Use the llm-council skill to evaluate whether we should run a paid pilot
 or build the full product first.
 
-Our goal is to find a repeatable customer problem within eight weeks.
-We have two developers. Six prospective customers described the same
-workflow problem, but none has committed to paying. A pilot would require
-manual support; the full product would consume most of those eight weeks.
-We cannot hire this quarter. Treat willingness to pay as unknown.
-Evaluate the options, challenge the framing, and recommend one next step.
+Goal: find a repeatable customer problem worth paying for within eight weeks.
+Team & limits: Two developers, no hiring this quarter.
+Evidence: Six prospective customers described the same workflow bottleneck in
+interviews, but none has committed to pay yet.
+Tradeoff: A pilot requires manual support by hand; building the full product
+takes most of the eight weeks. Treat willingness to pay as unknown.
+Evaluate the options, challenge our framing, and recommend one first step.
 ```
 
-### Technical strategy
+### Engineering: incremental migration or clean-slate cutover?
 
 ```text
 Use the llm-council skill to evaluate an incremental migration versus
 replacing our billing service in one cutover.
 
-Our goal is to reduce maintenance without disrupting invoices. Two
-engineers can work on this for six weeks. The attached assessment lists
-the dependencies, incident history, and rollback options. The replacement
-passed a prototype test, but production load behavior is unverified.
-We cannot miss a billing cycle. Analyze the tradeoffs using the supplied
-evidence and identify any check needed before committing.
-```
-
-### Allocation of a small team's time
-
-```text
-Use the llm-council skill to evaluate whether our next month should focus
-on onboarding improvements or acquiring more trial users.
-
-We want more retained paying customers. We have one engineer and one
-founder available. The attached funnel data shows where trials stop,
-and the interview notes distinguish observed issues from our guesses.
-We can fund one substantial initiative this month. Attribution is weak,
-so do not assume the interviews prove causation. Recommend a direction
-and the first action that would test its key assumption.
+Goal: cut ongoing maintenance without disrupting customer invoices.
+Constraints: Two engineers for six weeks; we cannot miss a monthly billing cycle.
+Evidence: The attached notes list dependencies, past incidents, and rollback
+steps. The replacement passed a prototype test, but production load behavior
+is unverified.
+Weigh the tradeoffs from the supplied evidence and name any decisive check
+needed before committing.
 ```
 
 ## What to expect
 
-Five advisor perspectives, five fresh anonymous reviews, and a chair's recommendation, with an HTML report and Markdown transcript. The useful output may be a reframed question or a decisive experiment rather than confidence in either original option.
-
-Agreement is not verification. Consequential claims still need supporting evidence. The skill should disclose missing rounds or isolation limits instead of presenting an incomplete run as a full council.
+You get an interactive **HTML report** to scan in your browser and a complete **Markdown transcript** with all five advisor answers, all five blind reviews, the chair's verdict, and any math or factual checks. Sometimes the best output is not picking Option A or B, but spotting a better hybrid or a two-hour check that settles the decision before you spend money.
