@@ -4,7 +4,7 @@ Choose **personal installation** ("for all my projects") when you want the counc
 
 ## Required project paths (7 supported harnesses)
 
-A full isolated blind-review council requires **both** the shared `llm-council/` skill folder **and** the three native role files (`council-advisor`, `council-reviewer`, `council-chair`, or `council_*` in Codex) for your harness. All supported harnesses fail closed if any of the three roles is missing rather than silently falling back to an unrestricted generic worker.
+A full isolated blind-review council requires **both** the shared `llm-council/` skill folder **and** the three native role files (`council-advisor`, `council-reviewer`, `council-chair`, or `council_*` in Codex) for your harness. If any of the three roles is missing or unregistered, your assistant stops and reports what is missing rather than quietly falling back to an unrestricted worker.
 
 All paths below are relative to the **target project root**.
 

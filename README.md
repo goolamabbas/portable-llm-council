@@ -17,7 +17,7 @@ True blind peer review has a clear minimum requirement: a harness and surface th
   - **Droid** (Factory, desktop and CLI)
   - **Cursor** (editor and CLI)
   - **Grok Build**
-- **Fail-closed isolation:** Every supported harness fails closed if any of the three council roles is missing or unregistered, stopping to report the setup gap rather than silently falling back to an unrestricted generic worker.
+- **No silent downgrade:** If any of the three council roles is missing or unregistered, your assistant stops and tells you what is missing instead of falling back to an unrestricted worker.
 - **Single-chat apps are not supported:** Claude Web, Claude Desktop Chat, Cowork, ChatGPT Web/Work, and ordinary Grok chat do not load isolated sub-agent role files. Rather than faking blind review or substituting a single-chat prompt, the skill stops cleanly and points to the supported harnesses above.
 
 Additional harnesses may be added in future releases once their sub-agent schemas, isolation controls, and file locations are verified.
