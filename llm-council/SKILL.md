@@ -2,7 +2,7 @@
 name: llm-council
 description: "Run a five-advisor council with blind peer review for consequential decisions. Use when the user asks for a council, wants to pressure-test a decision, weigh major tradeoffs, stress-test a plan, or get a devil's advocate view on a hard-to-reverse choice; skip quick critiques, simple pros/cons, and routine factual or writing tasks."
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # LLM Council
@@ -12,15 +12,15 @@ Help the user examine a consequential decision beyond the framing and assumption
 ## Prepare
 
 1. **Frame a neutral decision brief** from the user's question and available context: objective, options, constraints, stakes, facts, and unknowns. Ask only when a missing detail would materially change the choice and cannot be handled with an explicit conditional assumption. Keep facts clearly separate from assumptions.
-2. **Load the method and matching harness adapter.** Read [subagent assignments and dispatch templates](references/subagents.md) for the roles, lenses, packet templates, and recording rules. Identify the active harness from the current runtime (not the selected model) and read the matching adapter when dispatch, isolation, or capacity needs clarification: [Claude Code](references/claude-code.md), [Codex](references/codex.md), [Cursor](references/cursor.md), [Command Code](references/commandcode.md), [Factory Droid](references/factory-droid.md), [Grok Build](references/grok-build.md), or [OpenCode 2.x](references/opencode.md).
-3. **Verify the minimum harness requirement and role versions.** This council requires **both** this skill and the three registered isolated council roles (`council-advisor`, `council-reviewer`, `council-chair`, or `council_advisor`, `council_reviewer`, `council_chair` in Codex). Verify that all three roles are discoverable before starting (reusing checks already established in the current session unless runtime or config changes). When role files are inspectable on disk, check that their `portable-llm-council-version` marker matches this skill's version (`0.6.0`) and warn the user if older role files are still installed. **If any role is missing, unregistered, or unsupported by the active surface, stop cleanly and tell the user what is missing** instead of falling back to an unrestricted generic subagent or roleplaying a council in a single chat window.
+2. **Load the method and matching harness adapter.** Read [subagent assignments and dispatch templates](references/subagents.md) for the roles, lenses, packet templates, and recording rules. Identify the active harness from the current runtime (not the selected model) and read the matching adapter when dispatch, isolation, or capacity needs clarification: [Claude Code](references/claude-code.md), [Codex](references/codex.md), [Command Code](references/commandcode.md), [Factory Droid](references/factory-droid.md), or [OpenCode 2.x](references/opencode.md).
+3. **Verify the minimum harness requirement and role versions.** This council requires **both** this skill and the three registered isolated council roles (`council-advisor`, `council-reviewer`, `council-chair`, or `council_advisor`, `council_reviewer`, `council_chair` in Codex). Verify that all three roles are discoverable before starting (reusing checks already established in the current session unless runtime or config changes). When role files are inspectable on disk, check that their `portable-llm-council-version` marker matches this skill's version (`0.7.0`) and warn the user if older role files are still installed. **If any role is missing, unregistered, or unsupported by the active surface, stop cleanly and tell the user what is missing** instead of falling back to an unrestricted generic subagent or roleplaying a council in a single chat window.
 
 ## Minimum harness requirement
 
 True blind peer review requires isolated worker contexts with tool and memory restrictions (where the harness supports them) so reviewers do not inherit prior runs, identity labels, or peer critiques.
 
 - **Missing roles on a supported harness:** Stop and tell the user which role files are missing (or to restart or open a fresh session after installing them). Never silently substitute a generic unrestricted subagent.
-- **Single-chat apps or unsupported surfaces** (for example Claude Web, Claude Desktop Chat, Cowork, ChatGPT Web/Work, or ordinary Grok chat): **Stop cleanly** rather than faking a blind council or running a single-chat substitute. State clearly that this skill requires a supported sub-agent harness with its three council role files installed (OpenCode 2.x, Command Code, Claude Code, Codex / ChatGPT Desktop, Droid, Cursor, or Grok Build).
+- **Single-chat apps or unsupported surfaces** (for example Claude Web, Claude Desktop Chat, Cowork, ChatGPT Web/Work, or unlisted harnesses): **Stop cleanly** rather than faking a blind council or running a single-chat substitute. State clearly that this skill requires a supported sub-agent harness with its three council role files installed (OpenCode 2.x, Command Code, Claude Code, Codex / ChatGPT Desktop, or Droid).
 
 ## Run the council
 
@@ -31,7 +31,7 @@ True blind peer review requires isolated worker contexts with tool and memory re
 ## Preserve what makes this useful
 
 - **Complete packets, intact answers.** Assemble every worker packet from the shared templates and check all required inputs before sending. Never replace worker text with coordinator summaries. Where deterministic tools are available, verify advisor answer integrity (for example by SHA-256 hash) before sending packets to reviewers and the chair.
-- **Protect review boundaries.** Keep mappings, prior reviews, and working records outside worker-readable project folders where supported (especially on read-only harnesses such as Cursor and Grok Build), and write public artifacts only after the chair finishes. Disclose the active harness's actual tool, MCP, and ambient-instruction boundaries honestly.
+- **Protect review boundaries.** Keep mappings, prior reviews, and working records outside worker-readable project folders where supported, and write public artifacts only after the chair finishes. Disclose the active harness's actual tool, MCP, and ambient-instruction boundaries honestly.
 - **Separate contexts beat speed.** Never reuse an advisor context as a reviewer or let reviewers inherit the coordinator's preferred answer.
 - **Verify consequential facts and numbers.** Shared-model agreement is not factual proof. The coordinator (not the tool-less chair) uses available tools to check decision-critical facts and calculations or flags them as unresolved.
 - **Recover cleanly, never fabricate.** Recover outstanding worker results through the app's supported lifecycle before marking a round incomplete. Fix material packet defects using the replacement rule in `references/subagents.md`. If a round still cannot complete, report the blocker rather than inventing missing reviews or a chair verdict.

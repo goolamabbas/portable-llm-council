@@ -20,7 +20,7 @@ The docs describe separate contexts, but do not specify all parent-history inher
 
 ## Tool and model settings
 
-These files deliberately omit `tools`: Command Code documents that as granting none. Workers return text; the coordinator gathers evidence and writes artifacts. This implements the existing supplied-input boundary without Cursor-only `readonly` or `is_background` keys. Models inherit via `model: inherit`; pin a supported `/model` ID only when requested. Omitted `reasoningEffort` uses the model default, not necessarily the session effort. Leave `permissionMode` unset to inherit session policy. [Agent settings](https://commandcode.ai/docs/agents)
+These files deliberately omit `tools`: Command Code documents that as granting none. Workers return text; the coordinator gathers evidence and writes artifacts. This implements the existing supplied-input boundary directly via Command Code's native schema. Models inherit via `model: inherit`; pin a supported `/model` ID only when requested. Omitted `reasoningEffort` uses the model default, not necessarily the session effort. Leave `permissionMode` unset to inherit session policy. [Agent settings](https://commandcode.ai/docs/agents)
 
 ## Known limits
 

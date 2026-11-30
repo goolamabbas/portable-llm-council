@@ -1,32 +1,33 @@
 # Portable LLM Council
 
-**[Explore the guide](https://goolamabbas.github.io/portable-llm-council/)** · **[See a real worked example](https://goolamabbas.github.io/portable-llm-council/sample/)** · **[Get started](https://goolamabbas.github.io/portable-llm-council/get-started/)**
+**[Explore the guide](https://goolamabbas.github.io/portable-llm-council/)** · **[See real worked examples](https://goolamabbas.github.io/portable-llm-council/sample/)** · **[Get started](https://goolamabbas.github.io/portable-llm-council/get-started/)**
 
 Ask one AI "How much of a discount should I offer to win this client?" and it will happily calculate 10% off your margin without ever asking whether price is the real problem.
 
 **Portable LLM Council** runs your consequential decision through **five independent AI advisors**, **five blind peer reviews** (with rotated reading order and per-reviewer `A-E` labels to balance reading position), and **one separate anonymized chair** that weighs the arguments before lens labels are revealed. The coordinator checks decision-critical math and saves an interactive HTML report plus a full Markdown transcript. It pairs one shared [Agent Skill](https://agentskills.io/) (`SKILL.md`) with three native sub-agent roles (`council-advisor`, `council-reviewer`, `council-chair`) that restrict worker tools as tightly as each harness allows.
 
-**Why "portable"?** You are not locked into one AI vendor, app, or price tier. The same council runs across seven apps: **OpenCode 2.x**, **Command Code**, **Claude Code**, **Codex / ChatGPT Desktop**, **Droid**, **Cursor**, and **Grok Build**. Low-cost plans on harnesses like **OpenCode 2.x** and **Command Code** unlock capable open-source and open-weight models so readers everywhere (including in emerging markets) are not priced out. And whether you switch models inside one multi-model harness or run across multiple subscriptions, you can test the exact same method on different models and see how model choice changes the verdict.
+**Why "portable"?** You are not locked into one AI vendor, app, or price tier. The same council runs across five well-isolated apps: **OpenCode 2.x**, **Command Code**, **Claude Code**, **Codex / ChatGPT Desktop**, and **Droid**. Low-cost plans on harnesses like **OpenCode 2.x** and **Command Code** unlock capable open-source and open-weight models so readers everywhere (including in emerging markets) are not priced out. And whether you switch models inside one multi-model harness or run across multiple subscriptions, you can test the exact same method on different models and see how model choice changes the verdict.
 
 ## Minimum harness requirement & supported harnesses
 
 True blind peer review has a clear minimum requirement: a harness and surface that can load **both** the shared `llm-council` skill **and** three native sub-agent role files, launching 11 separate blank-slate workers.
 
-- **7 supported harnesses** (3 with published end-to-end runs in this repo: Claude Code, Droid, and OpenCode 2.x; 4 schema-checked against live vendor docs — see table below for each harness's exact isolation boundaries and verification status).
+- **5 supported harnesses** (3 with published end-to-end runs in this repo: Claude Code, Droid, and OpenCode 2.x; 2 schema-checked against live vendor docs: Command Code and Codex — all five disable file-read and shell tools in their worker role files).
 - **No silent downgrade:** If any of the three council roles is missing or unregistered, your assistant stops and tells you what is missing instead of falling back to an unrestricted worker.
-- **Single-chat apps are not supported:** Claude Web, Claude Desktop Chat, Cowork, ChatGPT Web/Work, and ordinary Grok chat do not load local sub-agent role files. Rather than faking blind review or substituting a single-chat prompt, the skill stops cleanly and points to the supported harnesses below.
+- **Single-chat apps are not supported:** Claude Web, Claude Desktop Chat, Cowork, and ChatGPT Web/Work do not load local sub-agent role files. Rather than faking blind review or substituting a single-chat prompt, the skill stops cleanly and points to the supported harnesses below.
+- **Paused harnesses:** Cursor (renamed to Grok Build on November 30, 2026) and the Grok Build Terminal UI are paused while Grok Build 2.0's unified sub-agent schema and isolation boundaries settle.
 
 Additional harnesses may be added in future releases once their sub-agent schemas, isolation controls, and file locations are verified.
 
 ## Install in two minutes
 
-Open any of the seven supported harnesses and paste this single line (pinned to release `v0.6.0`):
+Open any of the five supported harnesses and paste this single line (pinned to release `v0.7.0`):
 
 ```text
-Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v0.6.0/install.md and install llm-council and its three sub-agents for all my projects.
+Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v0.7.0/install.md and install llm-council and its three sub-agents for all my projects.
 ```
 
-Your assistant downloads `portable-llm-council-bundle.zip` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.6.0), checks its SHA-256 hash against `SHA256SUMS`, backs up any older copy, installs the shared `llm-council` skill plus the three matching role files for your harness, and checks discovery and version match. Say **"for this project only"** instead of **"for all my projects"** if you only want it inside one folder. (Works on macOS, Linux, and Windows; manual shell commands below are macOS/Linux.)
+Your assistant downloads `portable-llm-council-bundle.zip` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.7.0), checks its SHA-256 hash against `SHA256SUMS`, backs up any older copy, installs the shared `llm-council` skill plus the three matching role files for your harness, and checks discovery and version match. Say **"for this project only"** instead of **"for all my projects"** if you only want it inside one folder. (Works on macOS, Linux, and Windows; manual shell commands below are macOS/Linux.)
 
 ## How the council works
 
@@ -48,17 +49,15 @@ Each advisor receives the exact same decision brief and examines it through one 
 
 ## Supported harnesses, isolation boundaries & status
 
-Tool isolation depends on what each harness exposes in its sub-agent schema — no harness is an OS sandbox, and read-only harnesses still allow file reads. See [project-only installation](docs/project-installation.md) for per-project directory mappings.
+Tool isolation depends on what each harness exposes in its sub-agent schema — no harness is an OS sandbox, and ambient instructions or inherited MCP settings still vary by app. See [project-only installation](docs/project-installation.md) for per-project directory mappings.
 
 | Harness | Personal skill & agent paths | Isolation level (per live vendor docs) | Repo status | Notes |
 | --- | --- | --- | --- | --- |
 | **Claude Code** (including Desktop Code tab) | `~/.claude/skills/llm-council/` · `~/.claude/agents/` | **No tools** (`tools: []`, `omitClaudeMd: true`); managed policy & environment details still load | **Published end-to-end run** | [Claude notes](llm-council/references/claude-code.md) |
 | **Droid** (Factory) | `~/.agents/skills/llm-council/` · `~/.factory/droids/` | **Minimal tools** (`tools: []` observed, `mcpServers: []`); `TodoWrite`, `Skill`, and `AGENTS.md` still load | **Published end-to-end run** | [Droid notes](llm-council/references/factory-droid.md) |
+| **OpenCode 2.x** | `~/.agents/skills/llm-council/` · `~/.config/opencode/agents/` | **Deny-all permissions** (verified via `opencode debug agents` on v2.4.3); project/ambient instructions still load | **Published end-to-end run** | [OpenCode 2.x notes](llm-council/references/opencode.md) |
 | **Command Code** | `~/.agents/skills/llm-council/` · `~/.commandcode/agents/` | **No tools** (`tools` omitted = none); parent-history details undocumented | Schema-checked | [Command Code notes](llm-council/references/commandcode.md) |
-| **OpenCode 2.x** | `~/.agents/skills/llm-council/` · `~/.config/opencode/agents/` | **Deny-all permissions**; project/ambient instructions still load | **Published end-to-end run** | [OpenCode 2.x notes](llm-council/references/opencode.md) |
 | **Codex** (CLI, IDE, local desktop) | `~/.agents/skills/llm-council/` · `~/.codex/agents/` | **Shell/apps/plugins/memory/skills disabled**; parent `mcp_servers` still inherit | Schema-checked | [Codex notes](llm-council/references/codex.md) |
-| **Grok Build** | `~/.agents/skills/llm-council/` · `~/.grok/agents/` | **Read-only (`tools: Read`)**, no MCP; keep working records outside project folder | Schema-checked | [Grok Build notes](llm-council/references/grok-build.md) |
-| **Cursor** | `~/.agents/skills/llm-council/` · `~/.cursor/agents/` (editor; CLI uses `.cursor/agents/`) | **Read-only + inherits all parent tools & MCP** (weakest isolation; keep working records outside workspace) | Schema-checked | [Cursor notes](llm-council/references/cursor.md) |
 
 ## Verify discovery
 
@@ -76,7 +75,7 @@ available. Do not run a council yet.
 
 Download `portable-llm-council-bundle.zip` and `SHA256SUMS` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/latest), verify the checksum (`shasum -a 256 -c SHA256SUMS`), unzip it, and `cd portable-llm-council`. (These commands are for macOS and Linux; on Windows, use the 1-line assistant prompt above or copy the matching folders into `%USERPROFILE%\.agents\skills\` and your harness's agents directory.)
 
-**1. Shared skill (for OpenCode 2.x, Command Code, Codex, Droid, Cursor, Grok Build):**
+**1. Shared skill (for OpenCode 2.x, Command Code, Codex, and Droid):**
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
@@ -106,14 +105,6 @@ cp -i codex-llm-council/codex-subagents/*.toml "$HOME/.codex/agents/"
 # Droid (Factory)
 mkdir -p "$HOME/.factory/droids"
 cp -i droid-llm-council/droid-subagents/*.md "$HOME/.factory/droids/"
-
-# Cursor editor (for Cursor CLI or Cloud Agents, copy into <project>/.cursor/agents/ instead)
-mkdir -p "$HOME/.cursor/agents"
-cp -i cursor-llm-council/cursor-subagents/*.md "$HOME/.cursor/agents/"
-
-# Grok Build
-mkdir -p "$HOME/.grok/agents"
-cp -i grok-llm-council/grok-subagents/*.md "$HOME/.grok/agents/"
 ```
 
 </details>
@@ -121,11 +112,11 @@ cp -i grok-llm-council/grok-subagents/*.md "$HOME/.grok/agents/"
 ## Package layout & maintenance
 
 - `llm-council/`: the shared Agent Skill (`SKILL.md`), shared assignments (`references/subagents.md`), harness execution notes (`references/*.md`), and Codex UI metadata (`agents/openai.yaml`).
-- `*-llm-council/*-subagents/`: required native role definitions for the seven supported harnesses (21 files total, version-stamped to match `SKILL.md`).
+- `*-llm-council/*-subagents/`: required native role definitions for the five supported harnesses (15 files total, version-stamped to match `SKILL.md`).
 - `install.md`: assistant-led verified installation guide.
 - `scripts/package-release.py`: deterministic builder for `dist/portable-llm-council-bundle.zip` and `dist/SHA256SUMS`.
 - `site/`: static GitHub Pages builder (`node site/build.mjs`, zero npm packages required; see [website maintenance](site/README.md)).
-- `examples/`: preserved historical runs (`commercial-laundry` and `workshop-or-course`).
+- `examples/`: preserved historical runs (`commercial-laundry`, `consultant-retainer`, and `workshop-or-course`).
 
 ## License and credits
 

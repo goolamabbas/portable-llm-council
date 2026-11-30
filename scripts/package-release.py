@@ -17,9 +17,7 @@ HARNESS_DIRS = [
     "claude-llm-council",
     "codex-llm-council",
     "commandcode-llm-council",
-    "cursor-llm-council",
     "droid-llm-council",
-    "grok-llm-council",
     "opencode-llm-council",
 ]
 
@@ -46,8 +44,8 @@ def verify_role_versions(expected_version: str) -> None:
     role_files: list[Path] = []
     for harness_dir in HARNESS_DIRS:
         role_files.extend(iter_files(ROOT / harness_dir))
-    if len(role_files) != 21:
-        raise ValueError(f"Expected 21 role files, found {len(role_files)}")
+    if len(role_files) != 15:
+        raise ValueError(f"Expected 15 role files, found {len(role_files)}")
     marker = f"portable-llm-council-version: {expected_version}"
     for rf in role_files:
         if marker not in rf.read_text(encoding="utf-8"):
@@ -145,9 +143,7 @@ def main() -> int:
             "portable-llm-council/codex-llm-council/codex-subagents/council_advisor.toml",
             "portable-llm-council/droid-llm-council/droid-subagents/council-advisor.md",
             "portable-llm-council/opencode-llm-council/opencode-subagents/council-advisor.md",
-            "portable-llm-council/cursor-llm-council/cursor-subagents/council-advisor.md",
             "portable-llm-council/commandcode-llm-council/commandcode-subagents/council-advisor.md",
-            "portable-llm-council/grok-llm-council/grok-subagents/council-advisor.md",
         ],
     )
 

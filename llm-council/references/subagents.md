@@ -128,7 +128,7 @@ Label each dispatch record by its evidence level:
 - **Coordinator copy:** retained by the coordinator without mechanical verification against dispatch.
 - **Reconstruction:** assembled afterward from available components or recollection; note any missing or uncertain text.
 
-To avoid repeating long text in the saved transcript, you may store each shared assignment, brief, answer, and review once with stable component IDs, and log the component versions, wrapper text, assembly order, hashes, and diffs per attempt. Deduplicate only the saved transcript; every worker must still receive the complete text directly, never component IDs or file paths. Keep working records outside worker-readable project folders when supported (especially on read-only harnesses such as Cursor and Grok Build), or disclose the limitation.
+To avoid repeating long text in the saved transcript, you may store each shared assignment, brief, answer, and review once with stable component IDs, and log the component versions, wrapper text, assembly order, hashes, and diffs per attempt. Deduplicate only the saved transcript; every worker must still receive the complete text directly, never component IDs or file paths. Keep working records outside worker-readable project folders when supported, or disclose the limitation.
 
 ### Correcting a material input defect
 
