@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Build deterministic release ZIP archives and SHA256SUMS into dist/."""
+"""Build deterministic release bundle ZIP and SHA256SUMS into dist/."""
 
 from __future__ import annotations
 
 import hashlib
-import os
 import re
 import sys
 import zipfile
@@ -25,16 +24,34 @@ HARNESS_DIRS = [
 ]
 
 
-def parse_frontmatter_name(skill_md: Path) -> str:
+def parse_frontmatter(skill_md: Path) -> tuple[str, str]:
     text = skill_md.read_text(encoding="utf-8")
     match = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.S)
     if not match:
         raise ValueError(f"Missing YAML frontmatter in {skill_md}")
-    for line in match.group(1).splitlines():
-        m = re.match(r"^name:\s*(.+?)\s*$", line)
-        if m:
-            return m.group(1).strip().strip('"').strip("'")
-    raise ValueError(f"Missing frontmatter name in {skill_md}")
+    fm = match.group(1)
+    name_m = re.search(r"^name:\s*(.+?)\s*$", fm, re.M)
+    ver_m = re.search(r"^\s+version:\s*(.+?)\s*$", fm, re.M)
+    if not name_m:
+        raise ValueError(f"Missing frontmatter name in {skill_md}")
+    if not ver_m:
+        raise ValueError(f"Missing metadata.version in {skill_md}")
+    return (
+        name_m.group(1).strip().strip('"').strip("'"),
+        ver_m.group(1).strip().strip('"').strip("'"),
+    )
+
+
+def verify_role_versions(expected_version: str) -> None:
+    role_files: list[Path] = []
+    for harness_dir in HARNESS_DIRS:
+        role_files.extend(iter_files(ROOT / harness_dir))
+    if len(role_files) != 21:
+        raise ValueError(f"Expected 21 role files, found {len(role_files)}")
+    marker = f"portable-llm-council-version: {expected_version}"
+    for rf in role_files:
+        if marker not in rf.read_text(encoding="utf-8"):
+            raise ValueError(f"Missing version marker {marker!r} in {rf}")
 
 
 def iter_files(base: Path) -> list[Path]:
@@ -59,30 +76,16 @@ def add_file(zf: zipfile.ZipFile, src: Path, arcname: str) -> None:
     zf.writestr(info, src.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
 
 
-def build_skill_zip() -> Path:
+def build_bundle_zip() -> Path:
     skill_dir = ROOT / "llm-council"
-    skill_name = parse_frontmatter_name(skill_dir / "SKILL.md")
+    skill_name, skill_version = parse_frontmatter(skill_dir / "SKILL.md")
     if skill_name != skill_dir.name:
         raise ValueError(f"Frontmatter name {skill_name!r} != folder name {skill_dir.name!r}")
+    verify_role_versions(skill_version)
 
-    out_path = DIST / "llm-council.zip"
-    entries: list[tuple[Path, str]] = []
-    for f in iter_files(skill_dir):
-        rel = f.relative_to(ROOT).as_posix()
-        entries.append((f, rel))
-    entries.append((ROOT / "LICENSE", "llm-council/LICENSE"))
-    entries.sort(key=lambda item: item[1])
-
-    with zipfile.ZipFile(out_path, "w") as zf:
-        for src, arcname in entries:
-            add_file(zf, src, arcname)
-    return out_path
-
-
-def build_bundle_zip() -> Path:
     out_path = DIST / "portable-llm-council-bundle.zip"
     entries: list[tuple[Path, str]] = []
-    for f in iter_files(ROOT / "llm-council"):
+    for f in iter_files(skill_dir):
         entries.append((f, f"portable-llm-council/{f.relative_to(ROOT).as_posix()}"))
     for harness_dir in HARNESS_DIRS:
         for f in iter_files(ROOT / harness_dir):
@@ -124,14 +127,13 @@ def verify_zip(path: Path, expected_top: str, required_members: list[str]) -> No
 
 def main() -> int:
     DIST.mkdir(parents=True, exist_ok=True)
-    skill_zip = build_skill_zip()
+    # Remove legacy standalone skill ZIP if present so only the full bundle ships.
+    legacy = DIST / "llm-council.zip"
+    if legacy.exists():
+        legacy.unlink()
+
     bundle_zip = build_bundle_zip()
 
-    verify_zip(
-        skill_zip,
-        "llm-council",
-        ["llm-council/SKILL.md", "llm-council/LICENSE", "llm-council/references/subagents.md"],
-    )
     verify_zip(
         bundle_zip,
         "portable-llm-council",
@@ -149,16 +151,12 @@ def main() -> int:
         ],
     )
 
-    lines = [
-        f"{sha256_file(skill_zip)}  {skill_zip.name}",
-        f"{sha256_file(bundle_zip)}  {bundle_zip.name}",
-    ]
+    line = f"{sha256_file(bundle_zip)}  {bundle_zip.name}"
     sums_path = DIST / "SHA256SUMS"
-    sums_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    sums_path.write_text(line + "\n", encoding="utf-8")
 
-    print(f"Built deterministic release packages in {DIST}:")
-    for line in lines:
-        print(" ", line)
+    print(f"Built deterministic release package in {DIST}:")
+    print(" ", line)
     return 0
 
 

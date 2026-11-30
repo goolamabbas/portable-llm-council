@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Compute deterministic bundle checksum
+        run: python3 scripts/package-release.py
       - name: Build from repository sources
         run: node site/build.mjs
       - uses: actions/configure-pages@v5

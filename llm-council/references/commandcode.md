@@ -27,3 +27,5 @@ These files deliberately omit `tools`: Command Code documents that as granting n
 Subagents retain deny rules and plan restrictions; safety-sensitive actions are blocked when approval would be needed. This is not an OS sandbox guarantee. Do not change permissions to complete a council. The coordinator still needs permission to save artifacts. [Permissions](https://commandcode.ai/docs/permissions)
 
 Keep execution on the requested host. Remote/SSH IDE support does not establish automatic transfer of these files; verify discovery on that host separately. Local file operation also does not imply offline inference: provider API requests use the network. [IDE integration](https://commandcode.ai/docs/ide-integration), [network access](https://commandcode.ai/docs/resources/security#network-access)
+
+Sources checked 2026-11-30.

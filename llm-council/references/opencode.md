@@ -6,11 +6,11 @@ Check `opencode --version` on the executing host (or check your app version). Th
 
 Install the shared skill once in `~/.agents/skills/llm-council/` (or `~/.config/opencode/skills/llm-council/`) and the three Markdown role files in OpenCode's `agents/` folder (normally `~/.config/opencode/agents/`). OpenCode reads these same local paths across desktop, TUI, and CLI sessions. For project scope, use `.agents/skills/llm-council/` (or `.opencode/skills/llm-council/`) and `.opencode/agents/`.
 
-Run `opencode debug agents` in the target project (or inspect available agents in the app) to verify that `council-advisor`, `council-reviewer`, and `council-chair` resolve as subagents. Check skill discovery in a fresh session. If the client connects to a remote OpenCode server, verify the skill and role files on that server.
+Use `opencode debug paths` if you need to confirm OpenCode's active config path, then check in a fresh OpenCode session that both `llm-council` and all three subagents (`council-advisor`, `council-reviewer`, `council-chair`) are discovered. If the client connects to a remote OpenCode server, verify the skill and role files on that server.
 
 ## Workers and permissions
 
-The coordinator loads the shared skill. The role filenames supply agent IDs and each body supplies its role instructions. The bundled roles omit a model preference so children inherit the parent's model. Record the observed settings when available. Each role requests a wildcard deny rule in its ordered `permissions` list. Check merged permissions when project overrides or plugins are present. The primary agent needs permission to launch the three roles and save the artifacts. Project instructions and other context can still reach workers; follow the shared skill's guidance on ambient context and isolation.
+The coordinator loads the shared skill. The role filenames supply agent IDs and each body supplies its role instructions. The bundled roles omit a model preference so children inherit the parent's model. Record the observed settings when available. Each role requests a wildcard deny rule in its ordered `permissions` list. Check merged permissions when project overrides or plugins are present. The primary agent needs permission to launch the three roles and save the artifacts. Project instructions and other ambient instruction sources can still reach workers; disclose that boundary in the transcript and follow the shared skill's guidance on review boundaries.
 
 ## Dispatch and completion
 
@@ -18,4 +18,4 @@ Use the active V2 `subagent` tool. Launch a fresh child for each slot, select it
 
 Collect all five advisor answers before dispatching the five fresh reviewers. Collect all five reviews before dispatching the separate chair. If capacity is limited, use independent batches. For a missing result, use recovery supported by the active harness and the shared skill's incomplete-run rules. Keep capture status and remaining uncertainties in the transcript.
 
-Sources checked 2026-11-29: [OpenCode 2.x agents](https://opencode.ai/v2/docs/agents), [OpenCode 2.x skills](https://opencode.ai/v2/docs/skills), and [OpenCode 2.x docs](https://opencode.ai/v2/docs).
+Sources checked 2026-11-30: [OpenCode 2.x agents](https://opencode.ai/v2/docs/agents), [OpenCode 2.x skills](https://opencode.ai/v2/docs/skills), [OpenCode 2.x CLI](https://opencode.ai/v2/docs/cli), and [OpenCode 2.x docs](https://opencode.ai/v2/docs).

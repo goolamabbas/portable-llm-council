@@ -20,20 +20,20 @@ All paths below are relative to the **target project root**.
 
 > **Cursor CLI note:** Cursor's CLI and hosted Cloud Agents do **not** read personal subagents from `~/.cursor/agents/`. Always use `.cursor/agents/` inside the project when running Cursor from the CLI or in Cloud Agents.
 
-Example for Droid, run from the extracted release bundle directory:
+Example for Droid (macOS / Linux; on Windows, use the 1-line assistant prompt in `README.md`), run from the extracted release bundle directory:
 
 ```bash
 council_project="/absolute/path/to/your-project"
 mkdir -p "$council_project/.agents/skills" "$council_project/.factory/droids"
-cp -R -n llm-council "$council_project/.agents/skills/"
-cp -n droid-llm-council/droid-subagents/*.md "$council_project/.factory/droids/"
+cp -R -i llm-council "$council_project/.agents/skills/"
+cp -i droid-llm-council/droid-subagents/*.md "$council_project/.factory/droids/"
 ```
 
-`-n` skips existing files so you do not overwrite local edits; back up and replace older copies deliberately when updating.
+`-i` prompts before overwriting existing files so older role versions do not silently linger during upgrades.
 
-Start your harness in the target project and confirm it discovers both the `llm-council` skill and all three required council roles. Remember that personal copies in your home directory can still load alongside project files, and precedence varies by harness (for example, Claude Code gives personal skills higher priority than project skills while project agents override personal agents; Command Code gives personal agents higher priority than project agents).
+Start your harness in the target project and confirm it discovers both the `llm-council` skill and all three required council roles (matching the `portable-llm-council-version` marker in `SKILL.md`). Remember that personal copies in your home directory can still load alongside project files, and precedence varies by harness (for example, Claude Code gives personal skills higher priority than project skills while project agents override personal agents; Command Code gives personal agents higher priority than project agents; Cursor also reads `~/.claude/agents/`).
 
-## Official references (checked 2026-11-29)
+## Official references (checked 2026-11-30)
 
 - Agent Skills open standard: [agentskills.io](https://agentskills.io/).
 - Claude Code: [skills](https://code.claude.com/docs/en/skills), [subagents](https://code.claude.com/docs/en/sub-agents), [Desktop](https://code.claude.com/docs/en/desktop).
