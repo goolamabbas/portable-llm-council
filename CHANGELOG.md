@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — 2026-12-01
+
+- **Pause Cursor and Grok Build while Grok Build 2.0 settles (`5` supported harnesses / `15` role files):** Following Cursor's renaming to Grok Build on November 30, 2026, Grok Build currently splits sub-agents across Agents Window (`.cursor/agents/`, inheriting all parent tools/MCP) and Terminal UI (`.grok/agents/`, migrating from `1.x` to `2.0` with an undocumented subagent frontmatter schema and newly added agent-to-agent messaging). Removed `cursor-llm-council/`, `grok-llm-council/`, `llm-council/references/cursor.md`, and `llm-council/references/grok-build.md`, and added a transparent pause note on `/get-started/`, `README.md`, `install.md`, and `docs/project-installation.md`.
+- **Stronger 5-harness matrix:** All five remaining harnesses (**Claude Code**, **Droid**, **OpenCode 2.x**, **Command Code**, and **Codex**) disable file-read and shell tools in their worker role definitions, with three of five (60%) backed by published end-to-end runs.
+- **Version & release sync (`v0.7.0`):** Updated `SKILL.md`, all 15 remaining role files (`portable-llm-council-version: 0.7.0`), `scripts/package-release.py`, pinned `install.md` prompt, and deterministic `portable-llm-council-bundle.zip` + `SHA256SUMS`.
+
 ## 0.6.0 — 2026-12-01
 
 Wave 2 release adding a raw-prompt open-weight worked example with a fair same-model single-prompt baseline on OpenCode `v2.4.3`:

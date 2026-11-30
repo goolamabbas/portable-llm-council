@@ -404,12 +404,10 @@ const refLinkTransform = href => {
 const adapterList = [
   ['subagents', 'Shared assignments & dispatch templates', 'references/subagents.md'],
   ['claude-code', 'Claude Code', 'references/claude-code.md'],
-  ['codex', 'Codex & ChatGPT Desktop', 'references/codex.md'],
-  ['opencode', 'OpenCode 2.x', 'references/opencode.md'],
   ['factory-droid', 'Droid (Factory)', 'references/factory-droid.md'],
-  ['cursor', 'Cursor', 'references/cursor.md'],
+  ['opencode', 'OpenCode 2.x', 'references/opencode.md'],
   ['commandcode', 'Command Code', 'references/commandcode.md'],
-  ['grok-build', 'Grok Build', 'references/grok-build.md'],
+  ['codex', 'Codex & ChatGPT Desktop', 'references/codex.md'],
 ];
 
 const skillCards = `<div class="agent-links">${adapterList
@@ -428,7 +426,7 @@ write(
     breadcrumbLabel: 'Back to overview',
     eyebrow: 'Source methodology',
     heading: 'The llm-council skill & roles',
-    lead: 'One shared Agent Skill (SKILL.md) defines the council method, paired with three required native role files (advisor, reviewer, chair) across seven harnesses (tool restrictions vary by app). If any role is missing, your assistant stops and tells you what to install instead of quietly downgrading.',
+    lead: 'One shared Agent Skill (SKILL.md) defines the council method, paired with three required native role files (advisor, reviewer, chair) across five supported harnesses (tool restrictions vary by app). If any role is missing, your assistant stops and tells you what to install instead of quietly downgrading.',
     bodyHtml:
       `<p>Inspect the exact skill instructions below or open the shared assignment contract and harness execution notes:</p>${skillCards}` +
       renderMarkdown(read('llm-council/SKILL.md').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '').replace(/^#\s+.*\n+/, ''), {
