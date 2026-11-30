@@ -2,7 +2,7 @@
 name: llm-council
 description: "Run a five-advisor council with blind peer review for consequential decisions. Use when the user asks for a council, wants to pressure-test a decision, weigh major tradeoffs, stress-test a plan, or get a devil's advocate view on a hard-to-reverse choice; skip quick critiques, simple pros/cons, and routine factual or writing tasks."
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # LLM Council
@@ -13,7 +13,7 @@ Help the user examine a consequential decision beyond the framing and assumption
 
 1. **Frame a neutral decision brief** from the user's question and available context: objective, options, constraints, stakes, facts, and unknowns. Ask only when a missing detail would materially change the choice and cannot be handled with an explicit conditional assumption. Keep facts clearly separate from assumptions.
 2. **Load the method and matching harness adapter.** Read [subagent assignments and dispatch templates](references/subagents.md) for the roles, lenses, packet templates, and recording rules. Identify the active harness from the current runtime (not the selected model) and read the matching adapter when dispatch, isolation, or capacity needs clarification: [Claude Code](references/claude-code.md), [Codex](references/codex.md), [Cursor](references/cursor.md), [Command Code](references/commandcode.md), [Factory Droid](references/factory-droid.md), [Grok Build](references/grok-build.md), or [OpenCode 2.x](references/opencode.md).
-3. **Verify the minimum harness requirement and role versions.** This council requires **both** this skill and the three registered isolated council roles (`council-advisor`, `council-reviewer`, `council-chair`, or `council_advisor`, `council_reviewer`, `council_chair` in Codex). Verify that all three roles are discoverable before starting (reusing checks already established in the current session unless runtime or config changes). When role files are inspectable on disk, check that their `portable-llm-council-version` marker matches this skill's version (`0.5.0`) and warn the user if older role files are still installed. **If any role is missing, unregistered, or unsupported by the active surface, stop cleanly and tell the user what is missing** instead of falling back to an unrestricted generic subagent or roleplaying a council in a single chat window.
+3. **Verify the minimum harness requirement and role versions.** This council requires **both** this skill and the three registered isolated council roles (`council-advisor`, `council-reviewer`, `council-chair`, or `council_advisor`, `council_reviewer`, `council_chair` in Codex). Verify that all three roles are discoverable before starting (reusing checks already established in the current session unless runtime or config changes). When role files are inspectable on disk, check that their `portable-llm-council-version` marker matches this skill's version (`0.6.0`) and warn the user if older role files are still installed. **If any role is missing, unregistered, or unsupported by the active surface, stop cleanly and tell the user what is missing** instead of falling back to an unrestricted generic subagent or roleplaying a council in a single chat window.
 
 ## Minimum harness requirement
 

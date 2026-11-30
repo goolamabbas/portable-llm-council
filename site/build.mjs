@@ -533,13 +533,13 @@ for (const filename of readdirSync(resolve(root, 'site/assets'))) {
   copyFileSync(resolve(root, 'site/assets', filename), resolve(output, 'assets', filename));
 }
 
-function decorateSavedReport(html, label) {
+function decorateSavedReport(html, label, backHref = './', backLabel = 'Back to ClearFold example') {
   const styleBlock = `<style data-site-wrapper>
 .site-return-bar{background:#202f2a;color:#f7f5ee;font:600 14px/1.4 system-ui,-apple-system,sans-serif;padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .site-return-bar a{color:#e9efbb;text-decoration:underline;text-underline-offset:3px}
 .site-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 </style>`;
-  const bar = `<div class="site-return-bar"><a href="./">← Back to ClearFold example</a><span>Historical saved HTML report (${escapeHtml(label)})</span></div>`;
+  const bar = `<div class="site-return-bar"><a href="${backHref}">← ${escapeHtml(backLabel)}</a><span>Saved HTML report (${escapeHtml(label)})</span></div>`;
   let out = html.replace(/<\/head>/i, `${styleBlock}\n</head>`);
   out = out.replace(/<body([^>]*)>/i, `<body$1>\n${bar}`);
   out = out.replace(/<table\b/gi, '<div class="site-table-wrap"><table').replace(/<\/table>/gi, '</table></div>');
@@ -565,6 +565,44 @@ write('sample/transcript.md', transcript);
 write('sample/publication-review.md', read(example + 'publication-review.md'));
 write('sample/decision-brief.md', scenario);
 
+// Second worked example: Solo Consultant Retainer (OpenCode 2.4.3 open-weight run + single-prompt baseline)
+const retainerDir = 'examples/consultant-retainer/';
+const retainerBaseline = read(retainerDir + 'single-prompt-baseline.md');
+const retainerVerification = read(retainerDir + 'verification.md');
+const retainerTranscript = read(retainerDir + 'council-transcript-20261130T222829Z.md');
+const retainerReport = read(retainerDir + 'council-report-20261130T222829Z.html');
+
+write(
+  'sample/retainer/index.html',
+  pageChrome({
+    title: 'Solo consultant retainer: Single prompt vs. OpenCode 2.4.3 council',
+    description: 'Fair same-model A/B comparison on OpenCode 2.4.3 (deepseek-v4.1-flash-1017-fast): a 55-second single prompt vs. a 7.2-minute v0.5.0 11-worker blind council from a raw 3-sentence prompt.',
+    canonicalPath: '/sample/retainer/',
+    depth: 2,
+    activeNav: 'sample',
+    breadcrumbHref: '../',
+    breadcrumbLabel: 'Back to ClearFold example',
+    eyebrow: 'Example 2 · Raw 3-sentence prompt · OpenCode 2.4.3 (open-weight model)',
+    heading: 'Single prompt vs. blind council on an open-weight model',
+    lead: 'Same messy 3-sentence consultant retainer question, same OpenCode 2.4.3 harness, same open-weight model (isoquant/deepseek-v4.1-flash-1017-fast). Inspect what a fair 55-second single prompt already got right, what a 7.2-minute 11-worker council caught that it missed, and three minor blemishes in the raw transcript.',
+    bodyHtml:
+      `<div class="actions" style="margin-bottom:24px">` +
+      `<a class="button" href="report.html">Open OpenCode HTML report →</a>` +
+      `<a class="button secondary" href="transcript.md" download>Download council transcript ↓</a>` +
+      `<a class="button secondary" href="single-prompt-baseline.md" download>Download single-prompt baseline ↓</a>` +
+      `</div>` +
+      renderMarkdown(retainerVerification.replace(/^#\s+.*\n+/, ''), { idPrefix: 'retainer' }) +
+      `<details class="card-drawer" id="baseline-full" style="margin-top:24px"><summary>Read the complete verbatim 55-second single-prompt baseline</summary><div class="rendered-md">${renderMarkdown(retainerBaseline, { idPrefix: 'baseline' })}</div></details>` +
+      `<div class="actions" style="margin-top:24px"><a class="button" href="../../get-started/">Install the council →</a><a class="button secondary" href="../">See ClearFold Laundry example →</a></div>`,
+  })
+);
+write(
+  'sample/retainer/report.html',
+  decorateSavedReport(retainerReport, 'OpenCode 2.4.3 · DeepSeek v4.1 Flash · Nov 30, 2026', './', 'Back to Retainer comparison')
+);
+write('sample/retainer/transcript.md', retainerTranscript);
+write('sample/retainer/single-prompt-baseline.md', retainerBaseline);
+
 // robots.txt & sitemap.xml
 const canonicalPages = [
   '/',
@@ -574,6 +612,8 @@ const canonicalPages = [
   '/sample/factory-check.html',
   '/sample/original-report.html',
   '/sample/factory-report.html',
+  '/sample/retainer/',
+  '/sample/retainer/report.html',
   '/when-to-use/',
   '/skill/',
   ...adapterList.map(([slug]) => `/skill/${slug}.html`),

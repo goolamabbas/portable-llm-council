@@ -12,7 +12,7 @@ Ask one AI "How much of a discount should I offer to win this client?" and it wi
 
 True blind peer review has a clear minimum requirement: a harness and surface that can load **both** the shared `llm-council` skill **and** three native sub-agent role files, launching 11 separate blank-slate workers.
 
-- **7 supported harnesses** (2 with published end-to-end runs in this repo; 5 schema-checked against live vendor docs — see table below for each harness's exact isolation boundaries and verification status).
+- **7 supported harnesses** (3 with published end-to-end runs in this repo: Claude Code, Droid, and OpenCode 2.x; 4 schema-checked against live vendor docs — see table below for each harness's exact isolation boundaries and verification status).
 - **No silent downgrade:** If any of the three council roles is missing or unregistered, your assistant stops and tells you what is missing instead of falling back to an unrestricted worker.
 - **Single-chat apps are not supported:** Claude Web, Claude Desktop Chat, Cowork, ChatGPT Web/Work, and ordinary Grok chat do not load local sub-agent role files. Rather than faking blind review or substituting a single-chat prompt, the skill stops cleanly and points to the supported harnesses below.
 
@@ -20,13 +20,13 @@ Additional harnesses may be added in future releases once their sub-agent schema
 
 ## Install in two minutes
 
-Open any of the seven supported harnesses and paste this single line (pinned to release `v0.5.0`):
+Open any of the seven supported harnesses and paste this single line (pinned to release `v0.6.0`):
 
 ```text
-Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v0.5.0/install.md and install llm-council and its three sub-agents for all my projects.
+Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v0.6.0/install.md and install llm-council and its three sub-agents for all my projects.
 ```
 
-Your assistant downloads `portable-llm-council-bundle.zip` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.5.0), checks its SHA-256 hash against `SHA256SUMS`, backs up any older copy, installs the shared `llm-council` skill plus the three matching role files for your harness, and checks discovery and version match. Say **"for this project only"** instead of **"for all my projects"** if you only want it inside one folder. (Works on macOS, Linux, and Windows; manual shell commands below are macOS/Linux.)
+Your assistant downloads `portable-llm-council-bundle.zip` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.6.0), checks its SHA-256 hash against `SHA256SUMS`, backs up any older copy, installs the shared `llm-council` skill plus the three matching role files for your harness, and checks discovery and version match. Say **"for this project only"** instead of **"for all my projects"** if you only want it inside one folder. (Works on macOS, Linux, and Windows; manual shell commands below are macOS/Linux.)
 
 ## How the council works
 
@@ -44,7 +44,7 @@ Each advisor receives the exact same decision brief and examines it through one 
 2. **Round 2 (5 blind reviewers):** Explicit role labels are stripped and answers are assigned to canonical slots `1-5`. Five fresh reviewers read all five answers in rotated order, relabeled `Response A-E` in each reviewer's own reading order to balance reading position without exposing canonical sequence. Each reviewer picks the strongest case, tests both the weakest assumption and the most consequential unconventional claim, and flags anything all five missed.
 3. **Round 3 (1 separate anonymized chair + coordinator verification):** A separate chair reads the anonymized answers and all five reviews (without lens names, so reasoning outweighs lens stereotypes) and recommends one concrete next step. The **coordinator** then checks decision-critical math and claims, reveals the lens mapping, and saves a self-contained **HTML report** plus a complete **Markdown transcript**.
 
-**Realistic time & usage:** A full 11-worker run is much heavier than a quick chat. On a detailed brief, expect roughly **5 to 8 minutes** and around **150,000+ sub-agent tokens** (based on the published Claude Code run). See [when to use the council](docs/when-to-use.md) and the [ClearFold Laundry worked example](examples/commercial-laundry/) (two full observed runs, including an honest Nov 30, 2026 audit of what both councils caught and missed).
+**Realistic time & usage:** A full 11-worker run is much heavier than a quick chat. Expect roughly **5 to 8 minutes** (e.g., 7.2 minutes on OpenCode 2.4.3 / DeepSeek v4.1 Flash vs. 55 seconds for a single prompt, and roughly 150,000+ sub-agent tokens on a detailed brief). See [when to use the council](docs/when-to-use.md), the [Solo Consultant Retainer example](examples/consultant-retainer/) (raw 3-sentence prompt + fair same-model single-prompt baseline on OpenCode 2.4.3), and the [ClearFold Laundry worked example](examples/commercial-laundry/) (two full observed runs, including an honest Nov 30, 2026 audit of what both councils caught and missed).
 
 ## Supported harnesses, isolation boundaries & status
 
@@ -55,7 +55,7 @@ Tool isolation depends on what each harness exposes in its sub-agent schema — 
 | **Claude Code** (including Desktop Code tab) | `~/.claude/skills/llm-council/` · `~/.claude/agents/` | **No tools** (`tools: []`, `omitClaudeMd: true`); managed policy & environment details still load | **Published end-to-end run** | [Claude notes](llm-council/references/claude-code.md) |
 | **Droid** (Factory) | `~/.agents/skills/llm-council/` · `~/.factory/droids/` | **Minimal tools** (`tools: []` observed, `mcpServers: []`); `TodoWrite`, `Skill`, and `AGENTS.md` still load | **Published end-to-end run** | [Droid notes](llm-council/references/factory-droid.md) |
 | **Command Code** | `~/.agents/skills/llm-council/` · `~/.commandcode/agents/` | **No tools** (`tools` omitted = none); parent-history details undocumented | Schema-checked | [Command Code notes](llm-council/references/commandcode.md) |
-| **OpenCode 2.x** | `~/.agents/skills/llm-council/` · `~/.config/opencode/agents/` | **Deny-all permissions**; project/ambient instructions still load | Schema-checked | [OpenCode 2.x notes](llm-council/references/opencode.md) |
+| **OpenCode 2.x** | `~/.agents/skills/llm-council/` · `~/.config/opencode/agents/` | **Deny-all permissions**; project/ambient instructions still load | **Published end-to-end run** | [OpenCode 2.x notes](llm-council/references/opencode.md) |
 | **Codex** (CLI, IDE, local desktop) | `~/.agents/skills/llm-council/` · `~/.codex/agents/` | **Shell/apps/plugins/memory/skills disabled**; parent `mcp_servers` still inherit | Schema-checked | [Codex notes](llm-council/references/codex.md) |
 | **Grok Build** | `~/.agents/skills/llm-council/` · `~/.grok/agents/` | **Read-only (`tools: Read`)**, no MCP; keep working records outside project folder | Schema-checked | [Grok Build notes](llm-council/references/grok-build.md) |
 | **Cursor** | `~/.agents/skills/llm-council/` · `~/.cursor/agents/` (editor; CLI uses `.cursor/agents/`) | **Read-only + inherits all parent tools & MCP** (weakest isolation; keep working records outside workspace) | Schema-checked | [Cursor notes](llm-council/references/cursor.md) |

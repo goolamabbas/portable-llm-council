@@ -1,4 +1,4 @@
-# portable-llm-council-version: 0.5.0
+# portable-llm-council-version: 0.6.0
 name = "council_chair"
 description = "Synthesize council answers and reviews into a decision recommendation."
 developer_instructions = """
