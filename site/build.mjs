@@ -1,4 +1,5 @@
-import { readFileSync, copyFileSync, mkdirSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
+import { readFileSync, copyFileSync, mkdirSync, writeFileSync, readdirSync, rmSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -293,14 +294,49 @@ rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 
 const transcript = read(example + 'council-transcript-20260928T231041Z.md');
+const factoryTranscript = read(example + 'factory-droid/council-transcript-20261120T113220Z.md');
 const readme = read('README.md');
 const scenario = read(example + 'decision-brief.md');
+const skillMd = read('llm-council/SKILL.md');
 
-// Extract only explicitly labeled returned text, never repeated answers in packets.
+// Extract skill version from SKILL.md metadata.version
+const versionMatch = skillMd.match(/^---\r?\n[\s\S]*?^\s+version:\s*["']?([^"'\r\n]+)["']?\s*$/m);
+if (!versionMatch) throw new Error('Missing metadata.version in llm-council/SKILL.md');
+const skillVersion = versionMatch[1].trim();
+
+// Ensure deterministic bundle checksum is present and read it
+const sumsPath = resolve(root, 'dist/SHA256SUMS');
+if (!existsSync(sumsPath)) {
+  execFileSync('python3', [resolve(root, 'scripts/package-release.py')], { stdio: 'inherit' });
+}
+const sumsText = readFileSync(sumsPath, 'utf8');
+const bundleHashMatch = sumsText.match(/^([0-9a-f]{64})\s+portable-llm-council-bundle\.zip$/m);
+if (!bundleHashMatch) throw new Error('Missing portable-llm-council-bundle.zip entry in dist/SHA256SUMS');
+const bundleSha256 = bundleHashMatch[1];
+
+// Extract only explicitly labeled returned text from Claude transcript, never repeated answers in packets.
 const returns = [...transcript.matchAll(/````text\n([\s\S]*?)\n````/g)]
   .filter(m => /return/i.test(transcript.slice(Math.max(0, m.index - 170), m.index)))
   .map(m => m[1]);
 if (returns.length !== 12) throw new Error('Expected five advisors, five reviews, two chair attempts');
+
+// Extract all 11 returned answers from Factory Droid transcript
+function sectionBetween(text, startRe, endRe) {
+  const m1 = startRe.exec(text);
+  if (!m1) throw new Error('Missing section: ' + startRe);
+  const tail = text.slice(m1.index + m1[0].length);
+  const m2 = endRe ? endRe.exec(tail) : null;
+  return (m2 ? tail.slice(0, m2.index) : tail).trim();
+}
+const fRound1 = sectionBetween(factoryTranscript, /^## Round 1: Independent Advisor Responses\s*$/m, /^## Revealed Identity Mapping\s*$/m);
+const fRound2 = sectionBetween(factoryTranscript, /^## Round 2: Blind Peer Reviews\s*$/m, /^## Round 3: Chair Synthesis/m);
+const fChair = sectionBetween(factoryTranscript, /^## Round 3: Chair Synthesis[^\n]*\n+/m, /^## Independent Verification/m);
+const fAdvisors = fRound1.split(/^### Advisor \d+ [^\n]+\n+/m).slice(1).map(s => s.trim());
+const fReviews = fRound2.split(/^### Reviewer \d+ [^\n]+\n+/m).slice(1).map(s => s.trim());
+if (fAdvisors.length !== 5 || fReviews.length !== 5 || !fChair) {
+  throw new Error(`Expected 5 Droid advisors, 5 reviews, 1 chair; got ${fAdvisors.length}/${fReviews.length}`);
+}
+const factoryReturns = [...fAdvisors, ...fReviews, fChair];
 
 function promptStarting(prefix) {
   const blocks = [...readme.matchAll(/```text\n([\s\S]*?)\n```/g)].map(match => match[1]);
@@ -310,13 +346,21 @@ function promptStarting(prefix) {
 }
 
 const replacements = {
+  SKILL_VERSION: escapeHtml(skillVersion),
+  BUNDLE_SHA256: escapeHtml(bundleSha256),
   SCENARIO_HTML: renderMarkdown(scenario, { idPrefix: 'brief' }),
-  INSTALL_PROMPT: escapeHtml(promptStarting('Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/main/install.md')),
+  INSTALL_PROMPT: escapeHtml(promptStarting(`Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v${skillVersion}/install.md`)),
   DISCOVERY_PROMPT: escapeHtml(promptStarting('Check whether you discover the llm-council skill')),
   ...Object.fromEntries(
     [...returns.slice(0, 10), returns[11]].map((text, i) => [
       'ANSWER_' + i,
       renderMarkdown(text, { idPrefix: `ans-${i}` }),
+    ])
+  ),
+  ...Object.fromEntries(
+    factoryReturns.map((text, i) => [
+      'FACTORY_ANSWER_' + i,
+      renderMarkdown(text, { idPrefix: `fans-${i}` }),
     ])
   ),
 };
@@ -384,7 +428,7 @@ write(
     breadcrumbLabel: 'Back to overview',
     eyebrow: 'Source methodology',
     heading: 'The llm-council skill & roles',
-    lead: 'One shared Agent Skill (SKILL.md) defines the council method, paired with three required isolated role files (advisor, reviewer, chair) verified across seven harnesses. If any role is missing, your assistant stops and tells you what to install instead of quietly downgrading.',
+    lead: 'One shared Agent Skill (SKILL.md) defines the council method, paired with three required native role files (advisor, reviewer, chair) across seven harnesses (tool restrictions vary by app). If any role is missing, your assistant stops and tells you what to install instead of quietly downgrading.',
     bodyHtml:
       `<p>Inspect the exact skill instructions below or open the shared assignment contract and harness execution notes:</p>${skillCards}` +
       renderMarkdown(read('llm-council/SKILL.md').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '').replace(/^#\s+.*\n+/, ''), {
@@ -483,15 +527,35 @@ write(
   })
 );
 
-// Copy static assets and byte-preserved sample artifacts
+// Copy static assets and render sample artifacts (adding a non-invasive return bar + mobile table wrapper to built report copies while leaving examples/ untouched)
 mkdirSync(resolve(output, 'assets'), { recursive: true });
 for (const filename of readdirSync(resolve(root, 'site/assets'))) {
   copyFileSync(resolve(root, 'site/assets', filename), resolve(output, 'assets', filename));
 }
-copyFileSync(resolve(root, example, 'council-report-20260928T231041Z.html'), resolve(output, 'sample/original-report.html'));
+
+function decorateSavedReport(html, label) {
+  const styleBlock = `<style data-site-wrapper>
+.site-return-bar{background:#202f2a;color:#f7f5ee;font:600 14px/1.4 system-ui,-apple-system,sans-serif;padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.site-return-bar a{color:#e9efbb;text-decoration:underline;text-underline-offset:3px}
+.site-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+</style>`;
+  const bar = `<div class="site-return-bar"><a href="./">← Back to ClearFold example</a><span>Historical saved HTML report (${escapeHtml(label)})</span></div>`;
+  let out = html.replace(/<\/head>/i, `${styleBlock}\n</head>`);
+  out = out.replace(/<body([^>]*)>/i, `<body$1>\n${bar}`);
+  out = out.replace(/<table\b/gi, '<div class="site-table-wrap"><table').replace(/<\/table>/gi, '</table></div>');
+  return out;
+}
+
+write(
+  'sample/original-report.html',
+  decorateSavedReport(read(example + 'council-report-20260928T231041Z.html'), 'Claude Code · Sep 28, 2026')
+);
 const factoryExample = resolve(root, example, 'factory-droid');
+write(
+  'sample/factory-report.html',
+  decorateSavedReport(readFileSync(resolve(factoryExample, 'council-report-20261120T113220Z.html'), 'utf8'), 'Factory Droid · Nov 20, 2026')
+);
 for (const [source, destination] of [
-  ['council-report-20261120T113220Z.html', 'factory-report.html'],
   ['council-transcript-20261120T113220Z.md', 'factory-transcript.md'],
   ['verification.md', 'factory-verification.md'],
 ]) {
@@ -500,6 +564,29 @@ for (const [source, destination] of [
 write('sample/transcript.md', transcript);
 write('sample/publication-review.md', read(example + 'publication-review.md'));
 write('sample/decision-brief.md', scenario);
+
+// robots.txt & sitemap.xml
+const canonicalPages = [
+  '/',
+  '/get-started/',
+  '/sample/',
+  '/sample/claude-check.html',
+  '/sample/factory-check.html',
+  '/sample/original-report.html',
+  '/sample/factory-report.html',
+  '/when-to-use/',
+  '/skill/',
+  ...adapterList.map(([slug]) => `/skill/${slug}.html`),
+  '/credits/',
+  '/license/',
+];
+write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${siteBase}/sitemap.xml\n`);
+write(
+  'sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${canonicalPages
+    .map(p => `  <url><loc>${siteBase}${p}</loc></url>`)
+    .join('\n')}\n</urlset>\n`
+);
 write('.nojekyll', '');
 
 console.log('Built Portable LLM Council site into _site/.');

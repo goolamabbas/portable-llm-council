@@ -16,9 +16,9 @@ Definitions use `model: inherit`. Omit dispatch `complexity` to avoid tier routi
 
 ## Tool settings and limits
 
-`tools: []` requests no optional tools; `mcpServers: []` excludes MCP. Omitting `tools` grants broad access. `TodoWrite` and `Skill` remain available on every custom droid, so workers are not strictly tool-free. Inspect the observable effective tool list, reusing current-session checks under the shared skill's rule. [Tool policy](https://docs.factory.ai/harness/subagents#configuration)
+Definitions set `tools: []` (observed to omit optional tools on tested Droid releases; Factory's docs explicitly document omitting `tools`, a category string, or a tool array, not empty-list semantics) and `mcpServers: []` (documented to exclude every MCP server). `TodoWrite` and `Skill` are always included for every custom droid, and project `AGENTS.md` still loads, so workers are not strictly tool- or instruction-free. Inspect the observable effective tool list, reusing current-session checks under the shared skill's rule. [Tool policy](https://docs.factory.ai/harness/subagents#configuration)
 
-The role prompts prohibit loading additional skills or context to preserve input boundaries, without forbidding routine task tracking. Mandatory tools do not require their use, and prompt boundaries are not enforced isolation. The coordinator gathers evidence, loads references, and writes artifacts. Keep identity mappings and previous reviews out of shared `AGENTS.md` instructions and skill content. Confirm actual reviewer inputs before claiming blind review.
+The role prompts prohibit loading additional skills or context to preserve input boundaries, without forbidding routine task tracking. Mandatory tools do not require their use, and prompt boundaries are not enforced isolation. The coordinator gathers evidence, checks numbers, loads references, and writes artifacts. Keep identity mappings and previous reviews out of shared `AGENTS.md` instructions and skill content. Confirm actual reviewer inputs before claiming blind review.
 
 Subagent autonomy defaults to inheritance, can be configured separately, and is capped by organization policy. Spec Mode restricts writes. Autonomy governs approvals, not tool availability; sandbox and policy checks remain separate. Do not raise autonomy or bypass policy. If the host requires approval for an otherwise authorized action, use its normal approval flow; complete unaffected work first. This council does not require Factory Missions. [Autonomy](https://docs.factory.ai/autonomy-and-safety/auto-run)
 
@@ -26,10 +26,10 @@ Subagent autonomy defaults to inheritance, can be configured separately, and is 
 
 Droid discovers the shared `~/.agents/skills/llm-council/`. Alternatives include project `.agents/skills/`, `.factory/skills/`, or personal `~/.factory/skills/`. Use `/skills` to inspect the effective copy and overrides. The shared uppercase `SKILL.md` supplies the required name and description; supporting references load only when requested. Skill `allowed-tools` is metadata, not a sandbox. [Skills](https://docs.factory.ai/harness/skills)
 
-Native Markdown/YAML role files belong directly in `.factory/droids/` or `~/.factory/droids/`; `/droids` shows resolved definitions. [Discovery](https://docs.factory.ai/harness/subagents#where-they-live)
+Native Markdown/YAML role files belong directly in `.factory/droids/` or `~/.factory/droids/`; `/droids` shows resolved definitions (project droids override personal droids with the same name). [Discovery](https://docs.factory.ai/harness/subagents#where-they-live)
 
 ## Host limits
 
 Run on the requested host. Local filesystem operations occur where Droid runs, while model requests follow configured inference routing. Remote Droid Computers need discovery verified on the executing machine; this package does not transfer personal files. Do not switch hosts or provision remote execution merely to finish. [Security](https://docs.factory.ai/enterprise/security), [Droid Computers](https://docs.factory.ai/droid-computers/overview)
 
-Sources checked 2026-11-29.
+Sources checked 2026-11-30.

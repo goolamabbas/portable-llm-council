@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Minimum harness requirements and 2-minute setup for Portable LLM Council and its three isolated sub-agent roles across seven supported harnesses.">
+  <meta name="description" content="Minimum harness requirements, per-harness isolation limits, and 2-minute pinned setup for Portable LLM Council across seven supported harnesses.">
   <title>Get started · Portable LLM Council</title>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/site.js" defer></script>
@@ -11,7 +11,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Get started · Portable LLM Council">
-  <meta property="og:description" content="Minimum harness requirements and 2-minute setup for Portable LLM Council and its three isolated sub-agent roles across seven supported harnesses.">
+  <meta property="og:description" content="Minimum harness requirements, per-harness isolation limits, and 2-minute pinned setup for Portable LLM Council across seven supported harnesses.">
   <meta property="og:url" content="https://goolamabbas.github.io/portable-llm-council/get-started/">
   <meta property="og:image" content="https://goolamabbas.github.io/portable-llm-council/assets/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -37,24 +37,22 @@
     <div class="wrap reading">
       <section class="subhero">
         <p class="breadcrumb"><a href="../">← Back to overview</a></p>
-        <div class="eyebrow">Get started</div>
+        <div class="eyebrow">Get started · Release v{{SKILL_VERSION}}</div>
         <h1>Set up in two minutes.<br>Bring a real decision.</h1>
-        <p class="lead">True blind peer review has a clear minimum requirement: a harness and surface that can load <strong>both</strong> the shared <code>llm-council</code> skill <strong>and</strong> three isolated native role files so reviewers cannot peek at tools, memory, or earlier runs.</p>
+        <p class="lead">Blind peer review requires a harness and surface that can load <strong>both</strong> the shared <code>llm-council</code> skill <strong>and</strong> three native sub-agent role files, launching separate worker contexts and restricting tools as tightly as that app allows.</p>
       </section>
 
       <section class="step" id="requirements">
-        <div class="eyebrow">Step 1 · Minimum harness requirement</div>
+        <div class="eyebrow">Step 1 · Minimum harness requirement &amp; isolation levels</div>
         <h2>What your AI app must support</h2>
         <div class="two">
           <article class="card">
-            <span class="pill">Supported · 7 verified harnesses</span>
-            <h3>Isolated sub-agent harnesses</h3>
-            <p>All seven below load the shared skill plus three locked-down worker roles, and stop with a clear message if any role is missing:</p>
+            <span class="pill">Supported · 7 harnesses</span>
+            <h3>Sub-agent harnesses</h3>
+            <p>All seven below load the shared skill plus three role files, and stop with a clear message if any role is missing:</p>
             <ul>
-              <li><strong>OpenCode 2.x</strong> &amp; <strong>Command Code</strong>: run the full blind council worldwide (including in emerging markets) on the best open-source, open-weight, or paid models you can afford</li>
-              <li><strong>Claude Code</strong> (including Claude Desktop’s <strong>Code</strong> tab)</li>
-              <li><strong>Codex</strong> (including <strong>ChatGPT Desktop Codex</strong>)</li>
-              <li><strong>Droid</strong> · <strong>Cursor</strong> · <strong>Grok Build</strong></li>
+              <li><strong>Published end-to-end runs (2):</strong> <strong>Claude Code</strong> (including Claude Desktop’s Code tab) and <strong>Droid</strong></li>
+              <li><strong>Schema-checked against vendor docs (5):</strong> <strong>OpenCode 2.x</strong>, <strong>Command Code</strong>, <strong>Codex</strong>, <strong>Cursor</strong>, and <strong>Grok Build</strong></li>
             </ul>
             <p><a href="#install-prompt">Install in one prompt ↓</a></p>
           </article>
@@ -62,20 +60,70 @@
           <article class="card">
             <span class="pill">Not supported</span>
             <h3>Single-chat web &amp; desktop apps</h3>
-            <p><strong>Claude Web</strong>, <strong>Claude Desktop Chat</strong>, <strong>Cowork</strong>, <strong>ChatGPT Web/Work</strong>, and ordinary <strong>Grok chat</strong> do not load the three local isolated role files.</p>
-            <p>Without isolated worker contexts, an AI cannot run genuine blind peer review. Rather than faking a council or approximating it in one chat window, this skill stops cleanly and points back to the seven supported harnesses.</p>
+            <p><strong>Claude Web</strong>, <strong>Claude Desktop Chat</strong>, <strong>Cowork</strong>, <strong>ChatGPT Web/Work</strong>, and ordinary <strong>Grok chat</strong> do not load local sub-agent role files.</p>
+            <p>Without separate worker contexts, an AI cannot run blind peer review. Rather than faking a council in one chat window, this skill stops cleanly and points back to the seven supported harnesses.</p>
           </article>
+        </div>
+
+        <h3 style="margin-top:28px">Honest isolation comparison by harness</h3>
+        <p>No sub-agent config is a full OS sandbox, and harnesses differ in what still reaches a worker. Check your app’s row below before relying on strict file boundaries:</p>
+        <div class="table-scroll" role="region" aria-label="Isolation level and verification status by harness" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Harness</th>
+                <th>Isolation level (per live vendor docs)</th>
+                <th>Repo status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Claude Code</strong> <a href="../skill/claude-code.html">notes →</a></td>
+                <td><strong>No tools</strong> (<code>tools: []</code>, <code>omitClaudeMd: true</code>); managed policy &amp; environment details still load</td>
+                <td><strong>Published end-to-end run</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Droid</strong> <a href="../skill/factory-droid.html">notes →</a></td>
+                <td><strong>Minimal tools</strong> (<code>tools: []</code> observed, <code>mcpServers: []</code>); <code>TodoWrite</code>, <code>Skill</code>, and <code>AGENTS.md</code> still load</td>
+                <td><strong>Published end-to-end run</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Command Code</strong> <a href="../skill/commandcode.html">notes →</a></td>
+                <td><strong>No tools</strong> (<code>tools</code> omitted = none); parent-history details undocumented</td>
+                <td>Schema-checked</td>
+              </tr>
+              <tr>
+                <td><strong>OpenCode 2.x</strong> <a href="../skill/opencode.html">notes →</a></td>
+                <td><strong>Deny-all permissions</strong>; project &amp; ambient instructions still load</td>
+                <td>Schema-checked</td>
+              </tr>
+              <tr>
+                <td><strong>Codex</strong> <a href="../skill/codex.html">notes →</a></td>
+                <td><strong>Shell/apps/plugins/memory/skills off</strong>; parent <code>mcp_servers</code> still inherit</td>
+                <td>Schema-checked</td>
+              </tr>
+              <tr>
+                <td><strong>Grok Build</strong> <a href="../skill/grok-build.html">notes →</a></td>
+                <td><strong>Read-only (<code>tools: Read</code>)</strong>, no MCP; keep working records outside project folder</td>
+                <td>Schema-checked</td>
+              </tr>
+              <tr>
+                <td><strong>Cursor</strong> <a href="../skill/cursor.html">notes →</a></td>
+                <td><strong>Read-only + inherits all parent tools &amp; MCP</strong> (weakest isolation; keep working records outside workspace)</td>
+                <td>Schema-checked</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="callout" style="margin-top:20px">
           <h3>Why all three role files are required</h3>
-          <p>Custom sub-agent schemas, tool lockouts, and file locations are harness-specific. Every supported harness here requires registered <code>council-advisor</code>, <code>council-reviewer</code>, and <code>council-chair</code> roles (<code>council_*</code> in Codex). If any role is missing or unregistered, your assistant stops and tells you what is missing instead of quietly falling back to an unrestricted worker.</p>
-          <p>Additional harnesses may be added in future releases once their sub-agent schemas, isolation controls, and file locations are verified.</p>
+          <p>Custom sub-agent schemas, tool restrictions, and file locations are harness-specific. Every supported harness here requires registered <code>council-advisor</code>, <code>council-reviewer</code>, and <code>council-chair</code> roles (<code>council_*</code> in Codex). If any role is missing or unregistered, your assistant stops and tells you what is missing instead of quietly falling back to an unrestricted worker.</p>
         </div>
       </section>
 
       <section class="step" id="install-prompt">
-        <div class="eyebrow">Step 2 · Install</div>
+        <div class="eyebrow">Step 2 · Install (pinned to v{{SKILL_VERSION}})</div>
         <h2>Install in one prompt</h2>
         <p>Open any of the seven supported harnesses (<strong>OpenCode 2.x</strong>, <strong>Command Code</strong>, <strong>Claude Code</strong>, <strong>Codex / ChatGPT Desktop</strong>, <strong>Droid</strong>, <strong>Cursor</strong>, or <strong>Grok Build</strong>) and paste:</p>
         <div class="codebox">
@@ -85,68 +133,95 @@
           </div>
           <pre id="install">{{INSTALL_PROMPT}}</pre>
         </div>
-        <p><strong>Why “for all my projects”?</strong> That installs the skill and three roles into your personal folders so they stay available no matter which folder or project you open next. If you only want them inside one folder (or shared with teammates via Git), change the ending to <em>“for this project only”</em>.</p>
-        <p class="caption">Your assistant downloads <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/portable-llm-council-bundle.zip">portable-llm-council-bundle.zip ↓</a>, checks its SHA-256 hash against <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/SHA256SUMS">SHA256SUMS ↓</a>, backs up any older copy outside active discovery folders, installs both the shared skill and your harness’s three required role files, and verifies discovery.</p>
+        <p><strong>Why pinned to <code>v{{SKILL_VERSION}}</code>?</strong> Pointing at an immutable release tag instead of a moving branch means your assistant follows the exact verified instructions for this release. Say <em>“for this project only”</em> instead of <em>“for all my projects”</em> if you want it inside one folder only. Works on macOS, Linux, and Windows.</p>
+        <p class="caption">Downloads <a href="https://github.com/goolamabbas/portable-llm-council/releases/download/v{{SKILL_VERSION}}/portable-llm-council-bundle.zip">portable-llm-council-bundle.zip ↓</a> and verifies against <a href="https://github.com/goolamabbas/portable-llm-council/releases/download/v{{SKILL_VERSION}}/SHA256SUMS">SHA256SUMS ↓</a>.<br>Expected bundle SHA-256 (<code>v{{SKILL_VERSION}}</code>): <code>{{BUNDLE_SHA256}}</code></p>
 
         <details class="card-drawer">
-          <summary>Harness notes &amp; exact discovery paths (7 verified harnesses)</summary>
+          <summary>Harness notes &amp; exact discovery paths (7 harnesses)</summary>
           <p class="caption">Surface qualifiers appear below only where a concrete behavior or folder path differs by surface.</p>
           <ul>
-            <li><strong>OpenCode 2.x:</strong> Uses <code>~/.agents/skills/llm-council/</code> and <code>~/.config/opencode/agents/</code> across desktop, TUI, and CLI (requires version 2.x). Works with open-weight and commercial models via your chosen provider. <a href="../skill/opencode.html">Execution notes →</a> · <a href="https://opencode.ai/v2/docs" target="_blank" rel="noopener noreferrer">OpenCode 2.x docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
-            <li><strong>Command Code:</strong> Uses <code>~/.agents/skills/llm-council/</code> and <code>~/.commandcode/agents/</code> (CLI supports full <code>/agents</code>; Desktop beta does not yet include <code>/agents</code>). Works with open-weight and commercial models. <a href="../skill/commandcode.html">Execution notes →</a> · <a href="https://commandcode.ai/docs/agents" target="_blank" rel="noopener noreferrer">Command Code agents docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
-            <li><strong>Claude Code (including the Code tab in Claude Desktop):</strong> Installs to <code>~/.claude/skills/llm-council/</code> and <code>~/.claude/agents/</code>. Regular Claude Web, Desktop Chat, and Cowork are unsupported because they do not load local role files. <a href="../skill/claude-code.html">Execution notes →</a> · <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer">Claude Code docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
-            <li><strong>Codex (including ChatGPT Desktop Codex):</strong> Open any local folder in Codex (or use Codex CLI / IDE extension) to load local <code>~/.agents/skills/</code> and <code>~/.codex/agents/</code>. ChatGPT Web and hosted ChatGPT Work are unsupported. <a href="../skill/codex.html">Execution notes →</a> · <a href="https://developers.openai.com/codex/app" target="_blank" rel="noopener noreferrer">ChatGPT Desktop docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>OpenCode 2.x:</strong> Uses <code>~/.agents/skills/llm-council/</code> and <code>~/.config/opencode/agents/</code> across desktop, TUI, and CLI (requires version 2.x; run <code>opencode debug paths</code> to inspect active config paths). <a href="../skill/opencode.html">Execution notes →</a> · <a href="https://opencode.ai/v2/docs" target="_blank" rel="noopener noreferrer">OpenCode 2.x docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>Command Code:</strong> Uses <code>~/.agents/skills/llm-council/</code> and <code>~/.commandcode/agents/</code> (CLI supports full <code>/agents</code>; Desktop beta does not yet include <code>/agents</code>). <a href="../skill/commandcode.html">Execution notes →</a> · <a href="https://commandcode.ai/docs/agents" target="_blank" rel="noopener noreferrer">Command Code agents docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>Claude Code (including the Code tab in Claude Desktop):</strong> Installs to <code>~/.claude/skills/llm-council/</code> and <code>~/.claude/agents/</code>. Regular Claude Web, Desktop Chat, and Cowork are unsupported. <a href="../skill/claude-code.html">Execution notes →</a> · <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer">Claude Code docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>Codex (CLI, IDE, local ChatGPT Desktop Codex):</strong> Uses <code>~/.agents/skills/llm-council/</code> and <code>~/.codex/agents/</code> (verify local discovery in your active desktop build). ChatGPT Web and hosted Work are unsupported. <a href="../skill/codex.html">Execution notes →</a> · <a href="https://developers.openai.com/codex/app" target="_blank" rel="noopener noreferrer">ChatGPT Desktop docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
             <li><strong>Droid (Factory):</strong> Uses <code>~/.agents/skills/llm-council/</code> and <code>~/.factory/droids/</code> across desktop and CLI. <a href="../skill/factory-droid.html">Execution notes →</a> · <a href="https://docs.factory.ai/harness/subagents" target="_blank" rel="noopener noreferrer">Custom droids docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
-            <li><strong>Cursor:</strong> The Cursor editor reads personal <code>~/.cursor/agents/</code>. Cursor CLI and hosted Cloud Agents do not read your home folder, so install role files in project <code>.cursor/agents/</code> for CLI or Cloud runs. <a href="../skill/cursor.html">Execution notes →</a> · <a href="https://cursor.com/docs/subagents" target="_blank" rel="noopener noreferrer">Cursor subagents docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><strong>Cursor:</strong> The Cursor editor reads <code>~/.cursor/agents/</code> (and also reads <code>~/.claude/agents/</code>). Cursor CLI and hosted Cloud Agents do not read your home folder, so install role files in project <code>.cursor/agents/</code> for CLI or Cloud runs. <a href="../skill/cursor.html">Execution notes →</a> · <a href="https://cursor.com/docs/subagents" target="_blank" rel="noopener noreferrer">Cursor subagents docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
             <li><strong>Grok Build:</strong> Uses <code>~/.agents/skills/llm-council/</code> and <code>~/.grok/agents/</code> (ordinary Grok web chat is unsupported). <a href="../skill/grok-build.html">Execution notes →</a> · <a href="https://docs.x.ai/build/features/subagents" target="_blank" rel="noopener noreferrer">Grok Build subagents docs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></li>
           </ul>
         </details>
 
         <details class="card-drawer">
           <summary>Manual folder install &amp; CLI commands (macOS / Linux)</summary>
-          <p>Download <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/portable-llm-council-bundle.zip">portable-llm-council-bundle.zip ↓</a> and <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest/download/SHA256SUMS">SHA256SUMS ↓</a> (or browse <a href="https://github.com/goolamabbas/portable-llm-council/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>), verify <code>shasum -a 256 -c SHA256SUMS</code>, unzip, and run only the lines for your harness from inside <code>portable-llm-council/</code>:</p>
+          <p>Download <a href="https://github.com/goolamabbas/portable-llm-council/releases/download/v{{SKILL_VERSION}}/portable-llm-council-bundle.zip">portable-llm-council-bundle.zip ↓</a> and <a href="https://github.com/goolamabbas/portable-llm-council/releases/download/v{{SKILL_VERSION}}/SHA256SUMS">SHA256SUMS ↓</a>, verify <code>shasum -a 256 -c SHA256SUMS</code>, unzip, and <code>cd portable-llm-council</code>. (These shell commands are for macOS and Linux; on Windows, use the 1-line assistant prompt above.) Uses <code>cp -i</code> so upgrades prompt before overwriting older copies rather than silently keeping stale role files.</p>
+
+          <p><strong>1. Shared skill</strong> (needed for OpenCode 2.x, Command Code, Codex, Droid, Cursor, and Grok Build; Claude Code installs its own copy below):</p>
           <div class="codebox">
             <div class="codebox-bar">
               <button type="button" class="copy" data-copy="manual-skill">Copy shared skill command</button>
               <span class="copy-status" role="status" aria-live="polite"></span>
             </div>
-            <pre id="manual-skill"># Shared skill (OpenCode 2.x, Command Code, Codex, Droid, Cursor, Grok Build)
-mkdir -p "$HOME/.agents/skills"
-cp -R -n llm-council "$HOME/.agents/skills/"</pre>
+            <pre id="manual-skill">mkdir -p "$HOME/.agents/skills"
+cp -R -i llm-council "$HOME/.agents/skills/"</pre>
+          </div>
+
+          <p><strong>2. Copy only the role command for your harness:</strong></p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <button type="button" class="copy" data-copy="manual-opencode">Copy OpenCode 2.x command</button>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <pre id="manual-opencode">mkdir -p "$HOME/.config/opencode/agents"
+cp -i opencode-llm-council/opencode-subagents/*.md "$HOME/.config/opencode/agents/"</pre>
           </div>
           <div class="codebox">
             <div class="codebox-bar">
-              <button type="button" class="copy" data-copy="manual-agents">Copy required sub-agent commands</button>
+              <button type="button" class="copy" data-copy="manual-commandcode">Copy Command Code command</button>
               <span class="copy-status" role="status" aria-live="polite"></span>
             </div>
-            <pre id="manual-agents"># OpenCode 2.x (verify `opencode --version` is 2.x first)
-mkdir -p "$HOME/.config/opencode/agents"
-cp -n opencode-llm-council/opencode-subagents/*.md "$HOME/.config/opencode/agents/"
-
-# Command Code
-mkdir -p "$HOME/.commandcode/agents"
-cp -n commandcode-llm-council/commandcode-subagents/*.md "$HOME/.commandcode/agents/"
-
-# Claude Code (including Claude Desktop Code tab)
-mkdir -p "$HOME/.claude/skills" "$HOME/.claude/agents"
-cp -R -n llm-council "$HOME/.claude/skills/"
-cp -n claude-llm-council/claude-subagents/*.md "$HOME/.claude/agents/"
-
-# Codex (including ChatGPT Desktop Codex)
-mkdir -p "$HOME/.codex/agents"
-cp -n codex-llm-council/codex-subagents/*.toml "$HOME/.codex/agents/"
-
-# Droid (Factory)
-mkdir -p "$HOME/.factory/droids"
-cp -n droid-llm-council/droid-subagents/*.md "$HOME/.factory/droids/"
-
-# Cursor editor (for Cursor CLI or Cloud Agents, use &lt;project&gt;/.cursor/agents/ instead)
+            <pre id="manual-commandcode">mkdir -p "$HOME/.commandcode/agents"
+cp -i commandcode-llm-council/commandcode-subagents/*.md "$HOME/.commandcode/agents/"</pre>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <button type="button" class="copy" data-copy="manual-claude">Copy Claude Code command</button>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <pre id="manual-claude">mkdir -p "$HOME/.claude/skills" "$HOME/.claude/agents"
+cp -R -i llm-council "$HOME/.claude/skills/"
+cp -i claude-llm-council/claude-subagents/*.md "$HOME/.claude/agents/"</pre>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <button type="button" class="copy" data-copy="manual-codex">Copy Codex command</button>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <pre id="manual-codex">mkdir -p "$HOME/.codex/agents"
+cp -i codex-llm-council/codex-subagents/*.toml "$HOME/.codex/agents/"</pre>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <button type="button" class="copy" data-copy="manual-droid">Copy Droid command</button>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <pre id="manual-droid">mkdir -p "$HOME/.factory/droids"
+cp -i droid-llm-council/droid-subagents/*.md "$HOME/.factory/droids/"</pre>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <button type="button" class="copy" data-copy="manual-cursor">Copy Cursor editor command</button>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <pre id="manual-cursor"># Cursor editor (for Cursor CLI or Cloud Agents, copy into &lt;project&gt;/.cursor/agents/ instead)
 mkdir -p "$HOME/.cursor/agents"
-cp -n cursor-llm-council/cursor-subagents/*.md "$HOME/.cursor/agents/"
-
-# Grok Build
-mkdir -p "$HOME/.grok/agents"
-cp -n grok-llm-council/grok-subagents/*.md "$HOME/.grok/agents/"</pre>
+cp -i cursor-llm-council/cursor-subagents/*.md "$HOME/.cursor/agents/"</pre>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <button type="button" class="copy" data-copy="manual-grok">Copy Grok Build command</button>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <pre id="manual-grok">mkdir -p "$HOME/.grok/agents"
+cp -i grok-llm-council/grok-subagents/*.md "$HOME/.grok/agents/"</pre>
           </div>
           <p class="caption">Need per-project paths for sharing with a team? See <a href="https://github.com/goolamabbas/portable-llm-council/blob/main/docs/project-installation.md" target="_blank" rel="noopener noreferrer">project-only installation <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>.</p>
         </details>
@@ -154,7 +229,7 @@ cp -n grok-llm-council/grok-subagents/*.md "$HOME/.grok/agents/"</pre>
 
       <section class="step" id="verify">
         <div class="eyebrow">Step 3 · Quick check</div>
-        <h2>Confirm your harness sees the skill and all three roles</h2>
+        <h2>Confirm your harness sees the skill, all three roles, and matching versions</h2>
         <p>Start a fresh chat in your harness and paste:</p>
         <div class="codebox">
           <div class="codebox-bar">
@@ -163,7 +238,7 @@ cp -n grok-llm-council/grok-subagents/*.md "$HOME/.grok/agents/"</pre>
           </div>
           <pre id="check">{{DISCOVERY_PROMPT}}</pre>
         </div>
-        <p class="caption">Look for confirmation that this session discovers <code>llm-council</code> plus all three council roles (advisor, reviewer, chair). If any role is missing right after copying files, restart the app or open a fresh session and re-check.</p>
+        <p class="caption">Look for confirmation that this session discovers <code>llm-council</code> plus all three council roles (advisor, reviewer, chair) at version <code>{{SKILL_VERSION}}</code>. If any role is missing right after copying files, restart the app or open a fresh session and re-check.</p>
       </section>
 
       <section class="step" id="write-your-brief">
@@ -212,8 +287,8 @@ and give me one concrete first step. Distinguish facts from assumptions.</pre>
       <section class="step" id="check-result">
         <div class="eyebrow">Step 5 · Review your output</div>
         <h2>Read the report, audit the transcript</h2>
-        <p>Your assistant saves two files in your current folder: an interactive <strong>HTML report</strong> (open it in any browser to scan the recommendation, agreements, and disagreements) and a complete <strong>Markdown transcript</strong> containing all five advisor answers, all five blind reviews, the revealed A–E mapping, and the chair’s verdict.</p>
-        <p class="caption">A complete council runs 11 separate workers, so allow a couple of minutes and more usage than a single reply. If any round could not finish or roles are missing, the skill stops rather than silently downgrading.</p>
+        <p>Your coordinator checks decision-critical math and saves two files in your current folder: an interactive <strong>HTML report</strong> (open it in any browser to scan the recommendation, agreements, and disagreements) and a complete <strong>Markdown transcript</strong> containing all five advisor answers, all five blind reviews, the revealed lens mapping, and the chair’s verdict.</p>
+        <p class="caption">A complete council runs 11 separate workers. On a detailed brief, allow roughly 5 to 8 minutes and around 150,000+ sub-agent tokens (based on the published Claude Code run). If any round cannot finish or roles are missing, the skill stops rather than silently downgrading.</p>
         <div class="actions">
           <a class="button secondary" href="../sample/">See a worked example →</a>
           <a class="button secondary" href="../when-to-use/">When to use a council →</a>

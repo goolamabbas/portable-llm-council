@@ -621,10 +621,11 @@ pre {
   border: 1px solid #809b8b;
   background: transparent;
   color: #ffffff;
-  padding: 5px 12px;
+  padding: 7px 14px;
+  min-height: 36px;
   border-radius: 5px;
   cursor: pointer;
-  font: 600 12px/1.3 system-ui, -apple-system, sans-serif;
+  font: 600 13px/1.3 system-ui, -apple-system, sans-serif;
 }
 
 .copy:hover {
