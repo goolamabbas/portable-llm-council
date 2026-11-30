@@ -51,8 +51,8 @@
             <h3>Sub-agent harnesses</h3>
             <p>All five below load the shared skill plus three role files (disabling file-read and shell tools in each worker) and stop with a clear message if any role is missing:</p>
             <ul>
-              <li><strong>Published end-to-end runs (3):</strong> <strong>Claude Code</strong> (including Claude Desktop’s Code tab), <strong>Droid</strong>, and <strong>OpenCode 2.x</strong> (<a href="../sample/retainer/">see OpenCode 2.4.3 open-weight run →</a>)</li>
-              <li><strong>Schema-checked against vendor docs (2):</strong> <strong>Command Code</strong> and <strong>Codex</strong></li>
+              <li><strong>Published end-to-end runs (4):</strong> <strong>Claude Code</strong> (including Claude Desktop’s Code tab), <strong>Droid</strong>, <strong>OpenCode 2.x</strong>, and <strong>Codex</strong> (<a href="../sample/retainer/">see 2×2 OpenCode &amp; Codex runs →</a>)</li>
+              <li><strong>Schema-checked against vendor docs (1):</strong> <strong>Command Code</strong></li>
             </ul>
             <p><a href="#install-prompt">Install in one prompt ↓</a></p>
           </article>
@@ -93,13 +93,13 @@
                 <td><strong>Published end-to-end run</strong> (<a href="../sample/retainer/">view →</a>)</td>
               </tr>
               <tr>
-                <td><strong>Command Code</strong> <a href="../skill/commandcode.html">notes →</a></td>
-                <td><strong>No tools</strong> (<code>tools</code> omitted = none); parent-history details undocumented</td>
-                <td>Schema-checked</td>
+                <td><strong>Codex</strong> <a href="../skill/codex.html">notes →</a></td>
+                <td><strong>Shell/apps/plugins/memory/skills off</strong> (verified on <code>codex-cli 0.172.0</code>; 0 worker tool calls); ambient instructions &amp; parent <code>mcp_servers</code> still inherit</td>
+                <td><strong>Published end-to-end run</strong> (<a href="../sample/retainer/">view →</a>)</td>
               </tr>
               <tr>
-                <td><strong>Codex</strong> <a href="../skill/codex.html">notes →</a></td>
-                <td><strong>Shell/apps/plugins/memory/skills off</strong>; parent <code>mcp_servers</code> still inherit</td>
+                <td><strong>Command Code</strong> <a href="../skill/commandcode.html">notes →</a></td>
+                <td><strong>No tools</strong> (<code>tools</code> omitted = none); parent-history details undocumented</td>
                 <td>Schema-checked</td>
               </tr>
             </tbody>
@@ -259,7 +259,7 @@ and give me one concrete first step. Distinguish facts from assumptions.</pre>
         <div class="eyebrow">Step 5 · Review your output</div>
         <h2>Read the report, audit the transcript</h2>
         <p>Your coordinator checks decision-critical math and saves two files in your current folder: an interactive <strong>HTML report</strong> (open it in any browser to scan the recommendation, agreements, and disagreements) and a complete <strong>Markdown transcript</strong> containing all five advisor answers, all five blind reviews, the revealed lens mapping, and the chair’s verdict.</p>
-        <p class="caption">A complete council runs 11 separate workers. On a detailed brief, allow roughly 5 to 8 minutes and around 150,000+ sub-agent tokens (based on the published Claude Code run). If any round cannot finish or roles are missing, the skill stops rather than silently downgrading.</p>
+        <p class="caption">A complete council runs 11 separate workers. Allow roughly 5 to 8 minutes on fast or 5-worker concurrent setups (7.2 minutes on OpenCode 2.4.3 / DeepSeek v4.1 Flash) and up to about 20 minutes on high-reasoning models under 3-worker batching (20.8 minutes on Codex 0.172.0 / <code>gpt-6.2-sol</code>), with around 150,000+ sub-agent tokens on a detailed brief. If any round cannot finish or roles are missing, the skill stops rather than silently downgrading.</p>
         <div class="actions">
           <a class="button secondary" href="../sample/">See a worked example →</a>
           <a class="button secondary" href="../when-to-use/">When to use a council →</a>

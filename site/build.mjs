@@ -563,43 +563,58 @@ write('sample/transcript.md', transcript);
 write('sample/publication-review.md', read(example + 'publication-review.md'));
 write('sample/decision-brief.md', scenario);
 
-// Second worked example: Solo Consultant Retainer (OpenCode 2.4.3 open-weight run + single-prompt baseline)
+// Second worked example: Solo Consultant Retainer (2x2 comparison: OpenCode 2.4.3 open-weight + Codex 0.172.0 high-reasoning, each with single-prompt baseline)
 const retainerDir = 'examples/consultant-retainer/';
 const retainerBaseline = read(retainerDir + 'single-prompt-baseline.md');
 const retainerVerification = read(retainerDir + 'verification.md');
 const retainerTranscript = read(retainerDir + 'council-transcript-20261130T222829Z.md');
 const retainerReport = read(retainerDir + 'council-report-20261130T222829Z.html');
+const retainerCodexBaseline = read(retainerDir + 'codex/single-prompt-baseline.md');
+const retainerCodexTranscript = read(retainerDir + 'codex/council-transcript-20261130T234504Z.md');
+const retainerCodexReport = read(retainerDir + 'codex/council-report-20261130T234504Z.html');
 
 write(
   'sample/retainer/index.html',
   pageChrome({
-    title: 'Solo consultant retainer: Single prompt vs. OpenCode 2.4.3 council',
-    description: 'Fair same-model A/B comparison on OpenCode 2.4.3 (deepseek-v4.1-flash-1017-fast): a 55-second single prompt vs. a 7.2-minute v0.5.0 11-worker blind council from a raw 3-sentence prompt.',
+    title: 'Solo consultant retainer: 2×2 comparison (OpenCode 2.4.3 & Codex 0.172.0)',
+    description: '2×2 comparison from a raw 3-sentence prompt across OpenCode 2.4.3 (deepseek-v4.1-flash-1017-fast) and Codex 0.172.0 (gpt-6.2-sol high): fair single-prompt baselines vs. 11-worker blind councils.',
     canonicalPath: '/sample/retainer/',
     depth: 2,
     activeNav: 'sample',
     breadcrumbHref: '../',
     breadcrumbLabel: 'Back to ClearFold example',
-    eyebrow: 'Example 2 · Raw 3-sentence prompt · OpenCode 2.4.3 (open-weight model)',
-    heading: 'Single prompt vs. blind council on an open-weight model',
-    lead: 'Same messy 3-sentence consultant retainer question, same OpenCode 2.4.3 harness, same open-weight model (isoquant/deepseek-v4.1-flash-1017-fast). Inspect what a fair 55-second single prompt already got right, what a 7.2-minute 11-worker council caught that it missed, and three minor blemishes in the raw transcript.',
+    eyebrow: 'Example 2 · Raw 3-sentence prompt · 2×2 OpenCode 2.4.3 & Codex 0.172.0 comparison',
+    heading: 'Single prompt vs. blind council across two harnesses and models',
+    lead: 'Same messy 3-sentence solo consultant retainer question run four ways: OpenCode 2.4.3 (deepseek-v4.1-flash-1017-fast: 55.2 s baseline vs. 7.2 min council) and Codex 0.172.0 (gpt-6.2-sol high: 108.5 s baseline vs. 20.8 min council). Inspect how model choice changed the verdict and what 11 blind workers caught that even strong single prompts missed.',
     bodyHtml:
-      `<div class="actions" style="margin-bottom:24px">` +
+      `<div class="actions" style="margin-bottom:14px">` +
       `<a class="button" href="report.html">Open OpenCode HTML report →</a>` +
-      `<a class="button secondary" href="transcript.md" download>Download council transcript ↓</a>` +
-      `<a class="button secondary" href="single-prompt-baseline.md" download>Download single-prompt baseline ↓</a>` +
+      `<a class="button" href="codex-report.html">Open Codex HTML report →</a>` +
+      `</div>` +
+      `<div class="actions" style="margin-bottom:24px">` +
+      `<a class="button secondary" href="transcript.md" download>OpenCode transcript ↓</a>` +
+      `<a class="button secondary" href="single-prompt-baseline.md" download>OpenCode baseline ↓</a>` +
+      `<a class="button secondary" href="codex-transcript.md" download>Codex transcript ↓</a>` +
+      `<a class="button secondary" href="codex-baseline.md" download>Codex baseline ↓</a>` +
       `</div>` +
       renderMarkdown(retainerVerification.replace(/^#\s+.*\n+/, ''), { idPrefix: 'retainer' }) +
-      `<details class="card-drawer" id="baseline-full" style="margin-top:24px"><summary>Read the complete verbatim 55-second single-prompt baseline</summary><div class="rendered-md">${renderMarkdown(retainerBaseline, { idPrefix: 'baseline' })}</div></details>` +
+      `<details class="card-drawer" id="opencode-baseline-full" style="margin-top:24px"><summary>Read the verbatim OpenCode 2.4.3 single-prompt baseline (55.2 s)</summary><div class="rendered-md">${renderMarkdown(retainerBaseline, { idPrefix: 'oc-baseline' })}</div></details>` +
+      `<details class="card-drawer" id="codex-baseline-full" style="margin-top:16px"><summary>Read the verbatim Codex 0.172.0 single-prompt baseline (108.5 s)</summary><div class="rendered-md">${renderMarkdown(retainerCodexBaseline, { idPrefix: 'cx-baseline' })}</div></details>` +
       `<div class="actions" style="margin-top:24px"><a class="button" href="../../get-started/">Install the council →</a><a class="button secondary" href="../">See ClearFold Laundry example →</a></div>`,
   })
 );
 write(
   'sample/retainer/report.html',
-  decorateSavedReport(retainerReport, 'OpenCode 2.4.3 · DeepSeek v4.1 Flash · Nov 30, 2026', './', 'Back to Retainer comparison')
+  decorateSavedReport(retainerReport, 'OpenCode 2.4.3 · DeepSeek v4.1 Flash · Nov 30, 2026', './', 'Back to Retainer 2×2 comparison')
 );
 write('sample/retainer/transcript.md', retainerTranscript);
 write('sample/retainer/single-prompt-baseline.md', retainerBaseline);
+write(
+  'sample/retainer/codex-report.html',
+  decorateSavedReport(retainerCodexReport, 'Codex 0.172.0 · gpt-6.2-sol (high) · Nov 30, 2026', './', 'Back to Retainer 2×2 comparison')
+);
+write('sample/retainer/codex-transcript.md', retainerCodexTranscript);
+write('sample/retainer/codex-baseline.md', retainerCodexBaseline);
 
 // robots.txt & sitemap.xml
 const canonicalPages = [
@@ -612,6 +627,7 @@ const canonicalPages = [
   '/sample/factory-report.html',
   '/sample/retainer/',
   '/sample/retainer/report.html',
+  '/sample/retainer/codex-report.html',
   '/when-to-use/',
   '/skill/',
   ...adapterList.map(([slug]) => `/skill/${slug}.html`),

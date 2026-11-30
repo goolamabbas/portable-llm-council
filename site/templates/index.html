@@ -148,7 +148,7 @@
             <p>We also publish an honest Nov 30, 2026 audit showing what <strong>both councils still missed</strong> (a feasible <strong>$16,380</strong> Option B + prospects hybrid and a 6,000 lb weeks 14–26 ceiling) so you can see both the strengths and limits of the method.</p>
             <div class="actions">
               <a class="button" href="sample/">Explore ClearFold &amp; audit →</a>
-              <a class="button secondary" href="sample/retainer/">See single-prompt vs. OpenCode run →</a>
+              <a class="button secondary" href="sample/retainer/">See 2×2 OpenCode &amp; Codex runs →</a>
             </div>
           </div>
 
@@ -164,10 +164,10 @@
         </div>
 
         <div class="callout" style="margin-top:28px">
-          <div class="eyebrow">Second worked example · Raw 3-sentence prompt + single-prompt baseline</div>
-          <h3>Does 11 workers actually beat one careful prompt on an open-weight model?</h3>
-          <p>We ran the exact same messy 3-sentence solo consultant retainer question through both a <strong>55-second single-prompt baseline</strong> and a <strong>7.2-minute <code>v0.5.0</code> council</strong> on <strong>OpenCode 2.4.3</strong> with <code>deepseek-v4.1-flash-1017-fast</code>. The single prompt was genuinely strong, yet blind peer review caught four material gaps it missed (including a baseline revenue ambiguity missed by both the single prompt and all five advisors, plus a 60–90 day paid trial option).</p>
-          <p><a href="sample/retainer/">Inspect the side-by-side OpenCode 2.4.3 baseline vs. council run →</a></p>
+          <div class="eyebrow">Second worked example · 2×2 comparison (OpenCode 2.4.3 &amp; Codex 0.172.0)</div>
+          <h3>Does 11 workers beat one careful prompt — and how does model choice change the verdict?</h3>
+          <p>We ran the exact same messy 3-sentence solo consultant retainer prompt four ways: a fair single-prompt baseline and a full 11-worker council on both <strong>OpenCode 2.4.3</strong> (<code>deepseek-v4.1-flash-1017-fast</code>: 55.2 s vs. 7.2 min) and <strong>Codex 0.172.0</strong> (<code>gpt-6.2-sol</code> high reasoning: 108.5 s vs. 20.8 min). The two models gave genuinely different playbooks ($5,000 structure-first + 60–90 day trial vs. $5,500 counter or 24–25 hr fallback), and blind peer review caught concrete blind spots that even Codex’s strong single prompt missed (including the $38–$46/hr fallback hurdle rate and 10-month termination cliff).</p>
+          <p><a href="sample/retainer/">Inspect the side-by-side 2×2 OpenCode &amp; Codex comparison →</a></p>
         </div>
       </section>
 
@@ -218,7 +218,7 @@
 
           <div class="card">
             <h3>Time, usage, and honest limits</h3>
-            <p>A full council runs 11 separate workers (5 advisors, 5 reviewers, 1 chair). On a detailed brief, expect roughly <strong>5 to 8 minutes</strong> and around <strong>150,000+ sub-agent tokens</strong> (based on the published Claude Code run), so save it for high-stakes choices.</p>
+            <p>A full council runs 11 separate workers (5 advisors, 5 reviewers, 1 chair). Expect roughly <strong>5 to 8 minutes</strong> on fast or 5-worker concurrent setups (7.2 minutes on OpenCode 2.4.3 / DeepSeek v4.1 Flash) and up to <strong>about 20 minutes</strong> on high-reasoning models under 3-worker batching (20.8 minutes on Codex 0.172.0 / <code>gpt-6.2-sol</code>), with around <strong>150,000+ sub-agent tokens</strong> on a detailed brief — so save it for high-stakes choices.</p>
             <p>Five perspectives sharpen reasoning, not outside facts: agreement across workers never replaces checking real market data, legal terms, or customer willingness to pay. When a factual claim decides the choice, verify it directly.</p>
             <p><a href="when-to-use/">See copyable decision prompts &amp; scope check →</a></p>
           </div>
