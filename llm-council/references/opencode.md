@@ -6,7 +6,7 @@ Check `opencode --version` on the executing host (or check your app version). Th
 
 Install the shared skill once in `~/.agents/skills/llm-council/` (or `~/.config/opencode/skills/llm-council/`) and the three Markdown role files in OpenCode's `agents/` folder (normally `~/.config/opencode/agents/`). OpenCode reads these same local paths across desktop, TUI, and CLI sessions. For project scope, use `.agents/skills/llm-council/` (or `.opencode/skills/llm-council/`) and `.opencode/agents/`.
 
-Use `opencode debug paths` if you need to confirm OpenCode's active config path, then check in a fresh OpenCode session that both `llm-council` and all three subagents (`council-advisor`, `council-reviewer`, `council-chair`) are discovered. If the client connects to a remote OpenCode server, verify the skill and role files on that server.
+Use `opencode debug paths` (documented on the OpenCode CLI page) to confirm OpenCode's active config path, or `opencode debug agents` (observed in OpenCode `v2.4.3`, though not listed on the CLI docs page) to inspect registered subagents and merged wildcard-deny permissions. Also verify in a fresh OpenCode session that both `llm-council` and all three subagents (`council-advisor`, `council-reviewer`, `council-chair`) are discovered. If the client connects to a remote OpenCode server, verify the skill and role files on that server.
 
 ## Workers and permissions
 

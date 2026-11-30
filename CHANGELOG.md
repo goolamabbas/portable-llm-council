@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-12-01
+
+Wave 2 release adding a raw-prompt open-weight worked example with a fair same-model single-prompt baseline on OpenCode `v2.4.3`:
+
+- **New worked example (`examples/consultant-retainer/`, `/sample/retainer/`):** Runs the exact same messy 3-sentence consultant retainer question through a fair 55-second single-prompt baseline and a full 7.2-minute `v0.5.0` 11-worker council on **OpenCode `v2.4.3`** (`isoquant/deepseek-v4.1-flash-1017-fast`). Publishes exact OpenCode `session_v2` timing/token telemetry, an honest side-by-side comparison of what the baseline already got right vs. the four concrete catches blind review added, and transparent disclosure of three minor transcript blemishes.
+- **OpenCode 2.x upgraded to Published end-to-end run:** Three of seven supported harnesses now have published end-to-end runs (Claude Code, Droid, OpenCode 2.x). Documented `opencode debug agents` as observed in `v2.4.3` alongside `opencode debug paths` in `llm-council/references/opencode.md`.
+- **Version & release sync (`v0.6.0`):** Updated `SKILL.md`, all 21 role files, pinned `install.md` prompt, and deterministic `portable-llm-council-bundle.zip` + `SHA256SUMS`.
+
 ## 0.5.0 — 2026-11-30
 
 Comprehensive Wave 1 response to an independent cold-eyes external audit:
