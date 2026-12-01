@@ -575,10 +575,10 @@ const retainerSummaryHtml = `
 <p>We tested that exact 3-sentence prompt three ways on every supported app (one test per app, 15 saved runs in total, each council using one model wearing five advisor lenses) so you can see where extra effort pays off and where a quick follow-up is enough:</p>
 <ul>
   <li><strong>1 prompt (43–81 s):</strong> Three of five apps pitched a $5,500 price counter in their very first reply, before seeing the contract.</li>
-  <li><strong>2-turn pushback (1.4–3.2 min):</strong> Asking the same chat to push back on its own advice fixed that mistake on almost every model and surfaced shorter trials, fewer hours, and IP traps ($0.008 on OpenCode and $0.022 on Claude Code).</li>
-  <li><strong>Full blind council (6–16 min):</strong> Combining five lenses, checked brief math, and blind review caught advisor math slips on Claude Code and OpenCode, surfaced app-specific additions (for example, Claude Code’s council caught whether the offering client was already inside $3,800/month when both Claude baselines missed it; Codex’s council added explicit 11- and 9-payment floor benchmarks), flipped Command Code’s default verdict to $4,500 once risk gates pass, and produced one clear action plan.</li>
+  <li><strong>2-turn pushback (1.4–3.2 min):</strong> Asking the same chat to push back on its own advice fixed that mistake on every model that made it and surfaced shorter trials, fewer hours, and IP traps ($0.008 on OpenCode and $0.022 on Claude Code).</li>
+  <li><strong>Full blind council (6–16 min):</strong> Combining five lenses, checked brief math, and blind review caught advisor errors on Claude Code and OpenCode, surfaced app-specific additions (for example, Claude Code’s council caught whether the offering client was already inside $3,800/month when both Claude baselines missed it; Codex’s council added explicit 11- and 9-payment floor benchmarks), flipped Command Code’s default verdict to $4,500 once risk gates pass, and produced one clear action plan.</li>
 </ul>
-<p class="caption"><strong>Fair caveats:</strong> One test per app on a single prompt, graded by the author, with no single “right” answer (different models reached different final calls). Two of the five runs (Claude Code and Codex) needed a mid-run retry, and only three of the five runs were dollar-priced ($0.11 pay-as-you-go on OpenCode/Isoquant, $0.28 on Claude Code, estimated ~$0.80 in plan credits on Command Code; Droid and Codex were unpriced subscriptions). Because a council combines five lenses, checked math, blind review, and roughly 10–14× the spend of a 2-turn chat, one example cannot separate how much each piece contributed. Full technical details and exact prompts live on the <a href="verification.html">verification record →</a>.</p>
+<p class="caption"><strong>Fair caveats:</strong> One CLI test per app on a single prompt, graded by the author, with no single “right” answer (different models reached different final calls). Two of the five runs (Claude Code and Codex) needed a mid-run retry. Full-run costs were measured on OpenCode/Isoquant ($0.11 pay-as-you-go) and Claude Code ($0.28); Command Code’s logged parent session came to about $0.80 in plan credits (worker tokens are not logged locally), while Droid and Codex were unpriced subscriptions. Because a council combines five lenses, checked math, blind review, and roughly 10–14× the spend of a 2-turn chat, one example cannot separate how much each piece contributed. Full technical details and exact prompts live on the <a href="verification.html">verification record →</a>.</p>
 
 <div class="table-scroll stack-mobile" role="region" aria-label="Five-app three-tier comparison" tabindex="0">
   <table>
@@ -593,15 +593,15 @@ const retainerSummaryHtml = `
     <tbody>
       <tr>
         <td data-label="App &amp; model"><strong>Command Code</strong><br>Step 5 model ($10/mo plan)</td>
-        <td data-label="Time &amp; cost">75 s / 3.2 min / <strong>11.7 min</strong> (est. ~$0.80 in plan credits)</td>
+        <td data-label="Time &amp; cost">75 s / 3.2 min / <strong>11.7 min</strong> (est. ~$0.80 logged parent credits)</td>
         <td data-label="Verdict shift"><strong>Reversed default &amp; opening move</strong> ($4,500 default if terms pass)</td>
-        <td data-label="Notable addition">Derived 41% counter break-even (under brief assumptions), flagged unverified offer-cancellation legal risk, and modeled 45h drift ($23.08/hr)</td>
+        <td data-label="Notable addition">Derived 41% counter break-even (assuming rejection reverts to $3,800), flagged unverified offer-cancellation legal risk, and modeled 45h drift ($23.08/hr)</td>
       </tr>
       <tr>
         <td data-label="App &amp; model"><strong>OpenCode 2.x</strong><br>DeepSeek v4.1 Flash (Isoquant)</td>
         <td data-label="Time &amp; cost">76 s / 2.3 min / <strong>13.4 min</strong> (<strong>$0.11</strong> pay-as-you-go)</td>
         <td data-label="Verdict shift">Same direction; added workload check before replying</td>
-        <td data-label="Notable addition">Separated billed vs. 22–25h delivery time, caught three advisor arithmetic errors, and checked break-even under brief assumptions</td>
+        <td data-label="Notable addition">Separated billed vs. 22–25h delivery time, caught three advisor errors (dominance, marginal tax, and a 40h rate cut), and checked break-even under brief assumptions</td>
       </tr>
       <tr>
         <td data-label="App &amp; model"><strong>Claude Code</strong><br>Haiku 5.5</td>
@@ -627,7 +627,7 @@ const retainerSummaryHtml = `
 
 <div class="callout" style="margin-top:20px">
   <h3>Why 2-turn pushback is often enough</h3>
-  <p>Asking the same chat <em>“push back on your own advice”</em> fixed the biggest sequencing mistake on almost every model and surfaced shorter trials, reduced hours, and IP traps in 1.4 to 3.2 minutes (costing $0.008 on OpenCode and $0.022 on Claude Code). Save the full council for hard-to-reverse choices — or grab our exact tested <a href="../../when-to-use/#try-a-2-minute-pushback-first">2-minute pushback prompt →</a>.</p>
+  <p>Asking the same chat <em>“push back on your own advice”</em> fixed the biggest sequencing mistake on every model that made it and surfaced shorter trials, fewer hours, and IP traps in 1.4 to 3.2 minutes (costing $0.008 on OpenCode and $0.022 on Claude Code). Save the full council for hard-to-reverse choices — or grab the tested <a href="../../when-to-use/#try-a-2-minute-pushback-first">2-minute pushback prompt →</a>.</p>
 </div>
 
 <h2>Inspect each app’s verbatim files</h2>
@@ -635,9 +635,9 @@ const retainerSummaryHtml = `
 
 <div class="run-grid">
   <article class="card">
-    <span class="pill">Command Code · Step 5 model · 11.7 min · est. ~$0.80 plan credits</span>
+    <span class="pill">Command Code · Step 5 model · 11.7 min · est. ~$0.80 logged parent credits</span>
     <h3>Recommended preview: flipped the default call to $4,500 once terms pass</h3>
-    <p>Cleanest visual report layout (verdict box, verified math cards, agreements, clashes, and blind spots). Overturned both its own 1-turn and 2-turn recommendations to diligence-first with $4,500 as default once risk gates pass, adding a 41% counter break-even and flagging an unverified, jurisdiction-dependent offer-cancellation legal risk.</p>
+    <p>Cleanest visual report layout (verdict box, verified math cards, agreements, clashes, and blind spots). Overturned both its own 1-turn and 2-turn recommendations to diligence-first with $4,500 as default once risk gates pass, adding a 41% counter break-even (assuming rejection reverts to $3,800) and flagging an unverified, jurisdiction-dependent offer-cancellation legal risk.</p>
     <div class="run-card-actions">
       <a href="commandcode-report.html">HTML report →</a>
       <a href="commandcode-transcript.md" download>Transcript ↓</a>
@@ -655,8 +655,8 @@ const retainerSummaryHtml = `
 
   <article class="card">
     <span class="pill">OpenCode 2.x · DeepSeek v4.1 Flash (Isoquant) · 13.4 min · $0.11</span>
-    <h3>Lowest measured cost ($0.11 pay-as-you-go) &amp; three advisor math catches</h3>
-    <p>Billed pay-as-you-go via Isoquant ($0.04/$0.005/$0.37 per 1M tokens, separate from OpenCode Go). Separated billed capacity from actual 22–25h delivery time, tested walk-away break-even and expense gaps under the brief’s explicit conditional assumptions, and caught three separate advisor arithmetic errors.</p>
+    <h3>Lowest measured cost ($0.11 pay-as-you-go) &amp; three advisor error catches</h3>
+    <p>Billed pay-as-you-go via Isoquant ($0.04/$0.005/$0.37 per 1M tokens, separate from OpenCode Go). Separated billed capacity from actual 22–25h delivery time, tested walk-away break-even and expense gaps under the brief’s explicit conditional assumptions, and caught three advisor errors (dominance, marginal tax, and a 40h rate cut).</p>
     <div class="run-card-actions">
       <a href="report.html">HTML report →</a>
       <a href="transcript.md" download>Transcript ↓</a>
@@ -745,7 +745,7 @@ write(
   'sample/retainer/index.html',
   pageChrome({
     title: 'Worked example: 1-turn vs. 2-turn vs. council across all five apps',
-    description: 'Same 3-sentence retainer question tested across 1-turn, 2-turn pushback, and an 11-worker blind council on Claude Code, Droid, Command Code, OpenCode, and Codex.',
+    description: 'Same 3-sentence retainer question tested across 1-turn, 2-turn pushback, and a full blind council on Claude Code, Droid, Command Code, OpenCode, and Codex.',
     canonicalPath: '/sample/retainer/',
     depth: 2,
     activeNav: 'sample',
@@ -753,7 +753,7 @@ write(
     breadcrumbLabel: 'Back to overview',
     eyebrow: 'Worked example · 5 apps · 5 model families',
     heading: 'One messy question, five apps, three tiers.',
-    lead: 'We tested the exact same 3-sentence retainer question three ways — a single prompt, a 2-turn pushback, and an 11-worker blind council — across all five supported apps.',
+    lead: 'We tested the exact same 3-sentence retainer question three ways — a single prompt, a 2-turn pushback, and a full blind council — across all five supported apps.',
     bodyHtml: retainerSummaryHtml,
   })
 );
