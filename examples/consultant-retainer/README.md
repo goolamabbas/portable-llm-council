@@ -24,10 +24,10 @@ All returned files are preserved verbatim without edits:
 - [2-turn self-critique (`commandcode/two-turn-critique.md`)](commandcode/two-turn-critique.md) (`3.22 min` total)
 - [Council HTML report (`commandcode/council-report-20261201T054918Z.html`)](commandcode/council-report-20261201T054918Z.html) · [Transcript (`commandcode/council-transcript-20261201T054918Z.md`)](commandcode/council-transcript-20261201T054918Z.md) (`11.69 min`, about `$0.80`)
 
-### OpenCode 2.4.3 · DeepSeek (`isoquant/deepseek-v4.1-flash-1017-fast`)
+### OpenCode 2.4.3 · DeepSeek (`isoquant/deepseek-v4.1-flash-1017-fast`, pay-as-you-go Isoquant)
 - [1-turn baseline (`opencode/single-prompt-baseline.md`)](opencode/single-prompt-baseline.md) (`75.9 s`)
-- [2-turn self-critique (`opencode/two-turn-critique.md`)](opencode/two-turn-critique.md) (`2.28 min` total)
-- [Council HTML report (`opencode/council-report-20261201T052319Z.html`)](opencode/council-report-20261201T052319Z.html) · [Transcript (`opencode/council-transcript-20261201T052319Z.md`)](opencode/council-transcript-20261201T052319Z.md) (`13.43 min`, `0` deviations)
+- [2-turn self-critique (`opencode/two-turn-critique.md`)](opencode/two-turn-critique.md) (`2.28 min` total, `$0.008`)
+- [Council HTML report (`opencode/council-report-20261201T052319Z.html`)](opencode/council-report-20261201T052319Z.html) · [Transcript (`opencode/council-transcript-20261201T052319Z.md`)](opencode/council-transcript-20261201T052319Z.md) (`13.43 min`, `$0.11`, `0` structural deviations)
 
 ### Codex 0.172.0 · OpenAI (`gpt-6.2-sol`, `medium`)
 - [1-turn baseline (`codex/single-prompt-baseline.md`)](codex/single-prompt-baseline.md) (`81.0 s`)

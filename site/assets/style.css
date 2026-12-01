@@ -722,7 +722,15 @@ table {
 
 .table-scroll table,
 .comparison-scroll table {
-  min-width: 580px;
+  min-width: 0;
+}
+
+.rendered-md .table-scroll table:has(thead th:nth-child(4)) {
+  min-width: 540px;
+}
+
+.stack-mobile table {
+  min-width: 0 !important;
 }
 
 th,
@@ -731,7 +739,7 @@ td {
   text-align: left;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   word-break: normal;
 }
 
@@ -939,6 +947,66 @@ footer p:last-child {
   blockquote {
     font-size: 18px;
     padding-left: 16px;
+  }
+
+  pre {
+    font-size: 13px;
+    line-height: 1.58;
+  }
+
+  .stack-mobile {
+    border: 0;
+    background: transparent;
+    overflow-x: visible;
+  }
+
+  .stack-mobile table,
+  .stack-mobile tbody,
+  .stack-mobile tr,
+  .stack-mobile td {
+    display: block;
+    width: 100%;
+  }
+
+  .stack-mobile thead {
+    display: none;
+  }
+
+  .stack-mobile tr {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .stack-mobile tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .stack-mobile td {
+    padding: 7px 0;
+    border-bottom: 1px solid #eceae0;
+  }
+
+  .stack-mobile td:first-child {
+    padding-top: 0;
+  }
+
+  .stack-mobile td:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .stack-mobile td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
   }
 
   footer .wrap {

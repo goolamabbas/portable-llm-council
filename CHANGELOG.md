@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.1 — 2026-12-01
+
+Docs-only patch release plus website presentation, mobile layout, and claim-vs-evidence polish following two independent cold-eyes audits (council workflow and role instructions are unchanged from `v0.10.0`, which produced all 15 published Retainer runs):
+
+- **Docs & installer accuracy (`v0.10.1`):** Synced `README.md`, `install.md`, `llm-council/references/commandcode.md`, `llm-council/references/codex.md`, and `SKILL.md`'s runtime heads-up parenthetical with the uniform 5-app `v0.10.0` Retainer runs; removed the `/releases/latest/` fallback from `install.md`; added explicit checksum-scope and app-level isolation disclosures; bumped `metadata.version` in `SKILL.md` and `portable-llm-council-version` across all 15 role files to `0.10.1`.
+- **Responsive table & visual payoff fixes:** Removed `min-width: 580px` clipping on 2-column desktop/mobile tables, converted multi-column comparison and isolation tables into clean stacked cards on phones, improved mobile word-wrapping in saved report tables, added a crisp `site/assets/report-preview.png` screenshot of the Command Code verdict card on the homepage and Retainer example, and featured Command Code's report first.
+- **Claim-vs-evidence precision & beginner onboarding:** Dropped the underived `"70% to 80%"` estimate; stated plainly that one run uses one AI model wearing five lenses; replaced `"Blind reviewers caught..."` with accurate attribution and a confound note; scoped baseline-inclusion and paid-months examples accurately; labeled `$0.28` / `about $0.80` as the two priced apps; disclosed `n = 1`, author grading, no ground truth, conditional assumptions, and 2-of-5 coordinator repairs upfront; used the verbatim tested 2-turn prompt on `/when-to-use/`; added direct app download links and moved the macOS/untested-Windows notice to the top of `/get-started/`.
+
 ## 0.10.0 — 2026-12-01
 
 Methodology upgrades in `llm-council/SKILL.md` and `llm-council/references/subagents.md`, verified live on Command Code `1.93.6` (`zai-org/GLM-5.3`, `$10/mo` GOAT plan):
