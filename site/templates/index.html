@@ -70,31 +70,30 @@
       <section class="section" id="example">
         <div class="intro">
           <div class="eyebrow">Worked example · 3-sentence prompt across all 5 apps &amp; 5 model families</div>
-          <h2>What actually changed against a single careful prompt?</h2>
-          <p class="lead">We ran the exact same messy 3-sentence consultant retainer question — take $4,500/month for 30 hours plus a fintech non-compete, or ask for $5,500? — through a single prompt and an 11-worker council on all five supported apps.</p>
+          <h2>Single prompt vs. 2-turn pushback vs. 11-worker council.</h2>
+          <p class="lead">We ran the exact same messy 3-sentence consultant retainer question — take $4,500/month for 30 hours plus a fintech non-compete, or ask for $5,500? — through all three tiers on all five supported apps (15 runs, all on v0.10.0).</p>
         </div>
 
         <div class="two" style="margin-top:24px">
           <div class="verdict">
-            <div class="eyebrow">Honest result across 5 apps (10 runs)</div>
-            <h2>1 full reversal, 4 sharper playbooks — from 5.9 min ($0.28) to 21 min.</h2>
+            <div class="eyebrow">Honest result across 5 apps (15 runs)</div>
+            <h2>2-turn pushback gets ~70–80% of the structural catches; blind review handles the last mile.</h2>
             <ul>
-              <li><strong>Claude Code (Haiku 5.5, v0.10.0 Lite):</strong> Fastest &amp; cheapest at <strong>5.9 min ($0.28)</strong>. Kept the strong baseline’s contract-first package while adding the baseline-inclusion invoice check, existing-fintech conflict check, and 25h-for-$4,500 trade; all 5 reviewers caught Contrarian’s $1,700 math slip.</li>
-              <li><strong>Droid (Gemini 4 Hydrogen, med, v0.10.0 Lite):</strong> Zero coordinator deviations in <strong>9.6 min</strong>. Reversed Step 1 order (draft before numbers), unanimously surfaced a 20–25h diversification counter, added misclassification leverage and upfront-billing checks, and rejected an unsupported $75+/hr claim.</li>
-              <li><strong>Command Code ($10 GOAT, GLM-5.3, v0.10.0 Lite):</strong> Only app that reversed its baseline’s core call (consistent across two runs) — pull invoices and draft first, then send a two-path terms-first counter; Lite record cut pre-resume input tokens 31%. <em>(Self-qualified on baseline framing.)</em></li>
-              <li><strong>OpenCode (DeepSeek v4.1 Flash, 7.2 min) &amp; Codex (GPT-6.2 Sol high, 20.8 min):</strong> Kept similar core directions while adding client-ledger, 60–90 day trial, $38–$46/hr break-even hurdle, and 10-month cliff checks.</li>
+              <li><strong>1-turn prompt (43–81 s):</strong> Fast and often directionally right, but 3 of 5 apps opened with a price number before seeing the draft contract or missed baseline-inclusion math.</li>
+              <li><strong>2-turn self-critique (1.4–3.2 min, $0.02 on Haiku 5.5):</strong> Asking the same chat to push back once fixed Step 1 sequencing and caught reduced-hours, trial-period, and IP traps — enough for everyday choices.</li>
+              <li><strong>11-worker blind council (5.9–16.3 min, $0.28–$0.80):</strong> All 5 runs completed cleanly with zero brief math errors. Blind reviewers added break-even thresholds (37.7% / 41.2% / 11-payment floor), offer-termination legal risk, and scored adjudication that killed weak advisor claims — and reversed the default verdict outright on Command Code (Step 5).</li>
             </ul>
             <div class="actions" style="margin-bottom:0">
-              <a class="button" href="sample/retainer/">Inspect all 5 apps &amp; 10 runs →</a>
-              <a class="button secondary" href="sample/retainer/verification.html">Read full verification audit →</a>
+              <a class="button" href="sample/retainer/">See the 5-app comparison →</a>
+              <a class="button secondary" href="sample/retainer/verification.html">Full 15-run audit →</a>
             </div>
           </div>
 
           <div class="card">
             <span class="pill">Honest limits</span>
-            <h3>What a council does — and does not — guarantee</h3>
-            <p>A blind council is strongest when a single prompt glosses over fragile assumptions, skips sequencing, or accepts a narrow binary framing. Across all five apps, blind reviewers caught advisor arithmetic errors, over-optimistic claims, and missing structural options.</p>
-            <p>It is <strong>not</strong> magic: four of five strong single-prompt baselines already pointed in the right direction, councils take 7× to 15× longer, and agreement across five lenses never replaces checking real invoices, contract wording, or customer willingness to pay.</p>
+            <h3>When to skip the council</h3>
+            <p>Our own 2-turn control proves you do <strong>not</strong> need 11 workers for routine decisions: a 2-minute prompt plus one pushback reply already catches most obvious blind spots.</p>
+            <p>Reserve a full council for hard-to-reverse choices where blind math checking, competing lenses, and one scored verdict beat a 20-bullet self-critique list — and remember agreement never replaces checking real invoices or contracts.</p>
             <p><a href="when-to-use/">Decide when a council is worth the wait →</a></p>
           </div>
         </div>
@@ -216,8 +215,8 @@
 
           <div class="card">
             <h3>Time, cost, and honest limits</h3>
-            <p>Running 11 separate workers takes <strong>about 6 to 10 minutes</strong> on fast models (5.9 min / $0.28 on Claude Code Haiku 5.5; 7.2 min on OpenCode DeepSeek v4.1 Flash; 9.6 min on Droid Gemini 4 Hydrogen) and <strong>20 to 30+ minutes</strong> on deep-reasoning setups (Codex GPT-6.2 Sol; Command Code GLM-5.3, where Lite record cut pre-resume input tokens by 31%).</p>
-            <p>Agreement across five lenses never replaces checking real market data, legal terms, or customer willingness to pay.</p>
+            <p>Across all five supported apps on v0.10.0 Lite, an 11-worker council takes <strong>6 to 16 minutes</strong> (5.9 min / $0.28 on Claude Code Haiku 5.5; 9.6 min on Droid Gemini 4 Hydrogen; 11.7 min / ~$0.80 on Command Code Step 5; 13.4 min on OpenCode DeepSeek v4.1 Flash; 16.3 min on Codex GPT-6.2 Sol medium).</p>
+            <p>For lighter choices, a 2-minute prompt plus one pushback follow-up already gets most of the way there.</p>
             <p><a href="when-to-use/">See copyable prompts &amp; runtime guide →</a></p>
           </div>
         </div>

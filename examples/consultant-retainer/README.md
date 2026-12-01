@@ -1,44 +1,38 @@
-# Solo Consultant Retainer: 5x2 Comparison (All 5 Supported Apps & 5 Model Families)
+# Solo Consultant Retainer: 5-App × 3-Tier Comparison (`v0.10.0`)
 
-**Fictional raw 3-sentence prompt; real observed runs across all five supported apps and five distinct model families.**
+**Fictional raw 3-sentence prompt; 15 verbatim runs across all five supported apps and five distinct model families, all on the exact same `v0.10.0` Lite-record methodology.**
 
-This example tests three things on the exact same messy 3-sentence prompt:
-
-1. **Starting from a raw 3-sentence prompt** rather than a pre-engineered decision brief, exercising Step 1 of `llm-council` (neutral brief framing with explicit conditional assumptions).
-2. **Same-model single-prompt controls** run in separate clean directories on every app and model, so readers can compare one thorough reply against an 11-worker blind-reviewed council.
-3. **Full portability across all 5 supported apps and 5 distinct model families:**
-   - **Claude Code `2.1.333`** (Anthropic `claude-haiku-5-5`, `v0.10.0` Lite): `48.4 s` single prompt (`$0.011`) vs. `5.90 min` council (`$0.28`, unqualified `Complete`).
-   - **OpenCode `2.4.3`** (DeepSeek `deepseek-v4.1-flash-1017-fast`, open-weight, `v0.5.0`): `55.2 s` single prompt vs. `7.17 min` council (`Complete`).
-   - **Droid `1.24.0`** (Google `gemini-4-hydrogen`, `medium` reasoning, `v0.10.0` Lite): `42.5 s` single prompt vs. `9.59 min` council (`Complete`, `0` coordinator deviations).
-   - **Codex `0.172.0`** (OpenAI `gpt-6.2-sol`, `high` reasoning, `v0.7.0`): `108.5 s` single prompt vs. `20.80 min` council (`Complete`).
-   - **Command Code `1.93.6`** (Z.ai `zai-org/GLM-5.3`, open-weight on `$10/mo` GOAT, `v0.10.0` Lite + archived `v0.8.0`): `111.9 s` single prompt vs. `8.9 min` (Rounds 1–2) + chair (`self-qualified on baseline framing`).
+Each app ran three tiers on the exact same prompt in clean directories:
+1. **1-turn single prompt** (`single-prompt-baseline.md`, `43` to `81 s`)
+2. **2-turn same-chat self-critique** (`two-turn-critique.md`, `1.4` to `3.2 min` cumulative — resuming the exact Turn 1 baseline session with one uniform pushback prompt)
+3. **11-worker `v0.10.0` blind council** (`council-report-*.html` + `council-transcript-*.md`, `5.9` to `16.3 min`, all five unqualified `Status: Complete`)
 
 All returned files are preserved verbatim without edits:
 
-### Claude Code 2.1.333 (`claude-haiku-5-5`, `v0.10.0` Lite)
-- [Claude Code single-prompt baseline (`claude-code/single-prompt-baseline.md`)](claude-code/single-prompt-baseline.md)
-- [Claude Code council HTML report (`claude-code/council-report-20261201T035942Z.html`)](claude-code/council-report-20261201T035942Z.html)
-- [Claude Code council Markdown transcript (`claude-code/council-transcript-20261201T035942Z.md`)](claude-code/council-transcript-20261201T035942Z.md)
+### Claude Code 2.1.333 · Anthropic (`claude-haiku-5-5`)
+- [1-turn baseline (`claude-code/single-prompt-baseline.md`)](claude-code/single-prompt-baseline.md) (`48.4 s`, `$0.011`)
+- [2-turn self-critique (`claude-code/two-turn-critique.md`)](claude-code/two-turn-critique.md) (`1.44 min` total, `$0.022`)
+- [Council HTML report (`claude-code/council-report-20261201T035942Z.html`)](claude-code/council-report-20261201T035942Z.html) · [Transcript (`claude-code/council-transcript-20261201T035942Z.md`)](claude-code/council-transcript-20261201T035942Z.md) (`5.90 min`, `$0.28`)
 
-### OpenCode 2.4.3 (`isoquant/deepseek-v4.1-flash-1017-fast`, `v0.5.0`)
-- [Single-prompt baseline (`single-prompt-baseline.md`)](single-prompt-baseline.md)
-- [Council HTML report (`council-report-20261130T222829Z.html`)](council-report-20261130T222829Z.html)
-- [Council Markdown transcript (`council-transcript-20261130T222829Z.md`)](council-transcript-20261130T222829Z.md)
+### Droid 1.24.0 · Google (`gemini-4-hydrogen`, `medium`)
+- [1-turn baseline (`droid/single-prompt-baseline.md`)](droid/single-prompt-baseline.md) (`42.5 s`)
+- [2-turn self-critique (`droid/two-turn-critique.md`)](droid/two-turn-critique.md) (`1.57 min` total)
+- [Council HTML report (`droid/council-report-20261201T041447Z.html`)](droid/council-report-20261201T041447Z.html) · [Transcript (`droid/council-transcript-20261201T041447Z.md`)](droid/council-transcript-20261201T041447Z.md) (`9.59 min`, `0` deviations)
 
-### Droid 1.24.0 (`gemini-4-hydrogen`, `medium` reasoning, `v0.10.0` Lite)
-- [Droid single-prompt baseline (`droid/single-prompt-baseline.md`)](droid/single-prompt-baseline.md)
-- [Droid council HTML report (`droid/council-report-20261201T041447Z.html`)](droid/council-report-20261201T041447Z.html)
-- [Droid council Markdown transcript (`droid/council-transcript-20261201T041447Z.md`)](droid/council-transcript-20261201T041447Z.md)
+### Command Code 1.93.6 · StepFun (`stepfun/step-5`, `$10/mo` GOAT)
+- [1-turn baseline (`commandcode/single-prompt-baseline.md`)](commandcode/single-prompt-baseline.md) (`75.2 s`)
+- [2-turn self-critique (`commandcode/two-turn-critique.md`)](commandcode/two-turn-critique.md) (`3.22 min` total)
+- [Council HTML report (`commandcode/council-report-20261201T054918Z.html`)](commandcode/council-report-20261201T054918Z.html) · [Transcript (`commandcode/council-transcript-20261201T054918Z.md`)](commandcode/council-transcript-20261201T054918Z.md) (`11.69 min`, about `$0.80`)
 
-### Codex 0.172.0 (`gpt-6.2-sol`, `high` reasoning, `v0.7.0`)
-- [Codex single-prompt baseline (`codex/single-prompt-baseline.md`)](codex/single-prompt-baseline.md)
-- [Codex council HTML report (`codex/council-report-20261130T234504Z.html`)](codex/council-report-20261130T234504Z.html)
-- [Codex council Markdown transcript (`codex/council-transcript-20261130T234504Z.md`)](codex/council-transcript-20261130T234504Z.md)
+### OpenCode 2.4.3 · DeepSeek (`isoquant/deepseek-v4.1-flash-1017-fast`)
+- [1-turn baseline (`opencode/single-prompt-baseline.md`)](opencode/single-prompt-baseline.md) (`75.9 s`)
+- [2-turn self-critique (`opencode/two-turn-critique.md`)](opencode/two-turn-critique.md) (`2.28 min` total)
+- [Council HTML report (`opencode/council-report-20261201T052319Z.html`)](opencode/council-report-20261201T052319Z.html) · [Transcript (`opencode/council-transcript-20261201T052319Z.md`)](opencode/council-transcript-20261201T052319Z.md) (`13.43 min`, `0` deviations)
 
-### Command Code 1.93.6 (`zai-org/GLM-5.3`, `$10/mo` GOAT plan)
-- [Command Code single-prompt baseline (`commandcode/single-prompt-baseline.md`)](commandcode/single-prompt-baseline.md)
-- **Primary (`v0.10.0` Lite record):** [HTML report (`commandcode/council-report-20261201T022146Z.html`)](commandcode/council-report-20261201T022146Z.html) · [Markdown transcript (`commandcode/council-transcript-20261201T022146Z.md`)](commandcode/council-transcript-20261201T022146Z.md)
-- **Archived (`v0.8.0` Forensic record, brief arithmetic defect):** [HTML report (`commandcode/council-report-20261201T061158Z.html`)](commandcode/council-report-20261201T061158Z.html) · [Markdown transcript (`commandcode/council-transcript-20261201T061158Z.md`)](commandcode/council-transcript-20261201T061158Z.md)
+### Codex 0.172.0 · OpenAI (`gpt-6.2-sol`, `medium`)
+- [1-turn baseline (`codex/single-prompt-baseline.md`)](codex/single-prompt-baseline.md) (`81.0 s`)
+- [2-turn self-critique (`codex/two-turn-critique.md`)](codex/two-turn-critique.md) (`2.78 min` total)
+- [Council HTML report (`codex/council-report-20261201T050755Z.html`)](codex/council-report-20261201T050755Z.html) · [Transcript (`codex/council-transcript-20261201T050755Z.md`)](codex/council-transcript-20261201T050755Z.md) (`16.34 min`, clean self-repair)
 
-### Forensic audit & attribution record
-- [Verification, confounds & strict attribution audit (`verification.md`)](verification.md)
+### Forensic verification & 3-tier attribution record
+- [Verification, confounds & strict 3-tier attribution audit (`verification.md`)](verification.md)
