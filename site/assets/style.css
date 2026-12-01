@@ -754,6 +754,47 @@ th code {
   color: #7c2e12;
 }
 
+.report-showcase {
+  margin: 18px 0 32px;
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.report-showcase img {
+  box-shadow: 0 6px 18px rgba(32, 47, 42, 0.06);
+}
+
+.caveats-box {
+  background: #f1eee3;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 20px 14px;
+  margin: 20px 0 26px;
+  font-size: 15px;
+  line-height: 1.58;
+  color: #3a4a43;
+}
+
+.caveats-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin: 0 0 8px;
+}
+
+.caveats-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.caveats-box li {
+  margin: 6px 0;
+}
+
 .run-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -761,13 +802,65 @@ th code {
   margin: 22px 0;
 }
 
+.run-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.run-card-meta {
+  font-size: 14.5px;
+  color: #46554e;
+  font-weight: 500;
+}
+
+.run-grid .card h3 {
+  margin-top: 4px;
+}
+
 .run-card-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 16px;
-  margin: 14px 0 8px;
+  align-items: center;
+  gap: 12px 18px;
+  margin: 16px 0 4px;
+}
+
+.run-report-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--green);
+  background: var(--green-soft);
+  color: var(--green-deep);
   font-size: 14.5px;
-  font-weight: 650;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.run-report-btn:hover {
+  background: var(--green);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.run-downloads {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.run-grid .card details {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  padding: 14px 0 0;
+  margin-top: 14px;
 }
 
 tr:last-child th,
