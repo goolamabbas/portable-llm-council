@@ -15,20 +15,20 @@ Ask five independent AI advisors instead of one, put all five answers through fi
 
 True blind peer review requires a coding-agent app that can load **both** the shared `llm-council` skill **and** three native role files (`council-advisor`, `council-reviewer`, `council-chair`, or `council_*` in Codex), launching 11 separate workers.
 
-- **5 supported apps (all 5 with published end-to-end runs across 5 distinct model families):** Claude Code (Anthropic), Droid (Google), OpenCode 2.x (DeepSeek), Codex (OpenAI), and Command Code (Z.ai; current run marked *Complete with qualification — brief defect, not re-run*).
+- **5 supported apps (all 5 with published end-to-end runs across 5 distinct model families):** Claude Code (Anthropic), Droid (Google), OpenCode 2.x (DeepSeek), Codex (OpenAI), and Command Code (Z.ai, `v0.10.0` Lite record; self-qualified on baseline framing).
 - **No silent downgrade:** If any of the three council roles is missing or unregistered, your assistant stops and tells you what is missing instead of falling back to an unrestricted worker.
 - **Single-chat apps are not supported:** Claude Web, Claude Desktop Chat, Cowork, and ChatGPT Web/Work do not load local sub-agent role files, so the skill stops cleanly.
 - **Paused apps:** Cursor (renamed to Grok Build on November 30, 2026) and the Grok Build Terminal UI are paused while Grok Build 2.0's sub-agent schema and isolation boundaries settle.
 
 ## Install in two minutes
 
-Open any of the five supported apps and paste this single line (pinned to release `v0.9.1`):
+Open any of the five supported apps and paste this single line (pinned to release `v0.10.0`):
 
 ```text
-Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v0.9.1/install.md and install llm-council and its three sub-agents for all my projects.
+Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v0.10.0/install.md and install llm-council and its three sub-agents for all my projects.
 ```
 
-**Review before approving:** This asks your assistant to fetch and follow `install.md` from tag `v0.9.1`, download `portable-llm-council-bundle.zip` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.9.1), verify its SHA-256 hash against `SHA256SUMS`, back up any older copy, install the skill and matching role files, and verify discovery. Inspect the file paths and changes your assistant proposes before approving. Say **"for this project only"** instead of **"for all my projects"** to limit install to one folder. (Tested on macOS; Linux uses the same POSIX paths; Windows is untested.)
+**Review before approving:** This asks your assistant to fetch and follow `install.md` from tag `v0.10.0`, download `portable-llm-council-bundle.zip` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.10.0), verify its SHA-256 hash against `SHA256SUMS`, back up any older copy, install the skill and matching role files, and verify discovery. Inspect the file paths and changes your assistant proposes before approving. Say **"for this project only"** instead of **"for all my projects"** to limit install to one folder. (Tested on macOS; Linux uses the same POSIX paths; Windows is untested.)
 
 ## How the council works
 
@@ -42,9 +42,10 @@ Each advisor receives the exact same decision brief and examines it through one 
 | **Outsider** | Jargon, unstated assumptions, and what to verify before committing | What would someone outside this field find confusing or unconvincing? |
 | **Executor** | Feasibility, dependencies, and time to first action | Can this be done with what we have, and what happens first? |
 
-1. **Round 1 (5 advisors):** Five fresh advisor workers answer independently with no peer replies.
-2. **Round 2 (5 blind reviewers):** Explicit role labels are stripped and answers are assigned to canonical slots `1-5`. Five fresh reviewers read all five answers in rotated order, relabeled `Response A-E` in each reviewer's own reading order to balance reading position without exposing canonical sequence. Each reviewer picks the strongest case, tests both the weakest assumption and the most consequential unconventional claim, and flags anything all five missed.
-3. **Round 3 (1 separate anonymized chair + coordinator verification):** A separate chair reads the anonymized answers and all five reviews (without lens names, so reasoning outweighs lens stereotypes) and recommends one concrete next step. The **coordinator** then checks decision-critical math and claims, reveals the lens mapping, and saves a self-contained **HTML report** plus a complete **Markdown transcript**.
+1. **Prepare & pre-check:** Draft a neutral decision brief, verify every derived number in the brief deterministically before dispatching workers, and give an interactive duration heads-up.
+2. **Round 1 (5 advisors):** Five fresh advisor workers answer independently with no peer replies.
+3. **Round 2 (5 blind reviewers):** Explicit role labels are stripped and answers are assigned to canonical slots `1-5` via a tool-generated shuffle with a recorded seed. Five fresh reviewers read all five answers in balanced non-cyclic orders (`12534`, `23145`, `34251`, `45312`, `51423`), relabeled `Response A-E` in each reviewer's own reading order to balance reading position and adjacent pairs. Each reviewer picks the strongest case, tests both the weakest assumption and the most consequential unconventional claim, and flags anything all five missed.
+4. **Round 3 (1 separate anonymized chair + coordinator verification):** A separate chair reads the anonymized answers and all five reviews (without lens names, so reasoning outweighs lens stereotypes) and recommends one concrete next step. The **coordinator** then checks decision-critical math and claims, reveals the lens mapping, and saves a self-contained **HTML report** plus a complete **Markdown transcript** (Lite record by default with a `Deviations from method` block; Forensic audit mode on request).
 
 **Realistic time & usage:** Running 11 separate workers takes roughly **7 minutes** on fast open-weight setups (OpenCode / DeepSeek v4.1 Flash vs. 55 s baseline) and roughly **20 to 28 minutes** on deep-reasoning setups (Codex / GPT-6.2 Sol; Command Code / GLM-5.3), with heavy cached context (2.3M–3.8M total input tokens including coordinator turns — about `$1.55` of a `$70/month` GLM-5.3 allowance on Command Code's `$10` GOAT plan). Skip it if you need an answer in the next half hour, or if a two-minute prompt plus one *"what did you miss?"* follow-up is enough. See [when to use the council](docs/when-to-use.md), the primary [Solo Consultant Retainer 3x2 comparison](examples/consultant-retainer/), and the secondary [ClearFold Laundry limits case study](examples/commercial-laundry/).
 
@@ -58,7 +59,7 @@ Tool isolation depends on what each app exposes in its sub-agent schema — no a
 | **Droid** (Factory) | `~/.agents/skills/llm-council/` · `~/.factory/droids/` | **Minimal tools** (`tools: []` observed, undocumented in Factory docs; `mcpServers: []`); `TodoWrite`, `Skill` & `AGENTS.md` still load | Published (**v0.3.x**, pre-v0.5.0) | [Droid notes](llm-council/references/factory-droid.md) |
 | **OpenCode 2.x** | `~/.agents/skills/llm-council/` · `~/.config/opencode/agents/` | **Deny-all permissions** (verified via `opencode debug agents` on v2.4.3); project/ambient instructions still load | Published (**v0.5.0**) | [OpenCode 2.x notes](llm-council/references/opencode.md) |
 | **Codex** (CLI, IDE, local desktop) | `~/.agents/skills/llm-council/` · `~/.codex/agents/` | **Shell/apps/plugins/memory/skills disabled** (0 worker tool calls on `codex-cli 0.172.0`); ambient instructions & parent `mcp_servers` still inherit | Published (**v0.7.0**) | [Codex notes](llm-council/references/codex.md) |
-| **Command Code** | `~/.agents/skills/llm-council/` · `~/.commandcode/agents/` | **No tools** (`tools` omitted = none; 0 worker tool calls on `cmd 1.93.6`); no mechanical parent-history proof exposed | Published, **qualified** (**v0.8.0**, brief defect not re-run) | [Command Code notes](llm-council/references/commandcode.md) |
+| **Command Code** | `~/.agents/skills/llm-council/` · `~/.commandcode/agents/` | **No tools** (`tools` omitted = none; 0 worker tool calls on `cmd 1.93.6`); no mechanical parent-history proof exposed | Published, **v0.10.0 Lite** (self-qualified on baseline framing) | [Command Code notes](llm-council/references/commandcode.md) |
 
 ## Verify discovery
 

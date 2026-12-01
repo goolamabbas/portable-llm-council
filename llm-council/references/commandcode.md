@@ -8,7 +8,7 @@ Select registered `council-advisor`, `council-reviewer`, and `council-chair` thr
 
 ## Round structure
 
-Send the complete relevant assignment and inputs each time. Create five separate advisor runs, then five new reviewer runs, then a separate chair. Parallel calls are verified (`5` background advisors in one turn, followed by parallel background reviewer batches and a foreground chair on `cmd 1.93.6`). Batch if capacity requires it; never weaken the round barriers to fit capacity.
+Send the complete relevant assignment and inputs each time. Create five separate advisor runs, then five new reviewer runs, then a separate chair. Full 5-way parallel calls are verified on `cmd 1.93.6` (`5` background advisors in one turn, `5` background reviewers in one turn, and `1` foreground chair). Batch if capacity requires it; never weaken the round barriers to fit capacity.
 
 ## Completion
 
@@ -24,8 +24,8 @@ These files deliberately omit `tools`: Command Code documents that as granting n
 
 ## Known limits
 
-Subagents retain deny rules and plan restrictions; safety-sensitive actions are blocked when approval would be needed. This is not an OS sandbox guarantee. Do not change permissions to complete a council. In headless CLI mode (`cmd -p`), file writes and reading `~/.commandcode/agents/` outside the working directory require `--yolo` (or interactive approval). With longer-thinking models, a full 11-worker council can take 20 to 30 minutes (for example, `27.6 minutes` on `cmd 1.93.6` with `zai-org/GLM-5.3`). [Permissions](https://commandcode.ai/docs/permissions), [Headless mode](https://commandcode.ai/docs/headless)
+Subagents retain deny rules and plan restrictions; safety-sensitive actions are blocked when approval would be needed. This is not an OS sandbox guarantee. Do not change permissions to complete a council. In headless CLI mode (`cmd -p`), file writes and reading `~/.commandcode/agents/` outside the working directory require `--yolo` (or interactive approval). With longer-thinking models, a full 11-worker council can take 20 to 30+ minutes (Rounds 1–2 completed in `8.9 minutes` in the `v0.10.0` Lite-record run on `cmd 1.93.6` with `zai-org/GLM-5.3`, and Lite mode cut pre-resume input tokens by `31%` vs. forensic mode; slow API turns or transient network drops can extend total wall time, and `cmd -p --resume <session_id>` can finish artifact saving without re-running workers). [Permissions](https://commandcode.ai/docs/permissions), [Headless mode](https://commandcode.ai/docs/headless)
 
 Keep execution on the requested host. Remote/SSH IDE support does not establish automatic transfer of these files; verify discovery on that host separately. Local file operation also does not imply offline inference: provider API requests use the network. [IDE integration](https://commandcode.ai/docs/ide-integration), [network access](https://commandcode.ai/docs/resources/security#network-access)
 
-Sources & runtime checked 2026-12-01 (live end-to-end verification on `cmd 1.93.6` with `zai-org/GLM-5.3`, published in `examples/consultant-retainer/commandcode/`).
+Sources & runtime checked 2026-12-01 (live end-to-end `v0.10.0` Lite-record and archived `v0.8.0` verification on `cmd 1.93.6` with `zai-org/GLM-5.3`, published in `examples/consultant-retainer/commandcode/`).

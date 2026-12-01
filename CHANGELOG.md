@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0 — 2026-12-01
+
+Methodology upgrades in `llm-council/SKILL.md` and `llm-council/references/subagents.md`, verified live on Command Code `1.93.6` (`zai-org/GLM-5.3`, `$10/mo` GOAT plan):
+
+- **Deterministic pre-dispatch brief arithmetic check + interactive duration heads-up (Prepare Step 4):** Coordinators now compute and check every derived number in the shared brief deterministically before spawning any advisor, and give interactive users a brief duration heads-up (~7–30 min across 11 workers) before launch. Verified live: `0` brief arithmetic errors (`5 hrs/wk = 260 hrs/yr`, `$25.05 / $34.62 / $42.31` verified via `python3` before Round 1).
+- **Balanced non-cyclic reviewer orders + recorded shuffle seed:** Replaced cyclic rotations (`12345`–`51234`, which kept adjacent pairs identical) with balanced non-cyclic orders (`12534`, `23145`, `34251`, `45312`, `51423`) and required a tool-generated canonical shuffle with a recorded seed (verified live: `python3 random.Random(20261201)`).
+- **Verbatim template dispatch & Lite record default (Forensic mode opt-in):** Coordinators must pass full verbatim dispatch templates (no ad-hoc compressed paraphrases). Everyday runs now default to **Lite record** (compact dispatch summary + required `Deviations from method` block), saving **31% pre-resume input tokens** (`2.61M` vs. `3.80M`) and **34% output tokens** (`67.4k` vs. `102.1k`) vs. the `v0.8.0` forensic run on the same app/model; full SHA-256 packet hashes and capture-level forensic tables remain available in opt-in **Forensic audit mode**.
+- **Explicit shared-brief defect status rule:** When a shared-brief defect surfaces after Round 1, coordinators must either perform a full corrective re-run from Round 1 or explicitly label the run **`Complete with qualification — brief defect, not re-run`** (never plain `Complete`). Verified live: the coordinator conservatively self-flagged not stating whether the offeror already sits inside the `$3,800` base.
+- **Primary Command Code run updated (`v0.10.0` Lite record) & archived `v0.8.0` preserved:** Publishes `commandcode/council-report-20261201T022146Z.html` and `council-transcript-20261201T022146Z.md` (with full disclosure of the network transport drop + `--resume` completion and the minor sign typo in Deviations item 1) alongside the preserved historical `v0.8.0` files.
+- **Version & release sync (`v0.10.0`):** Bumped `SKILL.md` (`metadata.version: "0.10.0"`) and all 15 role files across all 5 apps (`portable-llm-council-version: 0.10.0`), updated `commandcode.md`, `README.md`, `install.md`, `AGENTS.md`, site templates, and deterministic `portable-llm-council-bundle.zip` + `SHA256SUMS`.
+
 ## 0.9.1 — 2026-12-01
 
 Site, readability, and forensic honesty patch addressing the Round 2 cold-eyes audit:
