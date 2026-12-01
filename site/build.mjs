@@ -58,9 +58,12 @@ function formatInline(raw, linkTransform) {
     return stash(`<a href="${escapeHtml(resolved)}">${inner}</a>`);
   });
 
-  // Bold and italic (never single-tilde strikethrough).
-  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  text = text.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
+  // Bold (allowing nested single-asterisk italics inside bold) and italic (never single-tilde strikethrough).
+  text = text.replace(/\*\*((?:(?!\*\*).)+?)\*\*/g, (_, inner) => {
+    const formatted = inner.replace(/(^|[^*])\*([^\s*](?:[^*]*[^\s*])?)\*(?!\*)/g, '$1<em>$2</em>');
+    return `<strong>${formatted}</strong>`;
+  });
+  text = text.replace(/(^|[^*])\*([^\s*](?:[^*]*[^\s*])?)\*(?!\*)/g, '$1<em>$2</em>');
 
   return text.replace(/\u0000T(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
 }
@@ -181,14 +184,53 @@ function renderMarkdown(markdown, { linkTransform = null, copyableTextBlocks = f
       continue;
     }
 
-    // Ordered list
+    // Ordered list (preserving numbering across blank lines and nesting indented sub-bullets)
     if (/^\s*\d+\.\s+/.test(line)) {
+      const startNum = Number(line.match(/^\s*(\d+)\./)[1]);
       const items = [];
-      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
-        items.push(lines[i].replace(/^\s*\d+\.\s+/, ''));
-        i += 1;
+      while (i < lines.length) {
+        if (/^\s*\d+\.\s+/.test(lines[i])) {
+          const text = lines[i].replace(/^\s*\d+\.\s+/, '');
+          const subBullets = [];
+          i += 1;
+          while (i < lines.length) {
+            if (/^\s{2,}[-*]\s+/.test(lines[i])) {
+              subBullets.push(lines[i].replace(/^\s+[-*]\s+/, ''));
+              i += 1;
+              continue;
+            }
+            if (/^\s*$/.test(lines[i])) {
+              let look = i + 1;
+              while (look < lines.length && /^\s*$/.test(lines[look])) look += 1;
+              if (look < lines.length && /^\s{2,}[-*]\s+/.test(lines[look])) {
+                i = look;
+                continue;
+              }
+              break;
+            }
+            break;
+          }
+          items.push({ text, subBullets });
+          let look = i;
+          while (look < lines.length && /^\s*$/.test(lines[look])) look += 1;
+          if (look < lines.length && /^\s*\d+\.\s+/.test(lines[look])) {
+            i = look;
+            continue;
+          }
+          break;
+        }
+        break;
       }
-      out.push(`<ol>${items.map(item => `<li>${formatInline(item, linkTransform)}</li>`).join('')}</ol>`);
+      const olAttr = startNum !== 1 ? ` start="${startNum}"` : '';
+      const liHtml = items
+        .map(({ text, subBullets }) => {
+          const nested = subBullets.length
+            ? `<ul>${subBullets.map(sb => `<li>${formatInline(sb, linkTransform)}</li>`).join('')}</ul>`
+            : '';
+          return `<li>${formatInline(text, linkTransform)}${nested}</li>`;
+        })
+        .join('');
+      out.push(`<ol${olAttr}>${liHtml}</ol>`);
       continue;
     }
 
@@ -377,7 +419,7 @@ write(
   'skill/index.html',
   pageChrome({
     title: 'Skill & roles',
-    description: 'Read the llm-council SKILL.md instructions, shared subagent assignments, and harness execution notes.',
+    description: 'Read the llm-council SKILL.md instructions, shared subagent assignments, and per-app execution notes.',
     canonicalPath: '/skill/',
     depth: 1,
     activeNav: '',
@@ -385,9 +427,9 @@ write(
     breadcrumbLabel: 'Back to overview',
     eyebrow: 'Source methodology',
     heading: 'The llm-council skill & roles',
-    lead: 'One shared Agent Skill (SKILL.md) defines the council method, paired with three required native role files (advisor, reviewer, chair) across five supported harnesses (tool restrictions vary by app). If any role is missing, your assistant stops and tells you what to install instead of quietly downgrading.',
+    lead: 'One shared Agent Skill (SKILL.md) defines the council method, paired with three required native role files (advisor, reviewer, chair) across five supported apps (tool restrictions vary by app). If any role is missing, your assistant stops and tells you what to install instead of quietly downgrading.',
     bodyHtml:
-      `<p>Inspect the exact skill instructions below or open the shared assignment contract and harness execution notes:</p>${skillCards}` +
+      `<p>Inspect the exact skill instructions below or open the shared assignment contract and per-app execution notes:</p>${skillCards}` +
       renderMarkdown(read('llm-council/SKILL.md').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '').replace(/^#\s+.*\n+/, ''), {
         linkTransform: refLinkTransform,
         idPrefix: 'skill',
@@ -507,8 +549,13 @@ const retainerSummaryHtml = `
 <h2>The raw 3-sentence question</h2>
 <blockquote>My biggest client just offered me $4,500/month for a 12-month retainer, which would cover all my living expenses, but they want 30 hours a week and a non-compete in fintech. Right now I make about $3,800/month across four smaller clients working about 35 hours, though it’s bumpy. Should I take the retainer or ask for $5,500/month?</blockquote>
 
-<h2>Bottom line across all five apps (v0.10.0)</h2>
-<p>Every app ran the exact same prompt across three tiers: a <strong>1-turn prompt</strong> (43–81 s), a <strong>2-turn self-critique</strong> (1.4–3.2 min), and an <strong>11-worker v0.10.0 blind council</strong> (5.9–16.3 min, all five unqualified <code>Complete</code> with zero brief math errors and zero worker tool calls).</p>
+<h2>What actually happened across all five apps</h2>
+<p>We ran that exact prompt three ways on every supported app so you can see where extra effort pays off and where a quick follow-up is enough:</p>
+<ul>
+  <li><strong>1 prompt (43–81 s):</strong> Three of five models told the consultant to send a $5,500 price counter before even reading the draft contract.</li>
+  <li><strong>2-turn pushback (1.4–3.2 min):</strong> Asking the same chat to push back on its own advice fixed that mistake on almost every model and surfaced shorter trials, part-time hours, and IP traps.</li>
+  <li><strong>11-worker blind council (6–16 min):</strong> Caught harder math and legal traps self-critique missed (like whether the offering client was already inside the $3,800 income, how many paid months you need before early cancellation leaves you worse off, and whether countering legally cancels the original offer), eliminated weak advisor claims, and turned 20 scattered caveats into one clear action plan.</li>
+</ul>
 
 <div class="table-scroll" role="region" aria-label="Five-app three-tier comparison" tabindex="0">
   <table>
@@ -517,39 +564,39 @@ const retainerSummaryHtml = `
         <th>App &amp; model</th>
         <th>Time (1-turn / 2-turn / council)</th>
         <th>Verdict shift vs. 1-turn</th>
-        <th>Top catch beyond 2-turn self-critique</th>
+        <th>Top catch beyond 2-turn pushback</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><strong>Claude Code</strong><br>Anthropic · Haiku 5.5</td>
         <td>48 s / 1.4 min / <strong>5.9 min</strong> ($0.28)</td>
-        <td>Same package; added invoice check to Step 1</td>
-        <td>Biggest-client baseline-inclusion flip check + 25h trade + caught $1,700 math slip</td>
+        <td>Same package; added an invoice check before replying</td>
+        <td>Checked if the offering client is already inside $3,800/mo, added a 25-hour trade, and caught a $1,700 advisor math slip</td>
       </tr>
       <tr>
         <td><strong>Droid</strong><br>Google · Gemini 4 Hydrogen (med)</td>
         <td>43 s / 1.6 min / <strong>9.6 min</strong></td>
-        <td>Reversed Step 1 (draft before numbers)</td>
-        <td>Misclassification leverage, upfront billing check &amp; 40h drift ($25.96/hr); 0 deviations</td>
+        <td>Reversed Step 1 (get the draft contract before naming a price)</td>
+        <td>Flagged worker-misclassification leverage, upfront billing protection, and 40h/week scope drift ($25.96/hr)</td>
       </tr>
       <tr>
         <td><strong>Command Code</strong><br>StepFun · Step 5 ($10 GOAT)</td>
         <td>75 s / 3.2 min / <strong>11.7 min</strong> (~$0.80)</td>
-        <td><strong>Reversed default &amp; Step 1</strong> ($4,500 default once gates pass)</td>
-        <td>41.2% counter break-even, counter-termination legal risk &amp; 45h inversion ($23.08/hr)</td>
+        <td><strong>Reversed default &amp; Step 1</strong> ($4,500 default if terms pass)</td>
+        <td>Derived the walk-away risk threshold (41% break-even), flagged that countering can cancel the original offer, and modeled 45h drift</td>
       </tr>
       <tr>
         <td><strong>OpenCode 2.x</strong><br>DeepSeek v4.1 Flash</td>
         <td>76 s / 2.3 min / <strong>13.4 min</strong></td>
-        <td>Same direction; added availability check to Step 1</td>
-        <td>$4k–$4.4k deficit vs. $3.8k avg, billing vs. 22–25h delivery &amp; 37.7% break-even; 0 deviations</td>
+        <td>Same direction; added a workload check before replying</td>
+        <td>Flagged the hidden expense gap vs. $3,800 average, separated billed vs. 22–25h delivery time, and caught three advisor math slips</td>
       </tr>
       <tr>
         <td><strong>Codex</strong><br>OpenAI · GPT-6.2 Sol (med)</td>
         <td>81 s / 2.8 min / <strong>16.3 min</strong></td>
-        <td>Reversed Step 1 (draft &amp; deadline before price)</td>
-        <td>11/9-payment floor benchmark (4/5 reviewers) &amp; $46.15/hr carve-out break-even</td>
+        <td>Reversed Step 1 (get draft terms &amp; deadline before price)</td>
+        <td>Calculated how many paid months you need before early cancellation hurts (11 of 12 at $4,500; 9 at $5,500) plus a $46/hr buyout benchmark</td>
       </tr>
     </tbody>
   </table>
@@ -557,17 +604,17 @@ const retainerSummaryHtml = `
 
 <div class="callout" style="margin-top:20px">
   <h3>Why 2-turn pushback is often enough</h3>
-  <p>Asking the same chat <em>“push back on your own advice”</em> caught roughly <strong>70% to 80% of the structural gaps</strong> (draft-first sequencing, reduced-hours options, shorter trials, IP clauses) in 1.4 to 3.2 minutes. Save the 6 to 16 minute council for hard-to-reverse choices where you want blind math stress-testing and one scored verdict instead of a 20-bullet caveat list.</p>
+  <p>Asking the same chat <em>“push back on your own advice”</em> caught roughly <strong>70% to 80% of the structural gaps</strong> in 1.4 to 3.2 minutes. Save the 6 to 16 minute council for hard-to-reverse choices where blind math checking and one clear action plan beat a 20-bullet caveat list — or grab our copyable <a href="../../when-to-use/#try-a-2-minute-pushback-first">2-minute pushback prompt →</a>.</p>
 </div>
 
 <h2>Inspect each app’s verbatim files</h2>
-<p>Open any app’s interactive council HTML report, download the full transcript, or expand its 1-turn and 2-turn controls below.</p>
+<p>Open any app’s interactive council HTML report, download the full transcript, or expand its 1-turn and 2-turn answers below.</p>
 
 <div class="run-grid">
   <article class="card">
-    <span class="pill">Claude Code 2.1.333 · Haiku 5.5 · 5.9 min · $0.28</span>
-    <h3>Fastest &amp; cheapest full council</h3>
-    <p>Unqualified <code>Complete</code> run on Anthropic’s fast tier. Blind review caught the biggest-client baseline-inclusion flip check (missed by both 1-turn and 2-turn) and unanimously caught Contrarian’s $1,700 math slip.</p>
+    <span class="pill">Claude Code · Haiku 5.5 · 5.9 min · $0.28</span>
+    <h3>Fastest &amp; lowest-cost full council</h3>
+    <p>Proves a full 11-worker council does not require an expensive frontier tier. Blind review caught whether the offering client is already counted in the $3,800 baseline (missed by both 1-turn and 2-turn) and unanimously caught an advisor’s $1,700 math slip.</p>
     <div class="run-card-actions">
       <a href="claude-report.html">HTML report →</a>
       <a href="claude-transcript.md" download>Transcript ↓</a>
@@ -584,9 +631,9 @@ const retainerSummaryHtml = `
   </article>
 
   <article class="card">
-    <span class="pill">Droid 1.24.0 · Gemini 4 Hydrogen (med) · 9.6 min</span>
-    <h3>Zero-deviation textbook v0.10.0 run</h3>
-    <p>11 of 11 workers finished on attempt 1 with zero deviations and zero tool calls. Reversed Step 1 (draft before numbers), added misclassification leverage and upfront billing checks, and rejected Expansionist’s $75+/hr claim.</p>
+    <span class="pill">Droid · Gemini 4 Hydrogen (med) · 9.6 min</span>
+    <h3>Balanced speed &amp; sharp contract checks</h3>
+    <p>Reversed Step 1 so you inspect the written contract before naming a price, surfaced worker-misclassification leverage and upfront billing protection, and rejected an advisor’s unsupported $75+/hr rate claim.</p>
     <div class="run-card-actions">
       <a href="droid-report.html">HTML report →</a>
       <a href="droid-transcript.md" download>Transcript ↓</a>
@@ -603,9 +650,9 @@ const retainerSummaryHtml = `
   </article>
 
   <article class="card">
-    <span class="pill">Command Code 1.93.6 · Step 5 ($10 GOAT) · 11.7 min · ~$0.80</span>
+    <span class="pill">Command Code · Step 5 ($10/mo GOAT) · 11.7 min · ~$0.80</span>
     <h3>Reversed the default verdict &amp; Step 1</h3>
-    <p>11 of 11 attempt 1 at 95.7% cache hits. Flipped both the 1-turn and 2-turn recommendation to diligence-first with $4,500 as default once gates pass, backed by 41.2% counter break-even math and offer-termination risk.</p>
+    <p>Shows an affordable open-weight plan can overturn its own single-chat answer. Flipped both the 1-turn and 2-turn recommendation to diligence-first with $4,500 as the default once contract gates pass, backed by walk-away break-even math and offer-cancellation risk.</p>
     <div class="run-card-actions">
       <a href="commandcode-report.html">HTML report →</a>
       <a href="commandcode-transcript.md" download>Transcript ↓</a>
@@ -622,9 +669,9 @@ const retainerSummaryHtml = `
   </article>
 
   <article class="card">
-    <span class="pill">OpenCode 2.4.3 · DeepSeek v4.1 Flash · 13.4 min</span>
-    <h3>Deepest blind-review reasoning (0 deviations)</h3>
-    <p>11 of 11 attempt 1 with 143k worker reasoning tokens. Reconciled the $4k–$4.4k expense deficit against the $3,800 average, tested billing vs. 22–25h delivery, derived a 37.7% break-even, and killed three advisor math errors.</p>
+    <span class="pill">OpenCode 2.x · DeepSeek v4.1 Flash · 13.4 min</span>
+    <h3>Deepest quantitative stress-testing</h3>
+    <p>Reconciled how $4,000–$4,400 living expenses could co-exist with a $3,800 average income, separated billed capacity from real delivery hours (22–25h/week), checked walk-away break-even math, and caught three separate advisor arithmetic slips.</p>
     <div class="run-card-actions">
       <a href="report.html">HTML report →</a>
       <a href="transcript.md" download>Transcript ↓</a>
@@ -641,9 +688,9 @@ const retainerSummaryHtml = `
   </article>
 
   <article class="card">
-    <span class="pill">Codex 0.172.0 · GPT-6.2 Sol (med) · 16.3 min</span>
-    <h3>Strongest 2-turn control + clean self-repair</h3>
-    <p>Reversed Step 1 (draft and deadline before price), added the 11/9-payment floor benchmark and $46.15/hr carve-out math, and cleanly replaced three reviewers plus chair after catching an ordering slip.</p>
+    <span class="pill">Codex · GPT-6.2 Sol (med) · 16.3 min</span>
+    <h3>Strongest 2-turn critique + clear floor benchmarks</h3>
+    <p>Reversed Step 1 to ask for the written draft and decision deadline before naming a price, and added clear break-even benchmarks for early cancellation (11 paid months at $4,500; 9 at $5,500) and buying out the non-compete.</p>
     <div class="run-card-actions">
       <a href="codex-report.html">HTML report →</a>
       <a href="codex-transcript.md" download>Transcript ↓</a>
@@ -661,8 +708,8 @@ const retainerSummaryHtml = `
 </div>
 
 <div class="callout">
-  <h3>Full 15-run audit trail, token telemetry &amp; confounds</h3>
-  <p>Inspect exact prompts (1-turn, 2-turn, council), CLI flags, native token accounting, and strict source-by-source attribution tables on the <a href="verification.html">full 5-app verification record →</a>.</p>
+  <h3>Want the technical audit trail, token telemetry &amp; method checks?</h3>
+  <p>Inspect exact prompts (1-turn, 2-turn, council), CLI flags, v0.10.0 deviation logs, cache and reasoning token counts, confounds, and strict source-by-source attribution tables on the <a href="verification.html">full 5-app verification record →</a>.</p>
 </div>
 
 <div class="actions" style="margin-top:24px">
@@ -675,15 +722,15 @@ write(
   'sample/retainer/index.html',
   pageChrome({
     title: 'Worked example: 1-turn vs. 2-turn vs. council across all five apps',
-    description: 'Same 3-sentence retainer question tested across 1-turn, 2-turn self-critique, and v0.10.0 blind council on Claude Code, Droid, Command Code, OpenCode, and Codex.',
+    description: 'Same 3-sentence retainer question tested across 1-turn, 2-turn pushback, and an 11-worker blind council on Claude Code, Droid, Command Code, OpenCode, and Codex.',
     canonicalPath: '/sample/retainer/',
     depth: 2,
     activeNav: 'sample',
     breadcrumbHref: '../../',
     breadcrumbLabel: 'Back to overview',
-    eyebrow: 'Worked example · All 5 apps & 5 model families · v0.10.0',
+    eyebrow: 'Worked example · 5 apps · 5 model families',
     heading: 'One messy question, five apps, three tiers.',
-    lead: 'We tested the exact same 3-sentence retainer question three ways — 1 prompt, 2-turn self-critique, and an 11-worker v0.10.0 blind council — across all five supported apps.',
+    lead: 'We tested the exact same 3-sentence retainer question three ways — a single prompt, a 2-turn pushback, and an 11-worker blind council — across all five supported apps.',
     bodyHtml: retainerSummaryHtml,
   })
 );

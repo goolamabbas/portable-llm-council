@@ -2,9 +2,23 @@
 
 Use Portable LLM Council when getting a decision wrong would cost you real time, money, or trust, and testing competing angles could change what you choose. You do not need to be a developer or run a large company. The same structure works for hiring, pricing, signing a major contract, picking a job offer, or deciding a product roadmap.
 
-A full run uses 11 separate worker calls (five advisors, five blind reviewers, one chair). Across all five supported apps on `v0.10.0` Lite, expect roughly **6 to 16 minutes** (5.9 min / `$0.28` on Claude Code Haiku 5.5; 9.6 min on Droid Gemini 4 Hydrogen; 11.7 min / about `$0.80` on Command Code Step 5; 13.4 min on OpenCode DeepSeek v4.1 Flash; 16.3 min on Codex GPT-6.2 Sol medium). See the [5-app Retainer verification record](../sample/retainer/verification.html) for exact timing and token telemetry.
+A full run uses 11 separate worker calls (five advisors, five blind reviewers, one chair). Across the five supported apps, expect roughly **6 to 16 minutes** — starting around **5.9 min (`$0.28`)** on Claude Code Haiku 5.5 or **11.7 min (about `$0.80`)** on Command Code's `$10/month` plan, up to **16.3 min** on Codex GPT-6.2 Sol medium. See the [5-app Retainer verification record](../sample/retainer/verification.html) for exact timing and token telemetry.
 
-Skip the council if you need an answer right away, or if a two-minute single prompt followed by one "push back on your own advice" follow-up is enough. In our [5-app × 3-tier Retainer test](../sample/retainer/), a **2-turn self-critique** (1.4 to 3.2 minutes) already captured roughly **70% to 80% of the structural catches** (draft-first sequencing, reduced hours, shorter trials, IP traps). Save the full 11-worker council for hard-to-reverse choices where you want blind break-even math, legal/offer traps, and one scored verdict instead of a long caveat list — and remember agreement never replaces checking real facts.
+Skip the council if you need an answer right away, or if a two-minute single prompt followed by one "push back on your own advice" follow-up is enough. In our [5-app Retainer test](../sample/retainer/), a **2-turn pushback** (1.4 to 3.2 minutes) already captured roughly **70% to 80% of the structural catches** (asking for the draft contract first, reduced hours, shorter trials, and IP traps). Save the full 11-worker council for hard-to-reverse choices where you want blind math checks, hidden legal traps, and one clear action plan instead of a long caveat list — and remember agreement never replaces checking real facts.
+
+## Try a 2-minute pushback first
+
+Before installing anything or waiting 10 minutes for a full council, try pasting this follow-up right after any AI chat's first answer. It works in ChatGPT Web, Claude Chat, or any of the five supported apps:
+
+```text
+Before I act on your first answer, push back hard on your own advice.
+1. Which assumptions did you accept without checking?
+2. What math or contract traps could flip the recommendation?
+3. What important option or downside risk did you miss?
+Give me a revised recommendation, what evidence would change it, and one concrete first step.
+```
+
+If that follow-up settles your doubts, stop there. If the decision still feels risky, messy, or hard to reverse, run the full council.
 
 ## Council, single chat, or small experiment?
 
