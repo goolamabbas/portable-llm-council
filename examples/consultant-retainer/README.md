@@ -1,15 +1,15 @@
 # Solo Consultant Retainer: 3x2 Comparison (OpenCode, Codex & Command Code)
 
-**Fictional raw 3-sentence prompt; six real observed runs across three harnesses and three distinct model families.**
+**Fictional raw 3-sentence prompt; six real observed runs across three apps and three distinct model families.**
 
 This example tests three things the earlier ClearFold Laundry runs did not:
 
 1. **Starting from a messy 3-sentence prompt** rather than a pre-engineered decision brief, exercising Step 1 of `llm-council` (neutral brief framing with explicit conditional assumptions).
-2. **Fair same-model single-prompt controls** run in separate clean directories on each harness and model, so readers can judge directly what eleven isolated workers add over one thorough reply.
-3. **Apples-to-apples portability across three different harnesses and three model families** on the exact same question:
-   - **OpenCode `2.4.3`** (`isoquant/deepseek-v4.1-flash-1017-fast`, open-weight): `55.2 s` single prompt vs. `7.17 min` `v0.5.0` council.
-   - **Codex `0.172.0`** (`gpt-6.2-sol`, `high` reasoning): `108.5 s` single prompt vs. `20.80 min` `v0.7.0` council.
-   - **Command Code `1.93.6`** (`zai-org/GLM-5.3`, open-weight on the `$10/mo` GOAT plan): `111.9 s` single prompt vs. `27.61 min` `v0.8.0` council.
+2. **Same-model single-prompt controls** run in separate clean directories on each app and model, so readers can compare one thorough reply against an 11-worker council.
+3. **Portability across three apps and three model families** on the same question:
+   - **OpenCode `2.4.3`** (DeepSeek v4.1 Flash, open-weight): `55.2 s` single prompt vs. `7.17 min` council (`v0.5.0`).
+   - **Codex `0.172.0`** (GPT-6.2 Sol, `high` reasoning): `108.5 s` single prompt vs. `20.80 min` council (`v0.7.0`).
+   - **Command Code `1.93.6`** (GLM-5.3, open-weight on the `$10/mo` GOAT plan): `111.9 s` single prompt vs. `27.61 min` council (`v0.8.0`; **Complete with qualification — brief defect, not re-run**, see `verification.md`).
 
 All returned files are preserved verbatim without edits:
 
@@ -28,5 +28,5 @@ All returned files are preserved verbatim without edits:
 - [Command Code council HTML report (`commandcode/council-report-20261201T061158Z.html`)](commandcode/council-report-20261201T061158Z.html)
 - [Command Code council Markdown transcript (`commandcode/council-transcript-20261201T061158Z.md`)](commandcode/council-transcript-20261201T061158Z.md)
 
-### Side-by-side audit
-- [Independent verification & 3x2 audit (`verification.md`)](verification.md)
+### Forensic audit & attribution record
+- [Verification, confounds & strict attribution audit (`verification.md`)](verification.md)

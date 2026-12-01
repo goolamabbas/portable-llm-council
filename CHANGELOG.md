@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.1 — 2026-12-01
+
+Site, readability, and forensic honesty patch addressing the Round 2 cold-eyes audit:
+
+- **Fixed three live site bugs:** Passed callback functions to `String.prototype.replace` in `site/build.mjs` (`decorateSavedReport`) so `"$10 GOAT"` no longer renders as `"(0 GOAT)"`; removed `<br>` from Markdown table cells and fixed `.table-scroll` CSS (`word-break: normal` + `min-width`) to eliminate mid-word breaking on desktop and phone widths; normalized embedded Markdown heading levels so every page has exactly one `<h1>`; updated stale 7-adapter wording on `/credits/` (`docs/attribution.md`); and removed raw saved HTML reports (which lack canonical tags) from `sitemap.xml`.
+- **Forensic honesty & strict attribution rewrite (`examples/consultant-retainer/verification.md`):** Added exact baseline/council prompt wrappers, CLI commands, app-native token accounting caveats, and `$10` plan credit impact; replaced loose `"council caught"` claims with strict source-attributed tables (`advisor / reviewer / chair / coordinator` + `Baseline already had it?`), fixing misquotes and attribution slips; and relabeled the Command Code run **`Complete with qualification — brief defect, not re-run`** rather than an unqualified complete run.
+- **Pyramid Principle readability & example hierarchy overhaul:** Promoted the 3-app Solo Consultant Retainer comparison as the primary front-door example (`/sample/retainer/`), splitting the scannable reader comparison (3-row table + 3 per-app cards) from the detailed forensic record (`/sample/retainer/verification.html`); demoted ClearFold Laundry (`/sample/`) cleanly to a secondary *"what two councils both missed"* limits case study; tightened the homepage hero to state upfront that this runs inside coding-agent apps (not ChatGPT Web or Claude Chat), replaced `"five well-isolated apps"` with `"five apps, each restricted as tightly as it allows"`, and added a `"Published run & method version"` column to the isolation table.
+- **Adapter, manual upgrade & Windows accuracy:** Fixed `llm-council/references/commandcode.md` (`background: true` frontmatter vs. `run_in_background: true` tool parameter); updated manual upgrade commands to replace `llm-council/` cleanly so removed files do not linger; added Windows PowerShell commands honestly labeled untested; added a review-before-approving note on the 1-line install prompt; and synced version markers to `0.9.1`.
+
 ## 0.9.0 — 2026-12-01
 
 Adds a live end-to-end Command Code `1.93.6` (`zai-org/GLM-5.3` on the `$10/mo` GOAT plan) single-prompt baseline + 11-worker council run on the Solo Consultant Retainer prompt, reaching **5 of 5 supported harnesses (100% published end-to-end coverage across 5 distinct model families)**:

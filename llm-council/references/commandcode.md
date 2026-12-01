@@ -12,7 +12,7 @@ Send the complete relevant assignment and inputs each time. Create five separate
 
 ## Completion
 
-Advisors and reviewers request `background: true`; retain every returned `agent_id`. Collect final results with `agent_output` (`agent_id`, `action: wait`), or poll with `action: status`. An ID or status alone is not an answer. Parent interruption stops a wait without stopping the worker; inspect outstanding runs before retrying. The chair requests foreground execution. Recover outstanding results through the supported lifecycle before declaring a failed or missing result an incomplete round; report a blocker when recovery is unavailable. [Completion handling](https://commandcode.ai/docs/reference/tools)
+Advisor and reviewer role files set `background: true` in frontmatter, and the coordinator passes `run_in_background: true` on the `agent` tool call; retain every returned `agent_id`. Collect final results with `agent_output` (`agent_id`, `action: wait`), or poll with `action: status`. An ID or status alone is not an answer. Parent interruption stops a wait without stopping the worker; inspect outstanding runs before retrying. The chair requests foreground execution (`background: false`). Recover outstanding results through the supported lifecycle before declaring a failed or missing result an incomplete round; report a blocker when recovery is unavailable. [Completion handling](https://commandcode.ai/docs/reference/tools)
 
 ## Fresh context
 

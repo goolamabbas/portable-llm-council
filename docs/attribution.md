@@ -15,7 +15,7 @@ Lehmann credits [Andrej Karpathy's LLM Council](https://github.com/karpathy/llm-
 
 ## Changes in this adaptation
 
-- Replaced Claude-specific execution guidance with one shared skill and seven native adapters: Codex, Cursor, Command Code, Grok Build, OpenCode, Factory Droid, and Claude Code.
+- Replaced Claude-specific execution guidance with one shared skill and five active native adapters: Claude Code, Factory Droid, OpenCode 2.x, Codex, and Command Code (Cursor and Grok Build are currently paused while Grok Build 2.0's sub-agent schema settles).
 - Split the entrypoint, shared assignments, and conditional execution references so each harness reads only relevant instructions.
 - Made fresh reviewer contexts, complete input handoffs, round barriers, completion collection, and capacity-aware batching explicit.
 - Kept model selection in harness configuration and inherited defaults, with no dependency on one model family.
