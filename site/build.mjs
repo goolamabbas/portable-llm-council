@@ -532,7 +532,8 @@ for (const filename of readdirSync(resolve(root, 'site/assets'))) {
 }
 
 function decorateSavedReport(html, label, backHref = './', backLabel = 'Back to ClearFold example') {
-  const styleBlock = `<style data-site-wrapper>
+  const faviconTag = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23202f2a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e9efbb'/%3E%3C/svg%3E">`;
+  const styleBlock = `${faviconTag}\n<style data-site-wrapper>
 .site-return-bar{background:#202f2a;color:#f7f5ee;font:600 14px/1.4 system-ui,-apple-system,sans-serif;padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .site-return-bar a{color:#e9efbb;text-decoration:underline;text-underline-offset:3px}
 .site-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
@@ -573,8 +574,8 @@ const retainerCodexBaseline = read(retainerDir + 'codex/single-prompt-baseline.m
 const retainerCodexTranscript = read(retainerDir + 'codex/council-transcript-20261130T234504Z.md');
 const retainerCodexReport = read(retainerDir + 'codex/council-report-20261130T234504Z.html');
 const retainerCcBaseline = read(retainerDir + 'commandcode/single-prompt-baseline.md');
-const retainerCcTranscript = read(retainerDir + 'commandcode/council-transcript-20261201T061158Z.md');
-const retainerCcReport = read(retainerDir + 'commandcode/council-report-20261201T061158Z.html');
+const retainerCcTranscript = read(retainerDir + 'commandcode/council-transcript-20261201T022146Z.md');
+const retainerCcReport = read(retainerDir + 'commandcode/council-report-20261201T022146Z.html');
 
 const retainerSummaryHtml = `
 <h2>The raw 3-sentence question</h2>
@@ -610,11 +611,11 @@ const retainerSummaryHtml = `
         <td>1.8 min vs. 20.8 min</td>
       </tr>
       <tr>
-        <td><strong>Command Code 1.93.6</strong><br>GLM-5.3 ($10/mo GOAT)<br><span class="pill pill-warn">Qualified: brief defect</span></td>
+        <td><strong>Command Code 1.93.6</strong><br>GLM-5.3 ($10/mo GOAT · v0.10.0 Lite)<br><span class="pill pill-warn">Self-qualified: baseline framing</span></td>
         <td>Open immediately with $5,500 counter; if terms refused, take $4,500 anyway</td>
-        <td>Read draft + lawyer check first; do not sign a hollow term — propose 20–25h retainer instead</td>
-        <td>Reversed two baseline calls. Added coterminous non-compete lapse on early exit/non-payment, 20–25h partial-retainer fallback, and US self-employment tax floor check. <em>Not re-run after a coordinator brief error; see verification record.</em></td>
-        <td>1.9 min vs. 27.6 min</td>
+        <td>Pull invoices + draft first; send two-path counter ($5,500 as-is OR $4,500 with narrowed non-compete, cap &amp; carve-out)</td>
+        <td>Reversed two baseline calls (consistent across both v0.8.0 and v0.10.0 runs). Added scope-creep inversion math (45h = $23.08/hr), 6-month checkpoint, and renewal hold-up check. Pre-dispatch math gate passed (0 brief arithmetic errors); Lite record cut pre-resume tokens 31%.</td>
+        <td>1.9 min vs. 8.9 min (Rounds 1–2) + chair</td>
       </tr>
     </tbody>
   </table>
@@ -655,12 +656,12 @@ const retainerSummaryHtml = `
   </article>
 
   <article class="card">
-    <span class="pill pill-warn">Command Code 1.93.6 · GLM-5.3 ($10 GOAT) · Complete with qualification</span>
-    <h3>Only run that reversed the baseline — with a disclosed brief defect</h3>
-    <p>The council overturned the baseline’s advice to counter immediately and accept a hollow 12-month term anyway, adding coterminous non-compete lapse and a 20–25h fallback. <strong>Qualification:</strong> the coordinator overstated freed hours (10 vs. 5 hrs/wk) in the shared brief; Reviewer 4 caught it, but the run was not re-run as required by <code>subagents.md</code>.</p>
+    <span class="pill pill-warn">Command Code 1.93.6 · GLM-5.3 ($10 GOAT) · v0.10.0 Lite record</span>
+    <h3>Reversed the baseline across two runs — verified v0.10.0 method upgrades live</h3>
+    <p>Overturned the baseline’s advice to counter immediately and accept a hollow term anyway, recommending a two-path terms-first counter after checking invoices and the draft contract. The v0.10.0 pre-dispatch math gate prevented brief arithmetic errors, balanced non-cyclic orders ran with recorded seed <code>20261201</code>, and the Lite record cut pre-resume input tokens by 31%. <strong>Qualification:</strong> coordinator conservatively self-qualified on the unstated offeror-billing assumption (and resumed once after a network drop); full timeline and archived v0.8.0 run on the verification page.</p>
     <div class="run-card-actions">
-      <a href="commandcode-report.html">Open HTML report →</a>
-      <a href="commandcode-transcript.md" download>Download transcript ↓</a>
+      <a href="commandcode-report.html">Open v0.10.0 HTML report →</a>
+      <a href="commandcode-transcript.md" download>Download v0.10.0 transcript ↓</a>
       <a href="commandcode-baseline.md" download>Download baseline ↓</a>
     </div>
     <details id="commandcode-baseline-full">
@@ -731,7 +732,7 @@ write('sample/retainer/codex-transcript.md', retainerCodexTranscript);
 write('sample/retainer/codex-baseline.md', retainerCodexBaseline);
 write(
   'sample/retainer/commandcode-report.html',
-  decorateSavedReport(retainerCcReport, 'Command Code 1.93.6 · GLM-5.3 ($10 GOAT, qualified) · Dec 1, 2026', './', 'Back to Retainer comparison')
+  decorateSavedReport(retainerCcReport, 'Command Code 1.93.6 · GLM-5.3 ($10 GOAT · v0.10.0 Lite)', './', 'Back to Retainer comparison')
 );
 write('sample/retainer/commandcode-transcript.md', retainerCcTranscript);
 write('sample/retainer/commandcode-baseline.md', retainerCcBaseline);

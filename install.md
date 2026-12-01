@@ -14,7 +14,7 @@ Portable LLM Council has a clear minimum requirement: a harness and surface that
      - **Droid** (Factory, desktop and CLI; published end-to-end run)
      - **OpenCode 2.x** (check `opencode --version` first; proceed only on major version 2; published end-to-end run on `v2.4.3`)
      - **Codex** (Codex CLI, IDE extension, and local Codex sessions in ChatGPT Desktop; verify local `~/.codex/agents/` discovery in your active build; published end-to-end run on `codex-cli 0.172.0`)
-     - **Command Code** (CLI supports full `/agents`; verify Desktop beta support in your build; published end-to-end run on `cmd 1.93.6`, marked *Complete with qualification — brief defect, not re-run*)
+     - **Command Code** (CLI supports full `/agents`; verify Desktop beta support in your build; published end-to-end `v0.10.0` Lite run on `cmd 1.93.6`, self-qualified on baseline framing)
    - **Paused or unsupported surfaces** (including Cursor / Grok Build while Grok Build 2.0's unified sub-agent schema settles, plus single-chat surfaces such as Claude Web, Claude Desktop Chat, Cowork, ChatGPT Web/Work, or any unlisted app without verified sub-agent locations): **stop before copying files**. Explain plainly that this council currently supports the five sub-agent harnesses above with their three council role files installed, and **never guess or invent a sub-agent directory path for an unlisted app**.
 
 2. Honor the scope the user asked for:
@@ -36,10 +36,10 @@ If a sandbox blocks writes to the chosen directory, request permission for that 
 
 ## 2. Download and verify the matching release
 
-1. If you were directed here from a tagged URL (such as `/v0.9.1/install.md`), download that exact release tag. Otherwise resolve the latest stable published GitHub release of `goolamabbas/portable-llm-council` (skip drafts and prereleases). Do not silently copy an untagged branch or a lone `SKILL.md`.
+1. If you were directed here from a tagged URL (such as `/v0.10.0/install.md`), download that exact release tag. Otherwise resolve the latest stable published GitHub release of `goolamabbas/portable-llm-council` (skip drafts and prereleases). Do not silently copy an untagged branch or a lone `SKILL.md`.
 2. Download `portable-llm-council-bundle.zip` and `SHA256SUMS` into a temporary directory using `gh release download`, the GitHub Releases API, or HTTPS:
-   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.9.1/portable-llm-council-bundle.zip` (or `/releases/latest/download/portable-llm-council-bundle.zip`)
-   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.9.1/SHA256SUMS` (or `/releases/latest/download/SHA256SUMS`)
+   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.10.0/portable-llm-council-bundle.zip` (or `/releases/latest/download/portable-llm-council-bundle.zip`)
+   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.10.0/SHA256SUMS` (or `/releases/latest/download/SHA256SUMS`)
 3. Compute the SHA-256 hash of `portable-llm-council-bundle.zip` and verify it matches `SHA256SUMS` (and the published checksum on the Get Started page when supplied). Stop and report if an asset is missing, unreachable, or mismatched.
 4. Inspect ZIP entries before extracting: reject absolute paths, `..` traversal, or symlinks. Confirm the archive unpacks under `portable-llm-council/` with `llm-council/SKILL.md`, `LICENSE`, and the matching `*-llm-council/` folder.
 
