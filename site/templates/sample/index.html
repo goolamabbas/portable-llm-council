@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="A small-business owner weighs a hotel contract against cash flow and peak capacity. Explore two full observed council runs, what peer review caught, and what both councils missed.">
-  <title>ClearFold example · Portable LLM Council</title>
+  <meta name="description" content="Limits case study: two pre-v0.5.0 council runs on ClearFold Laundry showing what blind peer review caught and what both final verdicts still missed.">
+  <title>ClearFold limits case study · Portable LLM Council</title>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/site.js" defer></script>
   <link rel="canonical" href="https://goolamabbas.github.io/portable-llm-council/sample/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ClearFold example · Portable LLM Council">
-  <meta property="og:description" content="A small-business owner weighs a hotel contract against cash flow and peak capacity. Explore two full observed council runs, what peer review caught, and what both councils missed.">
+  <meta property="og:title" content="ClearFold limits case study · Portable LLM Council">
+  <meta property="og:description" content="Limits case study: two pre-v0.5.0 council runs on ClearFold Laundry showing what blind peer review caught and what both final verdicts still missed.">
   <meta property="og:url" content="https://goolamabbas.github.io/portable-llm-council/sample/">
   <meta property="og:image" content="https://goolamabbas.github.io/portable-llm-council/assets/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
       <a class="brand" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Portable LLM Council</a>
       <nav aria-label="Main navigation">
         <a href="../#how-it-works">How it works</a>
-        <a aria-current="page" href="../sample/">Example</a>
+        <a aria-current="page" href="../sample/retainer/">Example</a>
         <a href="../when-to-use/">When to use</a>
         <a href="../get-started/">Get started</a>
       </nav>
@@ -36,16 +36,15 @@
   <main id="main">
     <div class="wrap">
       <section class="subhero">
-        <p class="breadcrumb"><a href="../">← Back to overview</a></p>
-        <div class="eyebrow">Worked example · Fictional brief, two real observed runs</div>
-        <h1>A profitable contract.<br>Can the business afford it?</h1>
-        <p class="lead">Maya owns ClearFold Laundry. A hotel group offers steady volume and $10,000 in extra 13-week profit, but serving it consumes almost all her peak capacity and ties up cash while invoices wait four weeks to clear.</p>
-        <p>Two full councils examined this exact frozen brief: one in <strong>Claude Code with Sonnet 5.5</strong> (Sep 28, 2026) and one in <strong>Factory Droid with Gemini 4 Hydrogen</strong> (Nov 20, 2026). Both predate v0.5.0 and preserve their original transcripts verbatim. What makes this showcase instructive is seeing <strong>both</strong> where peer review caught real arithmetic errors <strong>and</strong> where both councils still missed a better plan.</p>
+        <p class="breadcrumb"><a href="retainer/">← Primary example: 3-app Retainer comparison</a></p>
+        <div class="eyebrow">Secondary limits case study · Pre-v0.5.0 runs (no single-prompt control)</div>
+        <h1>What two full councils caught — and what both still missed.</h1>
+        <p class="lead">Maya owns ClearFold Laundry, a fictional commercial laundry offered a 26-week hotel contract with a hard $10,000 cash floor. Two earlier councils — <strong>Claude Code</strong> (Sonnet 5.5, v0.2.6) and <strong>Droid</strong> (Gemini 4 Hydrogen, v0.3.x) — ran this detailed brief before v0.5.0.</p>
+        <p>We keep ClearFold as a transparent limits case study: peer review caught real advisor arithmetic errors, yet an independent audit found a better hybrid plan that both final verdicts missed. For a controlled single-prompt vs. council test on the current method, see the <a href="retainer/">3-app Solo Consultant Retainer comparison →</a>.</p>
         <div class="jump">
-          <a href="#decision">Maya’s decision ↓</a>
           <a href="#caught-and-missed">What review caught &amp; missed ↓</a>
-          <a href="#outputs">Read both full runs ↓</a>
-          <a href="retainer/">Example 2: 3×2 OpenCode, Codex &amp; Command Code comparison →</a>
+          <a href="#decision">Cash vs. profit numbers ↓</a>
+          <a href="#outputs">Read both verbatim runs ↓</a>
         </div>
 
         <details class="card-drawer" id="original-brief">
@@ -55,32 +54,32 @@
       </section>
 
       <section class="section" id="decision">
+        <div class="callout" id="caught-and-missed" style="margin-bottom:28px">
+          <div class="eyebrow">Honest audit · Nov 30, 2026</div>
+          <h3>What peer review caught, and what both councils still missed</h3>
+          <p><strong>What blind peer review caught:</strong> In Claude Code, reviewers caught two advisor math errors before the verdict: Executor’s Option B stress-case cash low (<code>$18,600</code> vs. actual <code>$17,500</code>) and Expansionist’s spare normal capacity (<code>1,000 lb</code> vs. actual <code>500 lb</code>).</p>
+          <p><strong>What both final verdicts missed:</strong></p>
+          <ul>
+            <li><strong>Option B + prospects is feasible (up to $16,380):</strong> Existing and prospect laundry stays in-house (<code>$0.90/lb</code>), while <code>200–600 lb</code> of <em>hotel</em> laundry routes to the hotel-permitted <code>1,000 lb</code> peak partner — yielding <strong>$13,525</strong> (B + 1 prospect, min cash <code>$19,215</code>) or <strong>$16,380</strong> (B + 2 prospects, min cash <code>$19,500</code>), well above Maya’s <code>$10,000</code> floor even under a 2-week delay.</li>
+            <li><strong>Why v0.5.0 changed the method:</strong> Only the Droid Expansionist spotted <code>$16,380</code>, yet all five reviewers flagged that lens as the biggest blind spot — directly motivating v0.5.0’s upgraded reviewer prompt and anonymized chair.</li>
+            <li><strong>Weeks 14–26 Option A ceiling is 6,000 lb, not 6,500 lb:</strong> Both runs checked only Option A’s <code>2,500 lb</code> minimum, missing that its <code>3,000 lb</code> cap also continues without a reserved partner.</li>
+            <li><strong>No single-prompt control:</strong> Maya’s brief explicitly supplied both the <code>$10,000</code> floor and 2-week delay stress test, so finding the <code>$8,200</code> breach reflects the brief’s input rather than proof that 11 workers beat one careful prompt.</li>
+          </ul>
+          <p class="caption">Full math verification: <a href="claude-check.html">Claude Code publication review &amp; Nov 30, 2026 audit addendum →</a></p>
+        </div>
+
         <div class="two">
           <div>
             <div class="eyebrow">The decision</div>
             <h2>More revenue brings new obligations.</h2>
-            <p>The full hotel offer (Option A) locks Maya in for 26 weeks with no early exit. A smaller 13-week allocation (Option B) leaves breathing room, though the hotel has not accepted it yet. Declining (Option C) protects existing clients and leaves room for two smaller uncommitted prospects.</p>
-            <p>Maya starts with <strong>$22,000 cash</strong> and refuses to drop below <strong>$10,000</strong> at any week-end. Hotel invoices pay four weeks after service, and the brief explicitly asks the council to stress-test a two-week payment delay.</p>
+            <p>Option A locks Maya in for 26 weeks with no early exit. Option B is a smaller 13-week allocation (not yet accepted by the hotel). Option C declines and keeps capacity for two uncommitted prospects.</p>
+            <p>Maya starts with <strong>$22,000 cash</strong> and refuses to drop below <strong>$10,000</strong>. Hotel invoices pay four weeks after service, stress-tested against a two-week delay.</p>
           </div>
           <div class="verdict">
             <div class="eyebrow">Both councils’ recommendation</div>
             <h2>Ask for the smaller deal. Keep a conditional fallback.</h2>
-            <p>Use two hours to call the hotel and send the written smaller proposal (Option B), asking for an answer by September 6 (two days before Option A expires). Sign Option A only if the hotel agrees in writing to payment protection and a workable plan for weeks 14–26. Otherwise decline.</p>
-            <p><strong>Before signing anything:</strong> confirm overtime capacity in writing, and treat any deposit or faster payment as a negotiation request until signed.</p>
+            <p>Call the hotel and send Option B in writing, asking for an answer by September 6. Sign Option A only with written payment protection and a workable weeks 14–26 plan; otherwise decline.</p>
           </div>
-        </div>
-
-        <div class="callout" id="caught-and-missed" style="margin-top:24px">
-          <div class="eyebrow">Honest audit · Strengths and blind spots</div>
-          <h3>What peer review caught, and what both councils still missed</h3>
-          <p><strong>What blind peer review genuinely caught:</strong> In the Claude Code run, reviewers caught two concrete advisor errors that the chair corrected before recommending: Executor’s stress-case cash low for Option B (<code>$18,600</code> vs. actual <code>$17,500</code>) and Expansionist’s spare normal capacity claim (<code>1,000 lb</code> vs. actual <code>500 lb</code>). Across the two runs, the models also diverged usefully on negotiation tactics (Claude Code advised presenting the Option A fallback terms in the same message; Droid advised leading cleanly with Option B and checking the two smaller prospects first).</p>
-          <p><strong>What both final verdicts missed (independent audit, Nov 30, 2026):</strong></p>
-          <ul>
-            <li><strong>Option B + prospects is feasible and earns up to $16,380:</strong> The Claude Code chair ruled out combining Option B with Option C’s prospects at peak, and the original audit note questioned whether the overflow partner could take non-hotel work. In fact, existing and prospect laundry stays in-house (<code>$0.90/lb</code>), while <code>200 lb</code> (1 prospect) or <code>600 lb</code> (2 prospects) of <em>hotel</em> laundry routes to the hotel-permitted <code>1,000 lb</code> peak partner: <code>B + 1 prospect</code> earns <strong>$13,525</strong> (minimum cash <code>$19,215</code>) and <code>B + 2 prospects</code> earns <strong>$16,380</strong> (minimum cash <code>$19,500</code>), both staying well above Maya’s <code>$10,000</code> floor even under a two-week delay. Only the Droid Expansionist spotted <code>$16,380</code>, and all five reviewers flagged that lens as the biggest blind spot (which directly motivated the v0.5.0 reviewer prompt and anonymized-chair upgrades).</li>
-            <li><strong>Weeks 14–26 Option A ceiling is 6,000 lb, not 6,500 lb:</strong> Both runs tested only Option A’s <code>2,500 lb</code> minimum for weeks 14–26, missing that the <code>3,000 lb</code> hotel cap also continues without a reserved partner (so existing volume above <code>6,000 lb</code> breaks the <code>9,000 lb</code> ceiling).</li>
-            <li><strong>Honest scope limit:</strong> Maya’s frozen brief explicitly supplied both the <code>$10,000</code> floor and the two-week delay test, so finding the <code>$8,200</code> breach reflects the brief’s input rather than proof that eleven workers beat a single careful prompt (no single-prompt control is published here yet). Under Option A, even a one-week payment delay breaches the floor (<code>$9,750</code> in week 5).</li>
-          </ul>
-          <p class="caption">Full math verification and audit trail: <a href="claude-check.html">Claude Code publication review &amp; Nov 30, 2026 audit addendum →</a></p>
         </div>
 
         <h3>Profit is not the same as cash.</h3>
@@ -117,17 +116,16 @@
             </tbody>
           </table>
         </div>
-        <p class="caption">Standalone Option B gives up $435 of first-period profit while keeping $9,300 more cash headroom under a two-week invoice delay, avoiding the unforecast weeks 14–26 commitment, and keeping room to add the two uncommitted prospects via the hotel-permitted peak partner.</p>
       </section>
 
       <section class="section" id="outputs">
         <div class="eyebrow">Full audit trail</div>
-        <h2>Inspect both observed runs.</h2>
-        <p>Open either original HTML report, read all 11 returned answers from both Claude Code and Factory Droid right on this page, download the raw transcripts, or inspect the post-run verification checks.</p>
+        <h2>Inspect both verbatim runs.</h2>
+        <p>Open either original HTML report, read all 11 returned answers from both Claude Code and Factory Droid on this page, or download the raw transcripts.</p>
 
         <details class="card-drawer" id="claude-run">
-          <summary>Claude Code run · Sonnet 5.5 (Sep 28, 2026)</summary>
-          <p>Medium reasoning, confirmed by the author. Used the advisor assignments from v0.2.6 (~8 minutes, roughly 160,000 sub-agent tokens across 11 workers).</p>
+          <summary>Claude Code run · Sonnet 5.5 (Sep 28, 2026 · v0.2.6)</summary>
+          <p>Medium reasoning, confirmed by the author (roughly 8 minutes, about 160,000 sub-agent tokens across 11 workers).</p>
           <div class="actions">
             <a class="button secondary" href="original-report.html">Open Claude Code report →</a>
             <a class="button secondary" href="transcript.md" download>Download transcript ↓</a>
@@ -158,8 +156,8 @@
         </details>
 
         <details class="card-drawer" id="factory-run">
-          <summary>Factory Droid run · Gemini 4 Hydrogen (Nov 20, 2026)</summary>
-          <p>Factory Droid 1.16.0 with high reasoning recorded across all eleven worker replies (used v0.3.x assignments).</p>
+          <summary>Factory Droid run · Gemini 4 Hydrogen (Nov 20, 2026 · v0.3.x)</summary>
+          <p>Factory Droid 1.16.0 with high reasoning recorded across all eleven worker replies.</p>
           <div class="actions">
             <a class="button secondary" href="factory-report.html">Open Factory Droid report →</a>
             <a class="button secondary" href="factory-transcript.md" download>Download transcript ↓</a>
@@ -190,14 +188,8 @@
         </details>
 
         <p><a href="decision-brief.md" download>Download the frozen decision brief used in both runs ↓</a></p>
-      </section>
-
-      <section class="section" id="notes">
-        <h2>What makes a decision brief work</h2>
-        <p>Maya gave the council one hard limit that mattered to her: keeping at least $10,000 in the bank every week, tested against a two-week payment delay. Because she put that constraint into the brief, both councils tested the offer directly against her real survival floor rather than debating revenue in the abstract. For your own decision, what hard limit would make you walk away from an attractive offer?</p>
-        <p class="caption">ClearFold Laundry is a fictional scenario used to test two real council runs across different apps, models, and reasoning settings. Even two full councils missed a better hybrid ($16,380), which is why treating council output as sharper input for your judgment, not an infallible answer, matters.</p>
         <div class="actions">
-          <a class="button" href="../get-started/#write-your-brief">Write your own decision brief →</a>
+          <a class="button" href="retainer/">See primary 3-app Retainer comparison →</a>
           <a class="button secondary" href="../get-started/">Install the council →</a>
         </div>
       </section>

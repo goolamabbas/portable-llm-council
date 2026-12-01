@@ -1,33 +1,34 @@
 # Portable LLM Council
 
-**[Explore the guide](https://goolamabbas.github.io/portable-llm-council/)** · **[See real worked examples](https://goolamabbas.github.io/portable-llm-council/sample/)** · **[Get started](https://goolamabbas.github.io/portable-llm-council/get-started/)**
+**[Explore the guide](https://goolamabbas.github.io/portable-llm-council/)** · **[See the 3-app Retainer test](https://goolamabbas.github.io/portable-llm-council/sample/retainer/)** · **[Get started](https://goolamabbas.github.io/portable-llm-council/get-started/)**
 
-Ask one AI "How much of a discount should I offer to win this client?" and it will happily calculate 10% off your margin without ever asking whether price is the real problem.
+Ask five independent AI advisors instead of one, put all five answers through five blind peer reviews, and let an anonymized chair weigh the debate before your coordinator checks key math and saves an interactive HTML report plus a full Markdown transcript.
 
-**Portable LLM Council** runs your consequential decision through **five independent AI advisors**, **five blind peer reviews** (with rotated reading order and per-reviewer `A-E` labels to balance reading position), and **one separate anonymized chair** that weighs the arguments before lens labels are revealed. The coordinator checks decision-critical math and saves an interactive HTML report plus a full Markdown transcript. It pairs one shared [Agent Skill](https://agentskills.io/) (`SKILL.md`) with three native sub-agent roles (`council-advisor`, `council-reviewer`, `council-chair`) that restrict worker tools as tightly as each harness allows.
+**Where it runs:** Inside coding-agent apps (**OpenCode 2.x**, **Command Code**, **Claude Code**, **Codex**, and **Droid**), each restricted as tightly as it allows. **Does not run in ChatGPT Web or Claude Chat** — if any of the three required role files is missing, your assistant stops and tells you what to install.
 
-**Why "portable"?** You are not locked into one AI vendor, app, or price tier. The same council runs across five well-isolated apps: **OpenCode 2.x**, **Command Code**, **Claude Code**, **Codex / ChatGPT Desktop**, and **Droid**. Low-cost plans on harnesses like **OpenCode 2.x** and **Command Code** unlock capable open-source and open-weight models so readers everywhere (including in emerging markets) are not priced out. And whether you switch models inside one multi-model harness or run across multiple subscriptions, you can test the exact same method on different models and see how model choice changes the verdict.
+**Why "portable"?**
+- **Catches framing and math blind spots:** Five fresh reviewers challenge assumptions and arithmetic without seeing who wrote each answer.
+- **Works on `$10/month` open-weight plans:** Runs on **OpenCode 2.x** and **Command Code** so global readers are not priced out.
+- **Compare models on the exact same method:** Switch models inside one app or across all five supported apps to see when model choice changes the verdict.
 
-## Minimum harness requirement & supported harnesses
+## Minimum app requirement & supported apps
 
-True blind peer review has a clear minimum requirement: a harness and surface that can load **both** the shared `llm-council` skill **and** three native sub-agent role files, launching 11 separate blank-slate workers.
+True blind peer review requires a coding-agent app that can load **both** the shared `llm-council` skill **and** three native role files (`council-advisor`, `council-reviewer`, `council-chair`, or `council_*` in Codex), launching 11 separate workers.
 
-- **5 supported harnesses (all 5 with published end-to-end runs in this repo across 5 distinct model families):** Claude Code (Anthropic), Droid (Google), OpenCode 2.x (DeepSeek), Codex (OpenAI), and Command Code (Z.ai) — all five disable file-read and shell tools in their worker role files.
+- **5 supported apps (all 5 with published end-to-end runs across 5 distinct model families):** Claude Code (Anthropic), Droid (Google), OpenCode 2.x (DeepSeek), Codex (OpenAI), and Command Code (Z.ai; current run marked *Complete with qualification — brief defect, not re-run*).
 - **No silent downgrade:** If any of the three council roles is missing or unregistered, your assistant stops and tells you what is missing instead of falling back to an unrestricted worker.
-- **Single-chat apps are not supported:** Claude Web, Claude Desktop Chat, Cowork, and ChatGPT Web/Work do not load local sub-agent role files. Rather than faking blind review or substituting a single-chat prompt, the skill stops cleanly and points to the supported harnesses below.
-- **Paused harnesses:** Cursor (renamed to Grok Build on November 30, 2026) and the Grok Build Terminal UI are paused while Grok Build 2.0's unified sub-agent schema and isolation boundaries settle.
-
-Additional harnesses may be added in future releases once their sub-agent schemas, isolation controls, and file locations are verified.
+- **Single-chat apps are not supported:** Claude Web, Claude Desktop Chat, Cowork, and ChatGPT Web/Work do not load local sub-agent role files, so the skill stops cleanly.
+- **Paused apps:** Cursor (renamed to Grok Build on November 30, 2026) and the Grok Build Terminal UI are paused while Grok Build 2.0's sub-agent schema and isolation boundaries settle.
 
 ## Install in two minutes
 
-Open any of the five supported harnesses and paste this single line (pinned to release `v0.9.0`):
+Open any of the five supported apps and paste this single line (pinned to release `v0.9.1`):
 
 ```text
-Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v0.9.0/install.md and install llm-council and its three sub-agents for all my projects.
+Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v0.9.1/install.md and install llm-council and its three sub-agents for all my projects.
 ```
 
-Your assistant downloads `portable-llm-council-bundle.zip` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.9.0), checks its SHA-256 hash against `SHA256SUMS`, backs up any older copy, installs the shared `llm-council` skill plus the three matching role files for your harness, and checks discovery and version match. Say **"for this project only"** instead of **"for all my projects"** if you only want it inside one folder. (Works on macOS, Linux, and Windows; manual shell commands below are macOS/Linux.)
+**Review before approving:** This asks your assistant to fetch and follow `install.md` from tag `v0.9.1`, download `portable-llm-council-bundle.zip` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.9.1), verify its SHA-256 hash against `SHA256SUMS`, back up any older copy, install the skill and matching role files, and verify discovery. Inspect the file paths and changes your assistant proposes before approving. Say **"for this project only"** instead of **"for all my projects"** to limit install to one folder. (Tested on macOS; Linux uses the same POSIX paths; Windows is untested.)
 
 ## How the council works
 
@@ -45,19 +46,19 @@ Each advisor receives the exact same decision brief and examines it through one 
 2. **Round 2 (5 blind reviewers):** Explicit role labels are stripped and answers are assigned to canonical slots `1-5`. Five fresh reviewers read all five answers in rotated order, relabeled `Response A-E` in each reviewer's own reading order to balance reading position without exposing canonical sequence. Each reviewer picks the strongest case, tests both the weakest assumption and the most consequential unconventional claim, and flags anything all five missed.
 3. **Round 3 (1 separate anonymized chair + coordinator verification):** A separate chair reads the anonymized answers and all five reviews (without lens names, so reasoning outweighs lens stereotypes) and recommends one concrete next step. The **coordinator** then checks decision-critical math and claims, reveals the lens mapping, and saves a self-contained **HTML report** plus a complete **Markdown transcript**.
 
-**Realistic time & usage:** A full 11-worker run is much heavier than a quick chat. Expect roughly **5 to 8 minutes** on fast 5-worker concurrent setups (e.g., 7.2 minutes on OpenCode 2.4.3 / DeepSeek v4.1 Flash vs. 55 seconds for a single prompt) and roughly **20 to 28 minutes** on high-reasoning or slower long-form setups (e.g., 20.8 minutes on Codex 0.172.0 / `gpt-6.2-sol`; 27.6 minutes on Command Code 1.93.6 / `GLM-5.3`), with roughly 150,000+ sub-agent tokens on a detailed brief. See [when to use the council](docs/when-to-use.md), the [Solo Consultant Retainer 3x2 comparison](examples/consultant-retainer/) (raw 3-sentence prompt across OpenCode 2.4.3, Codex 0.172.0, and Command Code 1.93.6 with fair single-prompt baselines), and the [ClearFold Laundry worked example](examples/commercial-laundry/) (two full observed runs, including an honest Nov 30, 2026 audit of what both councils caught and missed).
+**Realistic time & usage:** Running 11 separate workers takes roughly **7 minutes** on fast open-weight setups (OpenCode / DeepSeek v4.1 Flash vs. 55 s baseline) and roughly **20 to 28 minutes** on deep-reasoning setups (Codex / GPT-6.2 Sol; Command Code / GLM-5.3), with heavy cached context (2.3M–3.8M total input tokens including coordinator turns — about `$1.55` of a `$70/month` GLM-5.3 allowance on Command Code's `$10` GOAT plan). Skip it if you need an answer in the next half hour, or if a two-minute prompt plus one *"what did you miss?"* follow-up is enough. See [when to use the council](docs/when-to-use.md), the primary [Solo Consultant Retainer 3x2 comparison](examples/consultant-retainer/), and the secondary [ClearFold Laundry limits case study](examples/commercial-laundry/).
 
-## Supported harnesses, isolation boundaries & status
+## Supported apps, isolation boundaries & published runs
 
-Tool isolation depends on what each harness exposes in its sub-agent schema — no harness is an OS sandbox, and ambient instructions or inherited MCP settings still vary by app. See [project-only installation](docs/project-installation.md) for per-project directory mappings.
+Tool isolation depends on what each app exposes in its sub-agent schema — no app is an OS sandbox, and ambient instructions or inherited MCP settings still vary. See [project-only installation](docs/project-installation.md) for per-project directory mappings.
 
-| Harness | Personal skill & agent paths | Isolation level (per live vendor docs & observed runs) | Repo status | Notes |
+| App | Personal skill & agent paths | Observed & documented isolation | Published run & method version | Notes |
 | --- | --- | --- | --- | --- |
-| **Claude Code** (including Desktop Code tab) | `~/.claude/skills/llm-council/` · `~/.claude/agents/` | **No tools** (`tools: []`, `omitClaudeMd: true`); managed policy & environment details still load | **Published end-to-end run** | [Claude notes](llm-council/references/claude-code.md) |
-| **Droid** (Factory) | `~/.agents/skills/llm-council/` · `~/.factory/droids/` | **Minimal tools** (`tools: []` observed, `mcpServers: []`); `TodoWrite`, `Skill`, and `AGENTS.md` still load | **Published end-to-end run** | [Droid notes](llm-council/references/factory-droid.md) |
-| **OpenCode 2.x** | `~/.agents/skills/llm-council/` · `~/.config/opencode/agents/` | **Deny-all permissions** (verified via `opencode debug agents` on v2.4.3); project/ambient instructions still load | **Published end-to-end run** | [OpenCode 2.x notes](llm-council/references/opencode.md) |
-| **Codex** (CLI, IDE, local desktop) | `~/.agents/skills/llm-council/` · `~/.codex/agents/` | **Shell/apps/plugins/memory/skills disabled** (verified on `codex-cli 0.172.0`; 0 worker tool calls); ambient instructions & parent `mcp_servers` still inherit | **Published end-to-end run** | [Codex notes](llm-council/references/codex.md) |
-| **Command Code** | `~/.agents/skills/llm-council/` · `~/.commandcode/agents/` | **No tools** (`tools` omitted = none; verified on `cmd 1.93.6` with 0 worker tool calls); no mechanical parent-history proof exposed | **Published end-to-end run** | [Command Code notes](llm-council/references/commandcode.md) |
+| **Claude Code** (including Desktop Code tab) | `~/.claude/skills/llm-council/` · `~/.claude/agents/` | **No tools** (`tools: []`, `omitClaudeMd: true`); managed policy, environment details & git-status snapshot still load | Published (**v0.2.6**, pre-v0.5.0) | [Claude notes](llm-council/references/claude-code.md) |
+| **Droid** (Factory) | `~/.agents/skills/llm-council/` · `~/.factory/droids/` | **Minimal tools** (`tools: []` observed, undocumented in Factory docs; `mcpServers: []`); `TodoWrite`, `Skill` & `AGENTS.md` still load | Published (**v0.3.x**, pre-v0.5.0) | [Droid notes](llm-council/references/factory-droid.md) |
+| **OpenCode 2.x** | `~/.agents/skills/llm-council/` · `~/.config/opencode/agents/` | **Deny-all permissions** (verified via `opencode debug agents` on v2.4.3); project/ambient instructions still load | Published (**v0.5.0**) | [OpenCode 2.x notes](llm-council/references/opencode.md) |
+| **Codex** (CLI, IDE, local desktop) | `~/.agents/skills/llm-council/` · `~/.codex/agents/` | **Shell/apps/plugins/memory/skills disabled** (0 worker tool calls on `codex-cli 0.172.0`); ambient instructions & parent `mcp_servers` still inherit | Published (**v0.7.0**) | [Codex notes](llm-council/references/codex.md) |
+| **Command Code** | `~/.agents/skills/llm-council/` · `~/.commandcode/agents/` | **No tools** (`tools` omitted = none; 0 worker tool calls on `cmd 1.93.6`); no mechanical parent-history proof exposed | Published, **qualified** (**v0.8.0**, brief defect not re-run) | [Command Code notes](llm-council/references/commandcode.md) |
 
 ## Verify discovery
 
@@ -71,18 +72,19 @@ available. Do not run a council yet.
 ```
 
 <details>
-<summary>Manual folder installation &amp; CLI commands (macOS / Linux)</summary>
+<summary>Manual folder installation &amp; CLI commands (macOS / Linux + Windows PowerShell)</summary>
 
-Download `portable-llm-council-bundle.zip` and `SHA256SUMS` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/latest), verify the checksum (`shasum -a 256 -c SHA256SUMS`), unzip it, and `cd portable-llm-council`. (These commands are for macOS and Linux; on Windows, use the 1-line assistant prompt above or copy the matching folders into `%USERPROFILE%\.agents\skills\` and your harness's agents directory.)
+Download `portable-llm-council-bundle.zip` and `SHA256SUMS` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/latest), verify the checksum (`shasum -a 256 -c SHA256SUMS`), unzip it, and `cd portable-llm-council`. On upgrades, back up and replace the `llm-council` folder cleanly so removed files do not linger.
 
 **1. Shared skill (for OpenCode 2.x, Command Code, Codex, and Droid):**
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
-cp -R -i llm-council "$HOME/.agents/skills/"
+[ -d "$HOME/.agents/skills/llm-council" ] && mv "$HOME/.agents/skills/llm-council" "/tmp/llm-council-backup-$(date +%s)"
+cp -R llm-council "$HOME/.agents/skills/"
 ```
 
-**2. Required sub-agent roles (run ONLY the block for your harness; `-i` prompts before overwriting older copies so stale versions do not silently linger):**
+**2. Required sub-agent roles (run ONLY the block for your app):**
 
 ```bash
 # OpenCode 2.x (check `opencode --version` is 2.x first)
@@ -95,7 +97,8 @@ cp -i commandcode-llm-council/commandcode-subagents/*.md "$HOME/.commandcode/age
 
 # Claude Code (including Claude Desktop Code tab)
 mkdir -p "$HOME/.claude/skills" "$HOME/.claude/agents"
-cp -R -i llm-council "$HOME/.claude/skills/"
+[ -d "$HOME/.claude/skills/llm-council" ] && mv "$HOME/.claude/skills/llm-council" "/tmp/claude-llm-council-backup-$(date +%s)"
+cp -R llm-council "$HOME/.claude/skills/"
 cp -i claude-llm-council/claude-subagents/*.md "$HOME/.claude/agents/"
 
 # Codex (CLI, IDE, local desktop)
@@ -105,6 +108,16 @@ cp -i codex-llm-council/codex-subagents/*.toml "$HOME/.codex/agents/"
 # Droid (Factory)
 mkdir -p "$HOME/.factory/droids"
 cp -i droid-llm-council/droid-subagents/*.md "$HOME/.factory/droids/"
+```
+
+**Windows PowerShell equivalent (untested on Windows):**
+
+```powershell
+Get-FileHash .\portable-llm-council-bundle.zip -Algorithm SHA256
+# Compare against SHA256SUMS, extract, then inside portable-llm-council\:
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills" | Out-Null
+Copy-Item -Recurse -Force .\llm-council "$env:USERPROFILE\.agents\skills\llm-council"
+# Then Copy-Item the matching *-subagents\* files into your app's agents folder.
 ```
 
 </details>
