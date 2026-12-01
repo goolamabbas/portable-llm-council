@@ -2,9 +2,9 @@
 
 Use Portable LLM Council when getting a decision wrong would cost you real time, money, or trust, and testing competing angles could change what you choose. You do not need to be a developer or run a large company. The same structure works for hiring, pricing, signing a major contract, picking a job offer, or deciding a product roadmap.
 
-A full run uses 11 separate worker calls (five advisors, five blind reviewers, one chair). Expect roughly 7 minutes on fast open-weight setups (OpenCode / DeepSeek v4.1 Flash) and roughly 20 to 28 minutes on deep-reasoning setups (Codex / GPT-6.2 Sol; Command Code / GLM-5.3), with heavy cached context (2M–3.8M total input tokens including coordinator turns — see the [Retainer verification record](../sample/retainer/verification.html) for exact telemetry and `$10` plan credit impact).
+A full run uses 11 separate worker calls (five advisors, five blind reviewers, one chair). Expect roughly 6 to 10 minutes on fast models (5.9 min / `$0.28` on Claude Code Haiku 5.5; 7.2 min on OpenCode DeepSeek v4.1 Flash; 9.6 min on Droid Gemini 4 Hydrogen) and roughly 20 to 30+ minutes on deep-reasoning setups (Codex GPT-6.2 Sol; Command Code GLM-5.3). See the [5-app Retainer verification record](../sample/retainer/verification.html) for exact timing, cached token totals, and `$10` plan credit impact.
 
-Skip the council if you need an answer in the next half hour, or if a two-minute single prompt followed by one "what did you miss?" follow-up would settle the choice. Also see our [ClearFold limits case study](../sample/) to understand why even two full councils can still miss a better option.
+Skip the council if you need an answer in the next half hour, or if a two-minute single prompt followed by one "what did you miss?" follow-up would settle the choice. In our [5-app Retainer comparison](../sample/retainer/), four of five strong single-prompt baselines already pointed in the right direction while blind review added sequencing, math, and contract checks — and agreement across five lenses never replaces checking real facts.
 
 ## Council, single chat, or small experiment?
 
