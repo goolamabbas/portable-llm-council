@@ -572,7 +572,7 @@ const retainerSummaryHtml = `
 <h2>What actually happened across all five apps</h2>
 <p>We ran that exact 3-sentence prompt three ways on every supported app (15 verbatim runs, <code>n = 1</code> per app, each using one model wearing five advisor lenses) so you can see where extra effort pays off and where a quick follow-up is enough:</p>
 <ul>
-  <li><strong>1 prompt (43–81 s):</strong> Three of five apps told the consultant to send a $5,500 price counter before even asking to read the draft contract.</li>
+  <li><strong>1 prompt (43–81 s):</strong> Three of five apps put a $5,500 price counter in their very first reply, before seeing the contract.</li>
   <li><strong>2-turn pushback (1.4–3.2 min; $0.008–$0.022 on the two priced baselines):</strong> Asking the same chat to push back on its own advice fixed that draft-first mistake on almost every model and surfaced shorter trials, reduced hours, and IP traps.</li>
   <li><strong>Full blind council (6–16 min at fast/medium settings; $0.11–$0.80 across the three priced runs):</strong> Combining five lenses, a verified brief, and blind review caught advisor arithmetic slips on Claude Code and OpenCode, surfaced app-specific additions (for example, Claude Code’s council caught whether the offering client was already inside $3,800/month when both Claude baselines missed it; Codex’s council added explicit 11- and 9-payment floor benchmarks), reversed Command Code’s default verdict to $4,500 once risk gates pass, and produced one clear action plan.</li>
 </ul>
