@@ -1,4 +1,4 @@
-# portable-llm-council-version: 0.10.0
+# portable-llm-council-version: 0.10.1
 name = "council_advisor"
 description = "Analyze one decision through the council lens supplied by the coordinator."
 developer_instructions = """

@@ -38,8 +38,9 @@
       <section class="subhero">
         <p class="breadcrumb"><a href="../">← Back to overview</a></p>
         <div class="eyebrow">Get started · Release v{{SKILL_VERSION}}</div>
-        <h1>Set up in two minutes.<br>Bring a real decision.</h1>
-        <p class="lead">Runs inside five desktop and terminal AI agent apps that can launch separate worker sessions — not inside regular ChatGPT Web or Claude Chat. You do not need to write code; if any of the three role files is missing, your assistant stops and tells you what to install.</p>
+        <h1>Set up in two minutes<br>once you have a supported app.</h1>
+        <p class="lead">Runs inside five desktop and terminal AI agent apps that can launch separate worker sessions — not inside regular ChatGPT Web or Claude Chat. No coding required. Tested on macOS; Linux follows the same paths; Windows is untested.</p>
+        <p class="caption">Release <code>v{{SKILL_VERSION}}</code> updates reference notes and tightens <code>install.md</code>; the council instructions are unchanged from <code>v0.10.0</code>, which ran all 15 published Retainer tests.</p>
       </section>
 
       <section class="step" id="requirements">
@@ -48,23 +49,29 @@
         <div class="two">
           <article class="card">
             <span class="pill">Supported · 5 apps</span>
-            <h3>Five AI agent apps (no coding required)</h3>
-            <p><strong>OpenCode 2.x</strong>, <strong>Command Code</strong>, <strong>Claude Code</strong> (including Claude Desktop’s Code tab), <strong>Codex</strong> (CLI, IDE, local desktop), and <strong>Droid</strong> started as developer tools, which gives them a superpower ordinary chat windows lack: launching fresh, independent worker sessions on your computer. You only type plain English.</p>
-            <p><strong>New to these apps?</strong> For the fastest, lowest-cost pay-as-you-go run, <strong>Claude Code</strong> (Haiku 5.5) finished a full council in <strong>5.9 min ($0.28)</strong>. For a predictable <strong>$10/month</strong> open-weight plan, try <strong>Command Code GOAT</strong> (Step 5, 11.7 min, about $0.80) or <strong>OpenCode 2.x</strong> (DeepSeek v4.1 Flash, 13.4 min) — <a href="../sample/retainer/">compare all five runs →</a>.</p>
+            <h3>Pick an app you use — or start with one below</h3>
+            <p>These apps started as developer tools, which is why they can launch separate worker sessions on your computer — you only type plain English:</p>
+            <ul>
+              <li><a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer"><strong>Claude Code</strong> (incl. Desktop Code tab) <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a> — easiest visual start if you already use Claude (5.9 min, $0.28 on Haiku 5.5)</li>
+              <li><a href="https://opencode.ai/v2/docs" target="_blank" rel="noopener noreferrer"><strong>OpenCode 2.x</strong> <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a> — lowest measured pay-as-you-go run (13.4 min, $0.11 via Isoquant DeepSeek v4.1 Flash)</li>
+              <li><a href="https://commandcode.ai/docs/agents" target="_blank" rel="noopener noreferrer"><strong>Command Code</strong> <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a> — predictable $10/month plan (11.7 min, about $0.80 drawn from $20/month in Step 5 credits)</li>
+              <li><a href="https://developers.openai.com/codex/app" target="_blank" rel="noopener noreferrer"><strong>Codex</strong> (CLI, IDE, local desktop) <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a> &amp; <a href="https://docs.factory.ai/harness/subagents" target="_blank" rel="noopener noreferrer"><strong>Droid</strong> <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a> — both verified on subscription runs (9.6–16.3 min, unpriced)</li>
+            </ul>
+            <p class="caption"><a href="../sample/retainer/">Compare all five published runs →</a></p>
           </article>
 
           <article class="card">
             <span class="pill">Not supported / paused</span>
             <h3>Single-chat apps &amp; paused apps</h3>
-            <p><strong>Claude Web</strong>, <strong>Claude Desktop Chat</strong>, <strong>Cowork</strong>, and <strong>ChatGPT Web/Work</strong> cannot load local sub-agent role files, so this skill stops cleanly instead of faking blind review.</p>
+            <p><strong>Claude Web</strong>, <strong>Claude Desktop Chat</strong>, <strong>Cowork</strong>, and <strong>ChatGPT Web/Work</strong> cannot load local role files, so this skill cannot run there. (You can still paste our <a href="../when-to-use/#try-a-2-minute-pushback-first">2-minute pushback prompt →</a> in any chat.)</p>
             <p><strong>Paused:</strong> <strong>Cursor</strong> (renamed to <strong>Grok Build</strong> on Nov 30, 2026) and the Grok Build Terminal UI are paused while Grok Build 2.0’s sub-agent schema settles.</p>
           </article>
         </div>
 
         <details class="card-drawer" id="isolation-table" style="margin-top:20px">
           <summary>Compare per-app isolation limits &amp; published run versions (5 apps)</summary>
-          <p>No sub-agent config is an OS sandbox, and apps differ in which tools, ambient instructions, or MCP servers remain available to workers. All three role files (<code>council-advisor</code>, <code>council-reviewer</code>, <code>council-chair</code>, or <code>council_*</code> in Codex) are required so workers never silently fall back to an unrestricted generic agent.</p>
-          <div class="table-scroll" role="region" aria-label="Observed and documented isolation by app" tabindex="0">
+          <p>Sub-agent isolation is app-level, not an OS sandbox. Our published <code>0</code> worker tool calls were observed in empty folders with permission prompts bypassed; in active workspaces, ambient instructions or inherited MCP servers still vary by app (for example, Codex workers inherit your parent <code>mcp_servers</code>). All three role files (<code>council-advisor</code>, <code>council-reviewer</code>, <code>council-chair</code>, or <code>council_*</code> in Codex) are required so workers never silently fall back to an unrestricted generic agent.</p>
+          <div class="table-scroll stack-mobile" role="region" aria-label="Observed and documented isolation by app" tabindex="0">
             <table>
               <thead>
                 <tr>
@@ -75,29 +82,29 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Claude Code</strong> <a href="../skill/claude-code.html">notes →</a></td>
-                  <td><strong>No tools</strong> (<code>tools: []</code>, <code>omitClaudeMd: true</code>; 0 worker tool calls on <code>2.1.333</code>); managed policy, environment details &amp; git-status snapshot still load</td>
-                  <td>Published, <strong>v0.10.0 Lite</strong> (Haiku 5.5, 5.9 min, $0.28; <a href="../sample/retainer/">Retainer →</a>)</td>
+                  <td data-label="App"><strong>Claude Code</strong> <a href="../skill/claude-code.html">notes →</a></td>
+                  <td data-label="Isolation"><strong>No tools</strong> (<code>tools: []</code>, <code>omitClaudeMd: true</code>; 0 worker tool calls on <code>2.1.333</code>); managed policy, environment details &amp; git-status snapshot still load</td>
+                  <td data-label="Published run"><strong>v0.10.0 Lite</strong> (Haiku 5.5, 5.9 min, $0.28; 13 sessions w/ early abort repair; <a href="../sample/retainer/">Retainer →</a>)</td>
                 </tr>
                 <tr>
-                  <td><strong>Droid</strong> <a href="../skill/factory-droid.html">notes →</a></td>
-                  <td><strong>Minimal tools</strong> (<code>tools: []</code> observed, undocumented in Factory docs; <code>mcpServers: []</code>; 0 worker tool calls on <code>1.24.0</code>); <code>TodoWrite</code>, <code>Skill</code> &amp; <code>AGENTS.md</code> still load</td>
-                  <td>Published, <strong>v0.10.0 Lite</strong> (Gemini 4 Hydrogen, 9.6 min, 0 deviations; <a href="../sample/retainer/">Retainer →</a>)</td>
+                  <td data-label="App"><strong>Droid</strong> <a href="../skill/factory-droid.html">notes →</a></td>
+                  <td data-label="Isolation"><strong>Minimal tools</strong> (<code>tools: []</code> observed, undocumented in Factory docs; <code>mcpServers: []</code>; 0 worker tool calls on <code>1.24.0</code>); <code>TodoWrite</code>, <code>Skill</code> &amp; <code>AGENTS.md</code> still load</td>
+                  <td data-label="Published run"><strong>v0.10.0 Lite</strong> (Gemini 4 Hydrogen med, 9.6 min, unpriced; 0 deviations; <a href="../sample/retainer/">Retainer →</a>)</td>
                 </tr>
                 <tr>
-                  <td><strong>OpenCode 2.x</strong> <a href="../skill/opencode.html">notes →</a></td>
-                  <td><strong>Deny-all permissions</strong> (0 worker tool calls on v2.4.3); project/ambient instructions still load</td>
-                  <td>Published, <strong>v0.10.0 Lite</strong> (DeepSeek v4.1 Flash, 13.4 min, 0 deviations; <a href="../sample/retainer/">Retainer →</a>)</td>
+                  <td data-label="App"><strong>OpenCode 2.x</strong> <a href="../skill/opencode.html">notes →</a></td>
+                  <td data-label="Isolation"><strong>Deny-all permissions</strong> (0 worker tool calls on v2.4.3); project/ambient instructions still load</td>
+                  <td data-label="Published run"><strong>v0.10.0 Lite</strong> (DeepSeek v4.1 Flash via Isoquant, 13.4 min, $0.11 pay-as-you-go; 0 structural deviations; <a href="../sample/retainer/">Retainer →</a>)</td>
                 </tr>
                 <tr>
-                  <td><strong>Codex</strong> <a href="../skill/codex.html">notes →</a></td>
-                  <td><strong>Shell/apps/plugins/memory/skills off</strong> (0 worker tool calls on <code>codex-cli 0.172.0</code>); ambient instructions &amp; parent <code>mcp_servers</code> still inherit</td>
-                  <td>Published, <strong>v0.10.0 Lite</strong> (GPT-6.2 Sol med, 16.3 min, clean self-repair; <a href="../sample/retainer/">Retainer →</a>)</td>
+                  <td data-label="App"><strong>Codex</strong> <a href="../skill/codex.html">notes →</a></td>
+                  <td data-label="Isolation"><strong>Shell/apps/plugins/memory/skills off</strong> (0 worker tool calls on <code>codex-cli 0.172.0</code>); ambient instructions &amp; parent <code>mcp_servers</code> still inherit</td>
+                  <td data-label="Published run"><strong>v0.10.0 Lite</strong> (GPT-6.2 Sol med, 16.3 min, unpriced; 15 sessions w/ clean self-repair; <a href="../sample/retainer/">Retainer →</a>)</td>
                 </tr>
                 <tr>
-                  <td><strong>Command Code</strong> <a href="../skill/commandcode.html">notes →</a></td>
-                  <td><strong>No tools</strong> (<code>tools</code> omitted = none; 0 worker tool calls on <code>cmd 1.93.6</code>); no mechanical parent-history proof exposed</td>
-                  <td>Published, <strong>v0.10.0 Lite</strong> (Step 5, $10 GOAT, 11.7 min, ~$0.80; <a href="../sample/retainer/">Retainer →</a>)</td>
+                  <td data-label="App"><strong>Command Code</strong> <a href="../skill/commandcode.html">notes →</a></td>
+                  <td data-label="Isolation"><strong>No tools</strong> (<code>tools</code> omitted = none; 0 worker tool calls on <code>cmd 1.93.6</code>); no mechanical parent-history proof exposed</td>
+                  <td data-label="Published run"><strong>v0.10.0 Lite</strong> (Step 5, 11.7 min, about $0.80 of $20/mo plan credits; <a href="../sample/retainer/">Retainer →</a>)</td>
                 </tr>
               </tbody>
             </table>
@@ -114,10 +121,16 @@
             <button type="button" class="copy" data-copy="install">Copy install prompt</button>
             <span class="copy-status" role="status" aria-live="polite"></span>
           </div>
-          <pre id="install">{{INSTALL_PROMPT}}</pre>
+          <pre id="install">{{INSTALL_PROMPT}} Expected bundle SHA-256: {{BUNDLE_SHA256}}.</pre>
         </div>
-        <p><strong>Review before approving:</strong> this prompt asks your assistant to fetch and follow <code>install.md</code> from tag <code>v{{SKILL_VERSION}}</code>; inspect the file paths and changes your assistant proposes before approving them. Say <em>“for this project only”</em> instead of <em>“for all my projects”</em> to limit install to one folder. Tested on macOS; Linux follows the same POSIX paths; Windows is untested.</p>
-        <p class="caption">Downloads <a href="https://github.com/goolamabbas/portable-llm-council/releases/download/v{{SKILL_VERSION}}/portable-llm-council-bundle.zip">portable-llm-council-bundle.zip ↓</a> and verifies against <a href="https://github.com/goolamabbas/portable-llm-council/releases/download/v{{SKILL_VERSION}}/SHA256SUMS">SHA256SUMS ↓</a>.<br>Expected bundle SHA-256 (<code>v{{SKILL_VERSION}}</code>): <code>{{BUNDLE_SHA256}}</code></p>
+        <p><strong>What this installs:</strong> Plain-text Markdown and TOML instruction files only (no scripts or executables). When your assistant asks permission to save files, check that it is only writing inside your app’s skills/agents folder (say <em>“for this project only”</em> instead of <em>“for all my projects”</em> to limit install to one folder).</p>
+
+        <details class="card-drawer">
+          <summary>Download links, checksum &amp; security note (v{{SKILL_VERSION}})</summary>
+          <p>Downloads <a href="https://github.com/goolamabbas/portable-llm-council/releases/download/v{{SKILL_VERSION}}/portable-llm-council-bundle.zip">portable-llm-council-bundle.zip ↓</a> and verifies against <a href="https://github.com/goolamabbas/portable-llm-council/releases/download/v{{SKILL_VERSION}}/SHA256SUMS">SHA256SUMS ↓</a>.</p>
+          <p>Expected bundle SHA-256 (<code>v{{SKILL_VERSION}}</code>): <code>{{BUNDLE_SHA256}}</code></p>
+          <p class="caption">Honest security note: because the zip archive, <code>SHA256SUMS</code>, and this page live in the same GitHub repository, the SHA-256 check verifies download integrity rather than guarding against a compromised repository. Every file inside the zip is plain text that you can inspect directly before approving.</p>
+        </details>
 
         <details class="card-drawer">
           <summary>App notes &amp; discovery paths (5 apps)</summary>
@@ -263,8 +276,9 @@ and give me one concrete first step. Distinguish facts from assumptions.</pre>
       <section class="step" id="check-result">
         <div class="eyebrow">Step 5 · Review your output</div>
         <h2>Read the report, audit the transcript</h2>
-        <p>Your coordinator checks decision-critical math and saves two files in your current folder: an interactive <strong>HTML report</strong> to scan in your browser and a complete <strong>Markdown transcript</strong> containing every advisor answer, blind review, revealed mapping, and chair verdict.</p>
-        <p class="caption">Allow roughly 6 to 16 minutes across the five supported apps (<a href="../sample/retainer/verification.html">see exact timing, 2-turn control &amp; cost across all 5 apps →</a>). If any round cannot finish or roles are missing, the skill stops rather than silently downgrading.</p>
+        <p>Your assistant checks decision-critical math and saves two files in the folder where you ran the chat: an interactive <strong>HTML report</strong> and a complete <strong>Markdown transcript</strong> containing every advisor answer, blind review, revealed mapping, and chair verdict.</p>
+        <p><strong>How to open the report:</strong> Your assistant prints the exact file paths when it finishes. Double-click the <code>.html</code> file in Finder/Explorer to read it in your browser, or simply reply <em>“Open the HTML report in my browser.”</em></p>
+        <p class="caption">Allow roughly 6 to 16 minutes at fast or medium settings, or 20+ minutes on high-reasoning models (<a href="../sample/retainer/verification.html">see exact timing, 2-turn control &amp; cost across all 5 apps →</a>). If any round cannot finish or roles are missing, the skill stops rather than silently downgrading.</p>
         <div class="actions">
           <a class="button secondary" href="../sample/retainer/">See the 5-app worked example →</a>
           <a class="button secondary" href="../when-to-use/">When to use a council →</a>

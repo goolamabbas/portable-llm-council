@@ -37,64 +37,59 @@
     <div class="wrap">
       <section class="hero hero-grid">
         <div>
-          <div class="eyebrow">Five AI advisors · Blind peer review · One recommendation</div>
+          <div class="eyebrow">One model, five lenses · Blind peer review · One verdict</div>
           <h1>Ask five AI advisors instead of one, and make them check each other blind.</h1>
-          <p class="lead">One AI chat tends to accept your framing and blend tradeoffs into one smooth voice. Portable LLM Council sends your decision to five separate advisors, puts all five answers through five blind peer reviews, and has an anonymized chair weigh the debate before your coordinator checks key math and saves the report.</p>
+          <p class="lead">One AI chat tends to accept your framing and smooth over hard tradeoffs. Portable LLM Council runs your decision through one AI model playing five separate advisor lenses in fresh sessions, puts all five answers through five blind peer reviews, and delivers a one-page verdict with checked math and a concrete first step.</p>
           <div class="actions">
             <a class="button" href="get-started/">Get started →</a>
             <a class="button secondary" href="#example">See the 5-app test ↓</a>
           </div>
-          <p style="margin-top:16px"><strong>Where it runs:</strong> Inside five AI agent apps (<strong>OpenCode 2.x</strong>, <strong>Command Code</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, and <strong>Droid</strong>). Built originally for developers, they are general-purpose AI workspaces that can launch fresh, independent worker sessions — something <strong>ChatGPT Web</strong> and <strong>Claude Chat</strong> cannot do. No coding required; if any required role file is missing, your assistant stops and tells you what to install.</p>
-          <p class="caption">Uses one shared <a href="https://agentskills.io/" target="_blank" rel="noopener noreferrer">Agent Skill <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a> plus three role files per app (<a href="get-started/#requirements">isolation &amp; requirements →</a>).</p>
+          <p style="margin-top:16px"><strong>Where it runs:</strong> Inside five desktop and terminal AI agent apps (<strong>OpenCode 2.x</strong>, <strong>Command Code</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, and <strong>Droid</strong>). Built originally for developers, they are general-purpose AI workspaces that can launch fresh worker sessions — something <strong>ChatGPT Web</strong> and <strong>Claude Chat</strong> cannot do. No coding required.</p>
+          <p class="caption">Installs plain-text instructions for your app (<a href="get-started/#requirements">requirements &amp; isolation limits →</a>). If a required role file is missing, your assistant stops and tells you what to install.</p>
         </div>
 
-        <aside class="compare-card" aria-label="Why use a portable council">
-          <div class="eyebrow">Why portable? Three concrete payoffs</div>
-          <ul class="compare-list">
-            <li>
-              <strong>Escape $200/month lock-in</strong>
-              <span>Runs on fast low-cost models (from $0.28 per council) and $10/month open-weight plans, not just flagship subscriptions.</span>
-            </li>
-            <li>
-              <strong>Compare how different AI models judge your decision</strong>
-              <span>Run the exact same blind-review method across Anthropic, Google, OpenAI, DeepSeek, or StepFun to see where independent models agree or split.</span>
-            </li>
-            <li class="highlight">
-              <strong>Use agent workspaces beyond coding</strong>
-              <span>Bring contracts, hiring, career offers, pricing, or major personal bets into a structured workflow regular chat windows cannot run.</span>
-            </li>
-          </ul>
+        <aside class="compare-card" aria-label="Sample council verdict preview">
+          <div class="eyebrow">What you get · Actual saved report</div>
+          <figure class="report-preview">
+            <a href="sample/retainer/commandcode-report.html">
+              <img src="./assets/report-preview.png" alt="Screenshot of a Portable LLM Council HTML report showing the $4,500 vs $5,500 retainer question, a clear verdict box, and verified hourly-rate decision math cards." width="960" height="758">
+            </a>
+            <figcaption>
+              <p class="caption">A self-contained HTML report (plus full Markdown transcript) showing the verdict, checked math, agreements, clashes, and blind spots. <a href="sample/retainer/commandcode-report.html">Open this full report →</a></p>
+            </figcaption>
+          </figure>
         </aside>
       </section>
 
       <section class="section" id="example">
         <div class="intro">
-          <div class="eyebrow">Worked example · Same 3-sentence prompt across 5 apps &amp; 5 model families</div>
+          <div class="eyebrow">Worked example · Same 3-sentence prompt across 5 apps</div>
           <h2>Single prompt vs. 2-turn pushback vs. 11-worker council.</h2>
-          <p class="lead">We ran the exact same messy 3-sentence consultant retainer question — take $4,500/month for 30 hours plus a fintech non-compete, or ask for $5,500? — three ways across all five supported apps (15 verbatim runs).</p>
+          <p class="lead">We ran the exact same messy 3-sentence retainer question — take $4,500/month for 30 hours plus a fintech non-compete, or ask for $5,500? — three ways on all five supported apps (15 verbatim runs, n = 1 per app).</p>
         </div>
 
         <div class="two" style="margin-top:24px">
           <div class="verdict">
             <div class="eyebrow">Honest result across 5 apps (15 runs)</div>
-            <h2>2-turn pushback gets most structural catches; blind review catches the harder math and legal traps.</h2>
+            <h2>2-turn pushback fixes the obvious mistake fast; a full council adds deeper stress-testing and one synthesized verdict.</h2>
             <ul>
-              <li><strong>1-turn prompt (43–81 s):</strong> Fast and often directionally right, but 3 of 5 apps opened with a price counter before reading the draft contract or missed whether the offering client was already part of current income.</li>
-              <li><strong>2-turn pushback (1.4–3.2 min, $0.02 on Haiku 5.5):</strong> Asking the same chat to push back on its own advice fixed that sequencing mistake on almost every model and surfaced shorter trials, reduced hours, and IP traps — enough for routine choices.</li>
-              <li><strong>11-worker blind council (6–16 min, $0.28–$0.80):</strong> Blind reviewers caught harder math and legal traps self-critique missed (how many paid months you need before early cancellation leaves you worse off, the risk that countering legally cancels the original offer, and unsupported advisor math), turned long caveat lists into one clear action plan, and reversed the default verdict outright on Command Code (Step 5).</li>
+              <li><strong>1-turn prompt (43–81 s):</strong> Fast and often directionally helpful, but 3 of 5 apps opened with a price counter before asking to read the draft contract.</li>
+              <li><strong>2-turn pushback (1.4–3.2 min; $0.008–$0.022 on the two priced baselines):</strong> Asking the same chat to push back on its own advice fixed that draft-first mistake on almost every model and surfaced shorter trials, reduced hours, and IP traps.</li>
+              <li><strong>Full blind council (6–16 min at fast/medium settings; $0.11–$0.80 across the three priced runs):</strong> Surfacing competing lenses, a checked brief, and blind review caught advisor arithmetic slips on Claude Code and OpenCode, reversed the default verdict on Command Code (using the Step 5 model), and returned one clear action plan.</li>
             </ul>
+            <p class="caption" style="margin-top:12px">Honest limits: n = 1 per app, author-graded, no objective ground truth; 2 of 5 runs needed coordinator self-repair; this single example cannot isolate blind review from lenses, brief checking, or higher token spend.</p>
             <div class="actions" style="margin-bottom:0">
               <a class="button" href="sample/retainer/">See the 5-app comparison →</a>
-              <a class="button secondary" href="sample/retainer/verification.html">Technical audit &amp; telemetry →</a>
+              <a class="button secondary" href="sample/retainer/verification.html">Full verification audit →</a>
             </div>
           </div>
 
           <div class="card">
-            <span class="pill">Honest limits</span>
-            <h3>When to skip the council</h3>
-            <p>Do not spend 10 minutes on a routine choice. If a decision is easy to reverse or a quick follow-up critique already settles your doubts, a single chat is faster and plenty.</p>
-            <p>Save the 11-worker council for hard-to-reverse bets where blind math checking, competing lenses, and one clear action plan beat a long list of caveats — and remember AI agreement never replaces checking real contracts or invoices.</p>
-            <p><a href="when-to-use/">Decide when a council is worth the wait →</a></p>
+            <span class="pill">Why portable?</span>
+            <h3>Three practical payoffs</h3>
+            <p><strong>Affordable to run:</strong> Measured runs cost <strong>$0.11</strong> pay-as-you-go on OpenCode (Isoquant DeepSeek v4.1 Flash), <strong>$0.28</strong> on Claude Code (Haiku 5.5), and about <strong>$0.80</strong> in credits on Command Code’s $10/month plan (Droid and Codex were unpriced subscription runs).</p>
+            <p><strong>Compare verdicts across models:</strong> Each run uses one model wearing five lenses, and portability lets you run the exact same method on different models across sessions to see where they agree or split.</p>
+            <p><strong>Built for everyday stakes:</strong> Bring contracts, hiring, career offers, pricing, or major business bets — not just software — into an isolated review.</p>
           </div>
         </div>
       </section>
@@ -102,25 +97,25 @@
       <section class="section" id="how-it-works">
         <div class="intro">
           <div class="eyebrow">The method</div>
-          <h2>Five advisors, five blind reviews, one chair.</h2>
-          <p class="lead">Every round has one job: open up the tradeoffs, test the arguments anonymously, then turn the debate into a concrete first step.</p>
+          <h2>One model, five advisor lenses, five blind reviews, one chair.</h2>
+          <p class="lead">Every round has one job: open up the tradeoffs in separate fresh sessions, test the arguments anonymously, then turn the debate into a concrete first step.</p>
         </div>
 
         <div class="three">
           <article class="card">
             <span class="pill">Round 1 · 5 workers</span>
             <h3>Explore the decision cold</h3>
-            <p>Five separate advisors receive the same neutral brief and zero peer replies. Each uses one lens and names the counterparty’s likely response plus the least reversible commitment.</p>
+            <p>Five separate advisor sessions receive the same checked brief and zero peer replies. Each wears one lens and names the other side’s likely response plus the least reversible commitment.</p>
           </article>
           <article class="card">
             <span class="pill">Round 2 · 5 fresh workers</span>
             <h3>Challenge anonymously</h3>
-            <p>Role labels are stripped, and answers are rotated and relabeled A–E in each reviewer’s reading order. Five fresh reviewers critique all five answers without seeing identities or peer reviews.</p>
+            <p>Lens labels are stripped, and answers are shuffled into different reading orders labeled A–E. Five fresh reviewers critique all five answers without seeing lens labels or peer reviews.</p>
           </article>
           <article class="card">
             <span class="pill">Round 3 · 1 anonymized chair</span>
             <h3>Weigh evidence, then verify</h3>
-            <p>A separate chair reads the anonymized answers and reviews before lens names are revealed. Your coordinator then checks key math, reveals the lens mapping, and saves an HTML report plus Markdown transcript.</p>
+            <p>A separate chair reads the anonymized answers and reviews before lens names are revealed. Your main session then checks key math, reveals which lens wrote each answer, and saves an HTML report plus Markdown transcript.</p>
           </article>
         </div>
 
@@ -170,9 +165,9 @@
 
       <section class="section" id="when-to-use">
         <div class="intro">
-          <div class="eyebrow">When to use it</div>
+          <div class="eyebrow">When to use it (and when to skip)</div>
           <h2>Worth the wait only when getting it wrong is costly.</h2>
-          <p class="lead">Skip it if you need an answer in the next half hour, or if a small real-world experiment will settle the question faster.</p>
+          <p class="lead">Skip it if you need an answer in the next few minutes, or if a small experiment or quick follow-up critique already settles your doubts.</p>
         </div>
 
         <div class="two">
@@ -190,7 +185,7 @@
                   <td>Ask one AI directly</td>
                 </tr>
                 <tr>
-                  <td>Pick between two easily reversible headlines or layouts</td>
+                  <td>Pick between two reversible headlines or layouts</td>
                   <td>Run a small test</td>
                 </tr>
                 <tr>
@@ -199,7 +194,7 @@
                 </tr>
                 <tr>
                   <td>Hire full-time vs. outsource vs. raise prices</td>
-                  <td><strong>Full council</strong> with budget and time limits</td>
+                  <td><strong>Full council</strong> with budget and limits</td>
                 </tr>
                 <tr>
                   <td>Run a paid pilot vs. build the full product first</td>
@@ -207,7 +202,7 @@
                 </tr>
                 <tr>
                   <td>Weigh a career pivot or competing job offer</td>
-                  <td><strong>Full council</strong> with your non-negotiables</td>
+                  <td><strong>Full council</strong> with non-negotiables</td>
                 </tr>
               </tbody>
             </table>
@@ -215,9 +210,9 @@
 
           <div class="card">
             <h3>Time, cost, and a 2-minute shortcut</h3>
-            <p>Expect <strong>6 to 16 minutes</strong> across the five supported apps, starting around <strong>$0.28</strong> on fast models (Claude Code Haiku 5.5) or about <strong>$0.80</strong> on a <strong>$10/month</strong> open-weight plan (Command Code Step 5).</p>
-            <p>Unsure whether your decision warrants a full council? Our decision guide includes a copyable 2-minute pushback prompt you can paste into any AI chat right now, plus a quick scope-check prompt.</p>
-            <p><a href="when-to-use/">See copyable prompts &amp; runtime guide →</a></p>
+            <p>Expect <strong>6 to 16 minutes</strong> at fast or medium settings (<strong>20+ minutes</strong> on high-reasoning models). Across the three priced runs, a full council cost <strong>$0.11</strong> (OpenCode / Isoquant), <strong>$0.28</strong> (Claude Code), and about <strong>$0.80</strong> in plan credits (Command Code). Remember that AI agreement never replaces checking real contracts or invoices.</p>
+            <p>Not sure your decision warrants a full council? Grab our exact tested <strong>2-minute pushback prompt</strong> to try in a single chat first, plus a quick scope-check prompt.</p>
+            <p><a href="when-to-use/">Get the 2-minute prompt &amp; decision guide →</a></p>
           </div>
         </div>
       </section>
@@ -230,11 +225,11 @@
         <div class="three">
           <article class="card">
             <h3>Skill</h3>
-            <p>A small folder (<code>SKILL.md</code>) that teaches your app the three-round council workflow when you ask for a council.</p>
+            <p>A plain-text instruction file (<code>SKILL.md</code>) that teaches your app the three-round council workflow whenever you ask for a council.</p>
           </article>
           <article class="card">
             <h3>Role files</h3>
-            <p>Three required files (advisor, reviewer, chair) formatted for your app to start fresh worker contexts and restrict tools as tightly as it supports.</p>
+            <p>Three small plain-text files (advisor, reviewer, chair) that tell your app to start fresh worker sessions and keep each worker focused on your brief without browsing your other files.</p>
           </article>
           <article class="card">
             <h3>Decision brief</h3>
@@ -245,9 +240,9 @@
 
       <section class="section">
         <div class="tagline">
-          <div class="eyebrow">Ready in two minutes</div>
+          <div class="eyebrow">Ready once you have a supported app</div>
           <h2>Bring your next hard decision to the council.</h2>
-          <p>Install the shared skill and three required role files in one prompt across any of the five supported apps.</p>
+          <p>Install the plain-text skill and three role files in one prompt across any of the five supported apps.</p>
           <div class="actions">
             <a class="button" href="get-started/">Get started →</a>
             <a class="button secondary" href="skill/">Read the skill &amp; roles →</a>
