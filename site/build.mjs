@@ -454,7 +454,7 @@ for (const filename of readdirSync(resolve(root, 'site/assets'))) {
   copyFileSync(resolve(root, 'site/assets', filename), resolve(output, 'assets', filename));
 }
 
-function decorateSavedReport(html, label, backHref = './', backLabel = 'Back to Retainer comparison') {
+function decorateSavedReport(html, label, backHref = './', backLabel = 'Back to Retainer comparison', transcriptHref = null) {
   const faviconTag = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23202f2a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e9efbb'/%3E%3C/svg%3E">`;
   const styleBlock = `${faviconTag}\n<style data-site-wrapper>
 .site-return-bar{background:#202f2a;color:#f7f5ee;font:600 14px/1.4 system-ui,-apple-system,sans-serif;padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
@@ -465,6 +465,9 @@ function decorateSavedReport(html, label, backHref = './', backLabel = 'Back to 
   let out = html.replace(/<\/head>/i, () => `${styleBlock}\n</head>`);
   out = out.replace(/<body([^>]*)>/i, (_, attrs) => `<body${attrs}>\n${bar}`);
   out = out.replace(/<table\b/gi, () => '<div class="site-table-wrap"><table').replace(/<\/table>/gi, () => '</table></div>');
+  if (transcriptHref) {
+    out = out.replace(/href=(["'])council-transcript-[^"']+\.md\1/gi, (_, q) => `href=${q}${transcriptHref}${q}`);
+  }
   let h1Seen = false;
   out = out.replace(/<h1(\b[^>]*)>([\s\S]*?)<\/h1>/gi, (m, attrs, inner) => {
     if (!h1Seen) {
@@ -476,166 +479,190 @@ function decorateSavedReport(html, label, backHref = './', backLabel = 'Back to 
   return out;
 }
 
-// Primary worked example: Solo Consultant Retainer (5x2 comparison across all 5 supported apps & 5 distinct model families)
+// Primary worked example: Solo Consultant Retainer (5-app x 3-tier comparison, all on v0.10.0 Lite)
 const retainerDir = 'examples/consultant-retainer/';
 const retainerVerification = read(retainerDir + 'verification.md');
 const retainerClaudeBaseline = read(retainerDir + 'claude-code/single-prompt-baseline.md');
+const retainerClaudeTwoTurn = read(retainerDir + 'claude-code/two-turn-critique.md');
 const retainerClaudeTranscript = read(retainerDir + 'claude-code/council-transcript-20261201T035942Z.md');
 const retainerClaudeReport = read(retainerDir + 'claude-code/council-report-20261201T035942Z.html');
-const retainerBaseline = read(retainerDir + 'single-prompt-baseline.md');
-const retainerTranscript = read(retainerDir + 'council-transcript-20261130T222829Z.md');
-const retainerReport = read(retainerDir + 'council-report-20261130T222829Z.html');
 const retainerDroidBaseline = read(retainerDir + 'droid/single-prompt-baseline.md');
+const retainerDroidTwoTurn = read(retainerDir + 'droid/two-turn-critique.md');
 const retainerDroidTranscript = read(retainerDir + 'droid/council-transcript-20261201T041447Z.md');
 const retainerDroidReport = read(retainerDir + 'droid/council-report-20261201T041447Z.html');
-const retainerCodexBaseline = read(retainerDir + 'codex/single-prompt-baseline.md');
-const retainerCodexTranscript = read(retainerDir + 'codex/council-transcript-20261130T234504Z.md');
-const retainerCodexReport = read(retainerDir + 'codex/council-report-20261130T234504Z.html');
 const retainerCcBaseline = read(retainerDir + 'commandcode/single-prompt-baseline.md');
-const retainerCcTranscript = read(retainerDir + 'commandcode/council-transcript-20261201T022146Z.md');
-const retainerCcReport = read(retainerDir + 'commandcode/council-report-20261201T022146Z.html');
+const retainerCcTwoTurn = read(retainerDir + 'commandcode/two-turn-critique.md');
+const retainerCcTranscript = read(retainerDir + 'commandcode/council-transcript-20261201T054918Z.md');
+const retainerCcReport = read(retainerDir + 'commandcode/council-report-20261201T054918Z.html');
+const retainerBaseline = read(retainerDir + 'opencode/single-prompt-baseline.md');
+const retainerTwoTurn = read(retainerDir + 'opencode/two-turn-critique.md');
+const retainerTranscript = read(retainerDir + 'opencode/council-transcript-20261201T052319Z.md');
+const retainerReport = read(retainerDir + 'opencode/council-report-20261201T052319Z.html');
+const retainerCodexBaseline = read(retainerDir + 'codex/single-prompt-baseline.md');
+const retainerCodexTwoTurn = read(retainerDir + 'codex/two-turn-critique.md');
+const retainerCodexTranscript = read(retainerDir + 'codex/council-transcript-20261201T050755Z.md');
+const retainerCodexReport = read(retainerDir + 'codex/council-report-20261201T050755Z.html');
 
 const retainerSummaryHtml = `
 <h2>The raw 3-sentence question</h2>
 <blockquote>My biggest client just offered me $4,500/month for a 12-month retainer, which would cover all my living expenses, but they want 30 hours a week and a non-compete in fintech. Right now I make about $3,800/month across four smaller clients working about 35 hours, though it’s bumpy. Should I take the retainer or ask for $5,500/month?</blockquote>
 
-<h2>Bottom line across all five apps</h2>
-<p><strong>In one of five runs (Command Code), the council reversed the single-prompt advice; in the other four (Claude Code, OpenCode, Droid, and Codex), strong single-prompt baselines already pointed in the right direction while blind review added concrete sequencing, reduced-hours, baseline-inclusion, and math checks.</strong> Councils ran from <strong>5.9 minutes</strong> ($0.28 on Claude Code Haiku 5.5) to <strong>20.8+ minutes</strong> on heavyweight reasoning setups.</p>
+<h2>Bottom line across all five apps (v0.10.0)</h2>
+<p>Every app ran the exact same prompt across three tiers: a <strong>1-turn prompt</strong> (43–81 s), a <strong>2-turn self-critique</strong> (1.4–3.2 min), and an <strong>11-worker v0.10.0 blind council</strong> (5.9–16.3 min, all five unqualified <code>Complete</code> with zero brief math errors and zero worker tool calls).</p>
 
-<div class="table-scroll" role="region" aria-label="Five-app comparison of single prompt versus council" tabindex="0">
+<div class="table-scroll" role="region" aria-label="Five-app three-tier comparison" tabindex="0">
   <table>
     <thead>
       <tr>
         <th>App &amp; model</th>
-        <th>Single-prompt verdict</th>
-        <th>Council verdict</th>
-        <th>What actually changed</th>
-        <th>Time</th>
+        <th>Time (1-turn / 2-turn / council)</th>
+        <th>Verdict shift vs. 1-turn</th>
+        <th>Top catch beyond 2-turn self-critique</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Claude Code 2.1.333</strong><br>Anthropic · Haiku 5.5 (v0.10.0 Lite)</td>
-        <td>Get draft first; counter $5,500 (floor $5,000) bundled with narrower non-compete &amp; terms</td>
-        <td>Get draft + pull 12-month invoices first; counter $5,500 bundled with narrower non-compete &amp; terms</td>
-        <td>Same core direction. Added baseline-inclusion flip check (potential pay cut if offeror sits outside $3,800), existing fintech client conflict check, and 25h-for-$4,500 trade. All 5 reviewers caught Contrarian’s $1,700 vs. $1,000 error.</td>
-        <td>48 s vs. 5.9 min ($0.28)</td>
+        <td><strong>Claude Code</strong><br>Anthropic · Haiku 5.5</td>
+        <td>48 s / 1.4 min / <strong>5.9 min</strong> ($0.28)</td>
+        <td>Same package; added invoice check to Step 1</td>
+        <td>Biggest-client baseline-inclusion flip check + 25h trade + caught $1,700 math slip</td>
       </tr>
       <tr>
-        <td><strong>OpenCode 2.4.3</strong><br>DeepSeek v4.1 Flash (open-weight)</td>
-        <td>Get draft first; counter around $5,000 bundled with terms</td>
-        <td>Get draft first; counter around $5,000–$5,500 bundled with terms</td>
-        <td>Same core direction. Blind reviewers flagged that the offeror may already sit inside the $3,800 base, noticed advisors skipped a 60–90 day trial option, and flagged existing-client exit terms.</td>
-        <td>55 s vs. 7.2 min</td>
+        <td><strong>Droid</strong><br>Google · Gemini 4 Hydrogen (med)</td>
+        <td>43 s / 1.6 min / <strong>9.6 min</strong></td>
+        <td>Reversed Step 1 (draft before numbers)</td>
+        <td>Misclassification leverage, upfront billing check &amp; 40h drift ($25.96/hr); 0 deviations</td>
       </tr>
       <tr>
-        <td><strong>Droid 1.24.0</strong><br>Google · Gemini 4 Hydrogen (med · v0.10.0 Lite)</td>
-        <td>Reply #1 pitches two options ($5,500 w/ non-compete vs. $4,500 narrowed) + asks for draft</td>
-        <td>Hold back numbers until written draft is reviewed; then send two-option counter or 20–25h option</td>
-        <td>Reversed Step 1 sequence (draft before numbers). All 5 blind reviewers surfaced a 20–25h counter to keep 1–2 clients; added misclassification leverage, upfront-billing check, and 40h drift math ($25.96/hr). Zero coordinator deviations.</td>
-        <td>43 s vs. 9.6 min</td>
+        <td><strong>Command Code</strong><br>StepFun · Step 5 ($10 GOAT)</td>
+        <td>75 s / 3.2 min / <strong>11.7 min</strong> (~$0.80)</td>
+        <td><strong>Reversed default &amp; Step 1</strong> ($4,500 default once gates pass)</td>
+        <td>41.2% counter break-even, counter-termination legal risk &amp; 45h inversion ($23.08/hr)</td>
       </tr>
       <tr>
-        <td><strong>Codex 0.172.0</strong><br>OpenAI · GPT-6.2 Sol (high reasoning)</td>
-        <td>Counter at $5,500 (30h), or $4,500 for 25h; draft opens with $5,500</td>
-        <td>Ask if $4,500 stays open first; counter $5,500 (30h) or $4,500 (24–25h)</td>
-        <td>Same packages, safer order. Added break-even rate on freed hours ($38–$46/hr to close $1,000/mo), 10-month termination cliff ($45,000 vs. $45,600), and renewal date.</td>
-        <td>1.8 min vs. 20.8 min</td>
+        <td><strong>OpenCode 2.x</strong><br>DeepSeek v4.1 Flash</td>
+        <td>76 s / 2.3 min / <strong>13.4 min</strong></td>
+        <td>Same direction; added availability check to Step 1</td>
+        <td>$4k–$4.4k deficit vs. $3.8k avg, billing vs. 22–25h delivery &amp; 37.7% break-even; 0 deviations</td>
       </tr>
       <tr>
-        <td><strong>Command Code 1.93.6</strong><br>Z.ai · GLM-5.3 ($10 GOAT · v0.10.0 Lite)<br><span class="pill pill-warn">Self-qualified: baseline framing</span></td>
-        <td>Open immediately with $5,500 counter; if terms refused, take $4,500 anyway</td>
-        <td>Pull invoices + draft first; send two-path counter ($5,500 as-is OR $4,500 with narrowed non-compete, cap &amp; carve-out)</td>
-        <td>Reversed two baseline calls (consistent across both v0.8.0 and v0.10.0 runs). Added scope-creep inversion math (45h = $23.08/hr), 6-month checkpoint, and renewal hold-up check. Lite record cut pre-resume input tokens 31%.</td>
-        <td>1.9 min vs. 8.9 min (Rounds 1–2) + chair</td>
+        <td><strong>Codex</strong><br>OpenAI · GPT-6.2 Sol (med)</td>
+        <td>81 s / 2.8 min / <strong>16.3 min</strong></td>
+        <td>Reversed Step 1 (draft &amp; deadline before price)</td>
+        <td>11/9-payment floor benchmark (4/5 reviewers) &amp; $46.15/hr carve-out break-even</td>
       </tr>
     </tbody>
   </table>
 </div>
 
+<div class="callout" style="margin-top:20px">
+  <h3>Why 2-turn pushback is often enough</h3>
+  <p>Asking the same chat <em>“push back on your own advice”</em> caught roughly <strong>70% to 80% of the structural gaps</strong> (draft-first sequencing, reduced-hours options, shorter trials, IP clauses) in 1.4 to 3.2 minutes. Save the 6 to 16 minute council for hard-to-reverse choices where you want blind math stress-testing and one scored verdict instead of a 20-bullet caveat list.</p>
+</div>
+
 <h2>Inspect each app’s verbatim files</h2>
-<p>Every card links to that app’s raw HTML council report (preserved in its original model-generated styling), full Markdown transcript, and single-prompt baseline.</p>
+<p>Open any app’s interactive council HTML report, download the full transcript, or expand its 1-turn and 2-turn controls below.</p>
 
 <div class="run-grid">
   <article class="card">
-    <span class="pill">Claude Code 2.1.333 · Haiku 5.5 · v0.10.0 Lite · 5.9 min</span>
-    <h3>Fastest &amp; cheapest full council (48 s baseline vs. 5.9 min, $0.28)</h3>
-    <p>Unqualified <code>Complete</code> run on Anthropic’s fast tier. Kept the strong baseline’s contract-first package while adding the baseline-inclusion invoice check, existing-fintech-client conflict check, and 25h-for-$4,500 trade; all five blind reviewers unanimously caught Contrarian’s $1,700 vs. $1,000 slip.</p>
+    <span class="pill">Claude Code 2.1.333 · Haiku 5.5 · 5.9 min · $0.28</span>
+    <h3>Fastest &amp; cheapest full council</h3>
+    <p>Unqualified <code>Complete</code> run on Anthropic’s fast tier. Blind review caught the biggest-client baseline-inclusion flip check (missed by both 1-turn and 2-turn) and unanimously caught Contrarian’s $1,700 math slip.</p>
     <div class="run-card-actions">
-      <a href="claude-report.html">Open HTML report →</a>
-      <a href="claude-transcript.md" download>Download transcript ↓</a>
-      <a href="claude-baseline.md" download>Download baseline ↓</a>
+      <a href="claude-report.html">HTML report →</a>
+      <a href="claude-transcript.md" download>Transcript ↓</a>
+      <a href="claude-baseline.md" download>1-turn ↓</a>
+      <a href="claude-two-turn.md" download>2-turn ↓</a>
     </div>
-    <details id="claude-baseline-full">
-      <summary>Read verbatim Claude Code single-prompt baseline (48.4 s)</summary>
-      <div class="rendered-md">${renderMarkdown(retainerClaudeBaseline, { idPrefix: 'cl-baseline', minHeadingLevel: 4 })}</div>
+    <details id="claude-controls">
+      <summary>Read 1-turn baseline (48 s) &amp; 2-turn critique (1.4 min)</summary>
+      <h4>1-turn baseline (48.4 s · $0.011)</h4>
+      <div class="rendered-md">${renderMarkdown(retainerClaudeBaseline, { idPrefix: 'cl-baseline', minHeadingLevel: 5 })}</div>
+      <h4>2-turn self-critique (+38.2 s · $0.022 total)</h4>
+      <div class="rendered-md">${renderMarkdown(retainerClaudeTwoTurn, { idPrefix: 'cl-twoturn', minHeadingLevel: 5 })}</div>
     </details>
   </article>
 
   <article class="card">
-    <span class="pill">OpenCode 2.4.3 · DeepSeek v4.1 Flash · 7.2 min</span>
-    <h3>Fast open-weight council (55 s baseline vs. 7.2 min council)</h3>
-    <p>Both replies led with contract structure before price. Blind review added the client-ledger check (whether the offeror is part of the $3,800), surfaced the skipped 60–90 day trial option, and checked existing client exit covenants.</p>
+    <span class="pill">Droid 1.24.0 · Gemini 4 Hydrogen (med) · 9.6 min</span>
+    <h3>Zero-deviation textbook v0.10.0 run</h3>
+    <p>11 of 11 workers finished on attempt 1 with zero deviations and zero tool calls. Reversed Step 1 (draft before numbers), added misclassification leverage and upfront billing checks, and rejected Expansionist’s $75+/hr claim.</p>
     <div class="run-card-actions">
-      <a href="report.html">Open HTML report →</a>
-      <a href="transcript.md" download>Download transcript ↓</a>
-      <a href="single-prompt-baseline.md" download>Download baseline ↓</a>
+      <a href="droid-report.html">HTML report →</a>
+      <a href="droid-transcript.md" download>Transcript ↓</a>
+      <a href="droid-baseline.md" download>1-turn ↓</a>
+      <a href="droid-two-turn.md" download>2-turn ↓</a>
     </div>
-    <details id="opencode-baseline-full">
-      <summary>Read verbatim OpenCode single-prompt baseline (55.2 s)</summary>
-      <div class="rendered-md">${renderMarkdown(retainerBaseline, { idPrefix: 'oc-baseline', minHeadingLevel: 4 })}</div>
+    <details id="droid-controls">
+      <summary>Read 1-turn baseline (43 s) &amp; 2-turn critique (1.6 min)</summary>
+      <h4>1-turn baseline (42.5 s)</h4>
+      <div class="rendered-md">${renderMarkdown(retainerDroidBaseline, { idPrefix: 'dr-baseline', minHeadingLevel: 5 })}</div>
+      <h4>2-turn self-critique (+51.4 s)</h4>
+      <div class="rendered-md">${renderMarkdown(retainerDroidTwoTurn, { idPrefix: 'dr-twoturn', minHeadingLevel: 5 })}</div>
     </details>
   </article>
 
   <article class="card">
-    <span class="pill">Droid 1.24.0 · Gemini 4 Hydrogen (medium) · v0.10.0 Lite · 9.6 min</span>
-    <h3>Textbook zero-deviation v0.10.0 run (43 s baseline vs. 9.6 min)</h3>
-    <p>11 of 11 workers completed on attempt 1 with zero coordinator deviations and zero worker tool calls. Reversed the baseline’s opening move (draft before naming numbers), unanimously surfaced a 20–25h diversification counter, added misclassification leverage and upfront-billing checks, and rejected Expansionist’s unsupported $75+/hr claim.</p>
+    <span class="pill">Command Code 1.93.6 · Step 5 ($10 GOAT) · 11.7 min · ~$0.80</span>
+    <h3>Reversed the default verdict &amp; Step 1</h3>
+    <p>11 of 11 attempt 1 at 95.7% cache hits. Flipped both the 1-turn and 2-turn recommendation to diligence-first with $4,500 as default once gates pass, backed by 41.2% counter break-even math and offer-termination risk.</p>
     <div class="run-card-actions">
-      <a href="droid-report.html">Open HTML report →</a>
-      <a href="droid-transcript.md" download>Download transcript ↓</a>
-      <a href="droid-baseline.md" download>Download baseline ↓</a>
+      <a href="commandcode-report.html">HTML report →</a>
+      <a href="commandcode-transcript.md" download>Transcript ↓</a>
+      <a href="commandcode-baseline.md" download>1-turn ↓</a>
+      <a href="commandcode-two-turn.md" download>2-turn ↓</a>
     </div>
-    <details id="droid-baseline-full">
-      <summary>Read verbatim Droid single-prompt baseline (42.5 s)</summary>
-      <div class="rendered-md">${renderMarkdown(retainerDroidBaseline, { idPrefix: 'dr-baseline', minHeadingLevel: 4 })}</div>
+    <details id="commandcode-controls">
+      <summary>Read 1-turn baseline (75 s) &amp; 2-turn critique (3.2 min)</summary>
+      <h4>1-turn baseline (75.2 s)</h4>
+      <div class="rendered-md">${renderMarkdown(retainerCcBaseline, { idPrefix: 'cc-baseline', minHeadingLevel: 5 })}</div>
+      <h4>2-turn self-critique (+118.1 s)</h4>
+      <div class="rendered-md">${renderMarkdown(retainerCcTwoTurn, { idPrefix: 'cc-twoturn', minHeadingLevel: 5 })}</div>
     </details>
   </article>
 
   <article class="card">
-    <span class="pill">Codex 0.172.0 · GPT-6.2 Sol (high) · 20.8 min</span>
-    <h3>Deep-reasoning baseline, refined by blind math &amp; sequencing checks</h3>
-    <p>Codex’s single prompt already spotted the $3,800 ambiguity and hourly parity at 25 hrs/wk. The council protected the $4,500 fallback before countering and quantified the $38–$46/hr break-even rate on freed hours plus the 10-month termination cliff.</p>
+    <span class="pill">OpenCode 2.4.3 · DeepSeek v4.1 Flash · 13.4 min</span>
+    <h3>Deepest blind-review reasoning (0 deviations)</h3>
+    <p>11 of 11 attempt 1 with 143k worker reasoning tokens. Reconciled the $4k–$4.4k expense deficit against the $3,800 average, tested billing vs. 22–25h delivery, derived a 37.7% break-even, and killed three advisor math errors.</p>
     <div class="run-card-actions">
-      <a href="codex-report.html">Open HTML report →</a>
-      <a href="codex-transcript.md" download>Download transcript ↓</a>
-      <a href="codex-baseline.md" download>Download baseline ↓</a>
+      <a href="report.html">HTML report →</a>
+      <a href="transcript.md" download>Transcript ↓</a>
+      <a href="single-prompt-baseline.md" download>1-turn ↓</a>
+      <a href="opencode-two-turn.md" download>2-turn ↓</a>
     </div>
-    <details id="codex-baseline-full">
-      <summary>Read verbatim Codex single-prompt baseline (108.5 s)</summary>
-      <div class="rendered-md">${renderMarkdown(retainerCodexBaseline, { idPrefix: 'cx-baseline', minHeadingLevel: 4 })}</div>
+    <details id="opencode-controls">
+      <summary>Read 1-turn baseline (76 s) &amp; 2-turn critique (2.3 min)</summary>
+      <h4>1-turn baseline (75.9 s)</h4>
+      <div class="rendered-md">${renderMarkdown(retainerBaseline, { idPrefix: 'oc-baseline', minHeadingLevel: 5 })}</div>
+      <h4>2-turn self-critique (+60.9 s)</h4>
+      <div class="rendered-md">${renderMarkdown(retainerTwoTurn, { idPrefix: 'oc-twoturn', minHeadingLevel: 5 })}</div>
     </details>
   </article>
 
   <article class="card">
-    <span class="pill pill-warn">Command Code 1.93.6 · GLM-5.3 ($10 GOAT) · v0.10.0 Lite record</span>
-    <h3>Only app whose council reversed its baseline across two runs</h3>
-    <p>Overturned the baseline’s advice to counter immediately and accept a hollow term anyway, recommending a two-path terms-first counter after checking invoices and the draft contract. The v0.10.0 pre-dispatch math gate prevented brief arithmetic errors, and the Lite record cut pre-resume input tokens by 31%. <strong>Qualification:</strong> coordinator conservatively self-qualified on the unstated offeror-billing assumption (and resumed once after a network drop); full timeline and archived v0.8.0 run on the verification page.</p>
+    <span class="pill">Codex 0.172.0 · GPT-6.2 Sol (med) · 16.3 min</span>
+    <h3>Strongest 2-turn control + clean self-repair</h3>
+    <p>Reversed Step 1 (draft and deadline before price), added the 11/9-payment floor benchmark and $46.15/hr carve-out math, and cleanly replaced three reviewers plus chair after catching an ordering slip.</p>
     <div class="run-card-actions">
-      <a href="commandcode-report.html">Open v0.10.0 HTML report →</a>
-      <a href="commandcode-transcript.md" download>Download v0.10.0 transcript ↓</a>
-      <a href="commandcode-baseline.md" download>Download baseline ↓</a>
+      <a href="codex-report.html">HTML report →</a>
+      <a href="codex-transcript.md" download>Transcript ↓</a>
+      <a href="codex-baseline.md" download>1-turn ↓</a>
+      <a href="codex-two-turn.md" download>2-turn ↓</a>
     </div>
-    <details id="commandcode-baseline-full">
-      <summary>Read verbatim Command Code single-prompt baseline (111.9 s)</summary>
-      <div class="rendered-md">${renderMarkdown(retainerCcBaseline, { idPrefix: 'cc-baseline', minHeadingLevel: 4 })}</div>
+    <details id="codex-controls">
+      <summary>Read 1-turn baseline (81 s) &amp; 2-turn critique (2.8 min)</summary>
+      <h4>1-turn baseline (81.0 s)</h4>
+      <div class="rendered-md">${renderMarkdown(retainerCodexBaseline, { idPrefix: 'cx-baseline', minHeadingLevel: 5 })}</div>
+      <h4>2-turn self-critique (+85.8 s)</h4>
+      <div class="rendered-md">${renderMarkdown(retainerCodexTwoTurn, { idPrefix: 'cx-twoturn', minHeadingLevel: 5 })}</div>
     </details>
   </article>
 </div>
 
 <div class="callout">
-  <h3>Audit trail, token accounting &amp; confounds</h3>
-  <p>Inspect the exact baseline prompts, CLI flags, app-by-app token accounting differences, strict source attribution tables (advisor vs. reviewer vs. coordinator), and every disclosed blemish on the <a href="verification.html">full 5-app verification record →</a>.</p>
+  <h3>Full 15-run audit trail, token telemetry &amp; confounds</h3>
+  <p>Inspect exact prompts (1-turn, 2-turn, council), CLI flags, native token accounting, and strict source-by-source attribution tables on the <a href="verification.html">full 5-app verification record →</a>.</p>
 </div>
 
 <div class="actions" style="margin-top:24px">
@@ -647,16 +674,16 @@ const retainerSummaryHtml = `
 write(
   'sample/retainer/index.html',
   pageChrome({
-    title: 'Worked example: Single prompt vs. council across all five apps',
-    description: 'Same 3-sentence consultant retainer question tested across Claude Code (Haiku 5.5), OpenCode (DeepSeek v4.1 Flash), Droid (Gemini 4 Hydrogen), Codex (GPT-6.2 Sol), and Command Code ($10 GOAT, GLM-5.3): what changed, what did not, and exact runtimes.',
+    title: 'Worked example: 1-turn vs. 2-turn vs. council across all five apps',
+    description: 'Same 3-sentence retainer question tested across 1-turn, 2-turn self-critique, and v0.10.0 blind council on Claude Code, Droid, Command Code, OpenCode, and Codex.',
     canonicalPath: '/sample/retainer/',
     depth: 2,
     activeNav: 'sample',
     breadcrumbHref: '../../',
     breadcrumbLabel: 'Back to overview',
-    eyebrow: 'Worked example · 3-sentence prompt · All 5 apps & 5 model families',
-    heading: 'One messy question, five apps, ten runs.',
-    lead: 'We ran the exact same 3-sentence retainer question through both a single prompt and an 11-worker council on all five supported apps (Anthropic, DeepSeek, Google, OpenAI, and Z.ai). Here is what changed, what stayed the same, and what it cost in time.',
+    eyebrow: 'Worked example · All 5 apps & 5 model families · v0.10.0',
+    heading: 'One messy question, five apps, three tiers.',
+    lead: 'We tested the exact same 3-sentence retainer question three ways — 1 prompt, 2-turn self-critique, and an 11-worker v0.10.0 blind council — across all five supported apps.',
     bodyHtml: retainerSummaryHtml,
   })
 );
@@ -664,16 +691,16 @@ write(
 write(
   'sample/retainer/verification.html',
   pageChrome({
-    title: 'Retainer verification record & attribution audit',
-    description: 'Exact prompts, CLI commands, token accounting caveats, confounds, and strict source attribution for all five Solo Consultant Retainer runs.',
+    title: 'Retainer verification record & 3-tier attribution audit',
+    description: 'Exact 1-turn, 2-turn, and council prompts, CLI commands, token telemetry, confounds, and strict attribution for all 15 Solo Consultant Retainer runs.',
     canonicalPath: '/sample/retainer/verification.html',
     depth: 2,
     activeNav: 'sample',
     breadcrumbHref: './',
     breadcrumbLabel: 'Back to Retainer comparison',
-    eyebrow: 'Forensic verification record · 5 apps',
-    heading: 'Retainer verification & attribution audit',
-    lead: 'Exact prompts, CLI flags, token accounting differences, methodological confounds, and source-by-source attribution checked against all ten raw verbatim files.',
+    eyebrow: 'Forensic verification record · 5 apps · 15 runs · v0.10.0',
+    heading: 'Retainer verification & 3-tier attribution audit',
+    lead: 'Exact prompts, CLI flags, native token telemetry, methodological confounds, and strict attribution across all 15 verbatim runs.',
     bodyHtml:
       renderMarkdown(retainerVerification.replace(/^#\s+.*\n+/, ''), { idPrefix: 'retainer-ver', minHeadingLevel: 2 }) +
       `<div class="actions" style="margin-top:24px"><a class="button secondary" href="./">← Back to Retainer summary</a><a class="button" href="../../get-started/">Install the council →</a></div>`,
@@ -682,34 +709,39 @@ write(
 
 write(
   'sample/retainer/claude-report.html',
-  decorateSavedReport(retainerClaudeReport, 'Claude Code 2.1.333 · Haiku 5.5 (v0.10.0 Lite)', './', 'Back to Retainer comparison')
+  decorateSavedReport(retainerClaudeReport, 'Claude Code 2.1.333 · Haiku 5.5 (v0.10.0 Lite)', './', 'Back to Retainer comparison', 'claude-transcript.md')
 );
 write('sample/retainer/claude-transcript.md', retainerClaudeTranscript);
 write('sample/retainer/claude-baseline.md', retainerClaudeBaseline);
-write(
-  'sample/retainer/report.html',
-  decorateSavedReport(retainerReport, 'OpenCode 2.4.3 · DeepSeek v4.1 Flash · Nov 30, 2026', './', 'Back to Retainer comparison')
-);
-write('sample/retainer/transcript.md', retainerTranscript);
-write('sample/retainer/single-prompt-baseline.md', retainerBaseline);
+write('sample/retainer/claude-two-turn.md', retainerClaudeTwoTurn);
 write(
   'sample/retainer/droid-report.html',
-  decorateSavedReport(retainerDroidReport, 'Droid 1.24.0 · Gemini 4 Hydrogen (medium · v0.10.0 Lite)', './', 'Back to Retainer comparison')
+  decorateSavedReport(retainerDroidReport, 'Droid 1.24.0 · Gemini 4 Hydrogen (medium · v0.10.0 Lite)', './', 'Back to Retainer comparison', 'droid-transcript.md')
 );
 write('sample/retainer/droid-transcript.md', retainerDroidTranscript);
 write('sample/retainer/droid-baseline.md', retainerDroidBaseline);
-write(
-  'sample/retainer/codex-report.html',
-  decorateSavedReport(retainerCodexReport, 'Codex 0.172.0 · GPT-6.2 Sol (high) · Nov 30, 2026', './', 'Back to Retainer comparison')
-);
-write('sample/retainer/codex-transcript.md', retainerCodexTranscript);
-write('sample/retainer/codex-baseline.md', retainerCodexBaseline);
+write('sample/retainer/droid-two-turn.md', retainerDroidTwoTurn);
 write(
   'sample/retainer/commandcode-report.html',
-  decorateSavedReport(retainerCcReport, 'Command Code 1.93.6 · GLM-5.3 ($10 GOAT · v0.10.0 Lite)', './', 'Back to Retainer comparison')
+  decorateSavedReport(retainerCcReport, 'Command Code 1.93.6 · Step 5 ($10 GOAT · v0.10.0 Lite)', './', 'Back to Retainer comparison', 'commandcode-transcript.md')
 );
 write('sample/retainer/commandcode-transcript.md', retainerCcTranscript);
 write('sample/retainer/commandcode-baseline.md', retainerCcBaseline);
+write('sample/retainer/commandcode-two-turn.md', retainerCcTwoTurn);
+write(
+  'sample/retainer/report.html',
+  decorateSavedReport(retainerReport, 'OpenCode 2.4.3 · DeepSeek v4.1 Flash (v0.10.0 Lite)', './', 'Back to Retainer comparison', 'transcript.md')
+);
+write('sample/retainer/transcript.md', retainerTranscript);
+write('sample/retainer/single-prompt-baseline.md', retainerBaseline);
+write('sample/retainer/opencode-two-turn.md', retainerTwoTurn);
+write(
+  'sample/retainer/codex-report.html',
+  decorateSavedReport(retainerCodexReport, 'Codex 0.172.0 · GPT-6.2 Sol (medium · v0.10.0 Lite)', './', 'Back to Retainer comparison', 'codex-transcript.md')
+);
+write('sample/retainer/codex-transcript.md', retainerCodexTranscript);
+write('sample/retainer/codex-baseline.md', retainerCodexBaseline);
+write('sample/retainer/codex-two-turn.md', retainerCodexTwoTurn);
 
 // robots.txt & sitemap.xml (canonical site pages only; raw saved reports omitted)
 const canonicalPages = [

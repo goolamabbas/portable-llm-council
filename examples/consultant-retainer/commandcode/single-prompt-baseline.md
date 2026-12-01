@@ -1,55 +1,106 @@
-# Retainer decision: counter at $5,500 — but price the non-compete, not the hours
+# Recommendation
 
-**Bottom line: don't accept as-is today, and don't counter as a bluff. Ask for $5,500 framed as the price of the exclusivity, and decide right now that you'll sign at $4,500 with protective contract terms if they hold firm.** Even the floor offer beats your current setup on every measurable axis; the counter is nearly free and worth up to $12,000 over the term; and the things you genuinely can't afford to skip are the contract protections, not the extra $1,000/month.
+**Ask for $5,500/month, but do not make it a take-it-or-leave-it ultimatum.** Counter with $5,500 for 30 hours/week and a narrowly defined non-compete. If they refuse the higher price, I would accept $4,500 only if the non-compete is removed or substantially narrowed and the retainer has real protections around scope, payment, time off, and termination.
 
-## The arithmetic (your facts, plus what they imply)
+If the choice is strictly **$4,500 with the non-compete as described or walking away**, I would not accept it as stated. The $700/month raise is not enough compensation for giving up 30 hours/week plus optionality in fintech unless the non-compete is unusually limited and the retainer is genuinely guaranteed.
 
-- **Today:** ~$3,800/mo across four clients at ~35 h/wk (≈152 h/mo) ≈ **$25/hr**, bumpy months, four relationships to service, ~$45,600/yr.
-- **Offer:** $4,500/mo at 30 h/wk (≈130 h/mo) ≈ **$35/hr** — a ~38% effective-rate increase, five fewer hours a week, +$700/mo, and flat instead of bumpy. $54,000/yr.
-- **Counter:** $5,500/mo ≈ **$42/hr**, $66,000/yr — a $12,000 gap for one conversation.
+## The facts
 
-So the question isn't whether the offer is good — at $4,500 it already dominates the status quo. The real questions are (1) how much of that $12,000 you can capture, and (2) how much structural risk you absorb, because the deal converts four points of failure into one and asks you to leave your core market for a year.
+- Current income: approximately **$3,800/month** from four clients.
+- Current workload: approximately **35 hours/week**.
+- Current income is variable.
+- Offer: **$4,500/month for 12 months**, **30 hours/week**, plus a **non-compete in fintech**.
+- The offer would cover living expenses.
+- $4,500 is **$700/month more** than current income: **+18.4%**.
+- $5,500 is **$1,700/month more** than current income: **+44.7%**.
+- $5,500 is **$1,000/month more** than the offer: **+22.2%**.
 
-## Facts vs. assumptions
+Using a 52-week year:
 
-**Facts (as you stated them):** $4,500/mo, 12-month term proposed, 30 h/wk, fintech non-compete, exclusivity ask; current ~$3,800/mo, ~35 h/wk, four clients, bumpy; $4,500 covers all your living expenses.
+| Scenario | Monthly revenue | Weekly hours | Normalized annual hours | Effective hourly rate |
+|---|---:|---:|---:|---:|
+| Current | $3,800 | 35 | 1,820 | $25.05/hour |
+| $4,500 retainer | $4,500 | 30 | 1,560 | $34.62/hour |
+| $5,500 retainer | $5,500 | 30 | 1,560 | $42.31/hour |
 
-**Assumptions I'm making — verify each before signing:**
+So the $4,500 offer reduces your weekly hours by about **14%** while increasing your effective hourly rate by about **38%**. The $5,500 ask increases your effective hourly rate by about **69%** over the current situation.
 
-1. **"12-month retainer" does not mean 12 months of guaranteed income.** Most retainers are terminable on 30 days' notice. If that's true here, your real guarantee is one month, and you'd be trading a diversified pipeline for a single point of failure. This is the single biggest unknown in the decision.
-2. **The non-compete is fintech-only.** Many retainer agreements sneak in full exclusivity ("no other clients"). Read the exact clause — the difference determines whether you can keep non-fintech side work in your ~5 spare hours a week.
-3. **None of your current clients are fintech.** If any are, the non-compete forces you to fire part of your book on day one, and its cost becomes concrete, not theoretical.
-4. **The client will entertain a counter.** My judgment: a client volunteering a year of exclusivity values you, and a warm, well-framed counter almost never kills such an offer. Their budget rigidity and alternatives are unknowable from here — this is judgment, not fact.
-5. **30 hours is a ceiling that holds.** Retainers creep toward 40.
-6. **Your jurisdiction's rules on contractor non-competes** (limited or unenforceable in some places) — but never plan on unenforceability; narrow the clause in writing regardless.
-7. **You have some cash buffer** to survive a negotiation round and a late invoice.
+## The assumptions that matter
 
-## Why counter instead of accepting
+These calculations assume:
 
-- **Asymmetric payoff:** one tactful conversation vs. $12,000/yr. Even at a modest success probability, the expected value is strongly positive. Worst realistic case: "the budget is fixed" — and then you accept, which is your fallback anyway. Decide the fallback *before* you counter, and the counter becomes free.
-- **You have a principled basis:** the non-compete is a separable concession. $4,500 for 130 hours is defensible pricing; exclusivity in your core market on top of that is extra. Price the restriction, not your worth.
-- **Cushion logic:** $4,500 exactly equals your burn — the guarantee itself builds no buffer. Savings would come only from the $700 delta and any side work. At $5,500 you bank ~$1,700/mo. The counter is also risk management.
+1. **The figures are gross revenue**, not take-home pay. Taxes, health insurance, retirement contributions, software, and other business expenses are not included.
+2. **The 30 hours is a hard cap.** If the client regularly requires 35–40 hours, the effective hourly rate falls and the offer becomes much less attractive.
+3. **The retainer is paid reliably and is meaningfully guaranteed.** A 12-month agreement that the client can terminate on 30 days' notice provides much less stability than a non-cancelable term or a substantial termination payment.
+4. **The current 35 hours includes all client work.** If administration, sales, or invoicing add another 5–10 hours, your current effective rate is lower and the retainer looks better.
+5. **The non-compete has real economic value to the client and real cost to you.** Its enforceability depends on jurisdiction and wording, but you should price it as a real constraint until qualified local counsel reviews it.
+6. **$4,500 covering living expenses leaves little or no buffer.** If it is gross income, taxes may eliminate the apparent surplus.
 
-**But trade, don't just ask.** If the number is immovable, spend your leverage on protections, in this order:
+## Why I would ask for $5,500
 
-1. **60-day notice** (or early-termination fee) — directly offsets the concentration risk.
-2. **Monthly payment in advance**, not net-30 in arrears.
-3. **Narrow the non-compete:** named direct competitors only, during-term only, no post-term tail, carve-outs for non-conflicting work.
-4. **Hard hours cap with a written overage rate.**
+The $4,500 offer is not obviously bad. It pays more, reduces hours, and replaces four uncertain revenue streams with one predictable stream. If there were no non-compete and the terms were clean, I would seriously consider taking it.
+
+The problem is the combination of **30 reserved hours** and a **fintech non-compete**. You are not merely selling time; you are also selling future optionality in a sector where you already have a strong client relationship. That deserves a premium.
+
+The extra $1,000/month equals **$12,000 per year**. That is a reasonable negotiating anchor for the combination of priority capacity, reduced income volatility, and restricted future work. It also creates some room above living expenses, although whether it is enough depends on taxes and benefits.
+
+Asking does not mean you should walk if they say no. It means you should make the value exchange explicit.
+
+## The fallback I would accept
+
+I would structure the counter like this:
+
+> I'm interested in the retainer. Given the 30-hour weekly commitment and a 12-month non-compete in fintech, I need $5,500/month. That includes priority capacity and a hard 30-hour weekly cap. If $5,500 is not workable, I can consider $4,500 if we remove the non-compete or narrow it to named direct competitors, carve out existing clients, and include clear PTO, payment, and scope terms.
+
+For the agreement itself, I would insist on:
+
+- **A hard 30-hour weekly cap**, with additional work billed separately.
+- **Defined deliverables and priorities**, not an open-ended "whatever is needed" arrangement.
+- **Payment terms and late consequences** in writing.
+- **PTO and holiday treatment** stated explicitly.
+- **Termination terms** that protect you if they end early. A 12-month term is not much stability if they can cancel at will.
+- **A narrow non-compete**, preferably limited to direct competitors, with existing clients carved out. Confidentiality and non-solicitation are usually less economically damaging than a broad non-compete.
+- **Legal review of the non-compete** before signing. Enforceability varies significantly by location and wording.
 
 ## What would change my recommendation
 
-- **The 30-day exit is real and they won't fix it** → deprioritize price, fight for notice; if they refuse everything, take the deal anyway but run it as month-to-month income: keep one non-fintech client alive, save aggressively. It still beats the status quo.
-- **The 12 months is genuinely guaranteed** (prepaid, or no convenience exit) → take it even at $4,500; the stability premium is real. Counter once, lightly.
-- **They signal a fixed budget and a cheaper alternative** → skip the price ask, secure the protections, sign fast.
-- **Any current client is fintech** → the non-compete's monthly cost is visible; raise the number or narrow the clause, and don't accept a "fintech" definition broad enough to swallow your whole book.
-- **The client is financially shaky** (early-stage, single budget owner) → discount the guarantee heavily, insist on advance payment, keep more of your pipeline warm.
-- **Your pipeline is stronger than "bumpy" suggests** (a real floor near $3,800, steady referrals) → you have more leverage than this framing assumes; push harder and be more willing to walk.
+I would move toward **taking $4,500** if:
 
-## One concrete first step
+- It is guaranteed and effectively non-cancelable for the 12 months, or early termination triggers a meaningful payout.
+- The 30-hour cap is real and enforced.
+- The non-compete is removed, narrow, or carves out your existing clients and most future work.
+- You can keep some smaller clients alongside it.
+- The after-tax amount covers living expenses, taxes, insurance, and a reasonable savings buffer.
+- You value stability enough to accept some income concentration risk.
 
-Send this — as a message or on a 15-minute call — before anything else:
+I would move toward **declining** if:
 
-> "I want to make this work, and I'm confident we will. Two things before I sign. First, the fintech non-compete is a real concession — it's my core market, and it takes me out of it for a year. I can do it happily at $5,500/month; at $4,500 I'd need to keep the option of other fintech work. Second, either way I'd want the mechanics to protect us both: monthly invoicing in advance, and 60 days' notice if either side ends the term early. Can we walk through the agreement this week?"
+- The non-compete broadly prevents you from working in fintech or with existing clients.
+- The client can terminate at will while you remain restricted.
+- The role regularly exceeds 30 hours.
+- $4,500 is gross and leaves no meaningful margin after taxes and expenses.
+- You would lose most or all of your smaller clients, making you completely dependent on one client.
+- Your current pipeline is strong enough that the "bumpy" income is likely to improve soon.
 
-Decide before you hit send: if they hold firm at $4,500 with the non-compete, you sign — with whatever advance-payment and notice terms you can get, and one non-fintech client quietly alive in your spare hours. At $35/hr vs. $25/hr, five fewer hours a week, flat income, and a client that clearly wants you, that outcome still beats bumpy $3,800 across four clients. The counter is how you capture the upside; the protections are how you survive the downside.
+I would move toward **asking above $5,500** if:
+
+- Your market rate is already above roughly $42/hour.
+- The non-compete is broad and enforceable.
+- The client is asking for exclusivity, priority access, or unusually valuable work.
+- Your current clients or pipeline indicate substantially higher earnings are available.
+
+## The decision rule
+
+Think of the non-compete as an additional cost. A simple way to price it is:
+
+**Expected non-compete cost = probability of losing an opportunity × income from that opportunity.**
+
+For example, if there is a 50% chance the restriction costs you a $3,000/month fintech project over the next year, its expected cost is $1,500/month. In that case, even $5,500 may not fully compensate you.
+
+Conversely, if the restriction only blocks direct competitors for 12 months and your existing clients are carved out, the expected cost may be low, making $4,500 much more attractive.
+
+## Concrete first step
+
+**Send a written counterproposal at $5,500/month with a pre-authorized fallback to $4,500 only if the non-compete is removed or narrowed and the 30-hour cap, PTO, payment, and termination protections are written into the agreement.**
+
+Saved to `single-prompt-baseline.md`.
