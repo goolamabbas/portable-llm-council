@@ -51,8 +51,7 @@
             <h3>Sub-agent harnesses</h3>
             <p>All five below load the shared skill plus three role files (disabling file-read and shell tools in each worker) and stop with a clear message if any role is missing:</p>
             <ul>
-              <li><strong>Published end-to-end runs (4):</strong> <strong>Claude Code</strong> (including Claude Desktop’s Code tab), <strong>Droid</strong>, <strong>OpenCode 2.x</strong>, and <strong>Codex</strong> (<a href="../sample/retainer/">see 2×2 OpenCode &amp; Codex runs →</a>)</li>
-              <li><strong>Schema-checked against vendor docs (1):</strong> <strong>Command Code</strong></li>
+              <li><strong>Published end-to-end runs (all 5 of 5 supported harnesses across 5 model families):</strong> <strong>Claude Code</strong> (including Claude Desktop’s Code tab), <strong>Droid</strong>, <strong>OpenCode 2.x</strong>, <strong>Codex</strong>, and <strong>Command Code</strong> (<a href="../sample/retainer/">see 3×2 OpenCode, Codex &amp; Command Code runs →</a>)</li>
             </ul>
             <p><a href="#install-prompt">Install in one prompt ↓</a></p>
           </article>
@@ -99,8 +98,8 @@
               </tr>
               <tr>
                 <td><strong>Command Code</strong> <a href="../skill/commandcode.html">notes →</a></td>
-                <td><strong>No tools</strong> (<code>tools</code> omitted = none); parent-history details undocumented</td>
-                <td>Schema-checked</td>
+                <td><strong>No tools</strong> (<code>tools</code> omitted = none; verified on <code>cmd 1.93.6</code> with 0 worker tool calls); no mechanical parent-history proof exposed</td>
+                <td><strong>Published end-to-end run</strong> (<a href="../sample/retainer/">view →</a>)</td>
               </tr>
             </tbody>
           </table>
@@ -259,7 +258,7 @@ and give me one concrete first step. Distinguish facts from assumptions.</pre>
         <div class="eyebrow">Step 5 · Review your output</div>
         <h2>Read the report, audit the transcript</h2>
         <p>Your coordinator checks decision-critical math and saves two files in your current folder: an interactive <strong>HTML report</strong> (open it in any browser to scan the recommendation, agreements, and disagreements) and a complete <strong>Markdown transcript</strong> containing all five advisor answers, all five blind reviews, the revealed lens mapping, and the chair’s verdict.</p>
-        <p class="caption">A complete council runs 11 separate workers. Allow roughly 5 to 8 minutes on fast or 5-worker concurrent setups (7.2 minutes on OpenCode 2.4.3 / DeepSeek v4.1 Flash) and up to about 20 minutes on high-reasoning models under 3-worker batching (20.8 minutes on Codex 0.172.0 / <code>gpt-6.2-sol</code>), with around 150,000+ sub-agent tokens on a detailed brief. If any round cannot finish or roles are missing, the skill stops rather than silently downgrading.</p>
+        <p class="caption">A complete council runs 11 separate workers. Allow roughly 5 to 8 minutes on fast 5-worker concurrent setups (7.2 minutes on OpenCode 2.4.3 / DeepSeek v4.1 Flash) and roughly 20 to 28 minutes on high-reasoning or longer-form runs (20.8 minutes on Codex 0.172.0 / <code>gpt-6.2-sol</code>; 27.6 minutes on Command Code 1.93.6 / <code>GLM-5.3</code>), with around 150,000+ sub-agent tokens on a detailed brief. If any round cannot finish or roles are missing, the skill stops rather than silently downgrading.</p>
         <div class="actions">
           <a class="button secondary" href="../sample/">See a worked example →</a>
           <a class="button secondary" href="../when-to-use/">When to use a council →</a>

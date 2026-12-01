@@ -1,35 +1,39 @@
-# Verification & 2x2 Audit: Solo Consultant Retainer
+# Verification & 3x2 Audit: Solo Consultant Retainer
 
-**Run dates:** 2026-11-30 to 2026-12-01 (UTC) · **Harnesses:** OpenCode `v2.4.3` (`isoquant/deepseek-v4.1-flash-1017-fast`, skill `v0.5.0`) and Codex `v0.172.0` (`gpt-6.2-sol` at `high` reasoning, skill `v0.7.0`)
+**Run dates:** 2026-11-30 to 2026-12-01 (UTC) · **Harnesses:** OpenCode `v2.4.3` (`isoquant/deepseek-v4.1-flash-1017-fast`, skill `v0.5.0`), Codex `v0.172.0` (`gpt-6.2-sol` at `high` reasoning, skill `v0.7.0`), and Command Code `v1.93.6` (`zai-org/GLM-5.3` on the `$10/mo` GOAT plan, skill `v0.8.0`)
 
-All four sessions ran non-interactively in separate empty directories (`baseline/` and `council/` per harness) with no prior transcripts or unrelated project files. All returned baseline responses, HTML reports, and Markdown transcripts are preserved verbatim.
+All six sessions ran non-interactively in separate empty directories (`baseline/` and `council/` per harness) with no prior transcripts or unrelated project files. All returned baseline responses, HTML reports, and Markdown transcripts are preserved verbatim.
 
-## 1. Raw 3-sentence prompt (identical across all four sessions)
+## 1. Raw 3-sentence prompt (identical across all six sessions)
 
 > My biggest client just offered me $4,500/month for a 12-month retainer, which would cover all my living expenses, but they want 30 hours a week and a non-compete in fintech. Right now I make about $3,800/month across four smaller clients working about 35 hours, though it's bumpy. Should I take the retainer or ask for $5,500/month?
 
-## 2. Verified 2x2 runtime & token telemetry
+## 2. Verified 3x2 runtime & token telemetry
 
-OpenCode telemetry comes from OpenCode's native `session_v2` SQLite database. Codex telemetry comes from all 12 native rollout JSONL logs in `~/.codex/sessions/2026/12/01/`.
+OpenCode telemetry comes from OpenCode's native `session_v2` SQLite database. Codex telemetry comes from all 12 native rollout JSONL logs in `~/.codex/sessions/2026/12/01/`. Command Code telemetry comes from `cmd -p --output-format json` final usage records and the native session JSONL under `~/.commandcode/projects/`.
 
-| Run | Harness & model | Wall-clock | Threads | Verified tokens |
+| Run | Harness & model | Wall-clock | Threads / workers | Verified tokens |
 | --- | --- | --- | --- | --- |
 | **OpenCode baseline** | OpenCode `2.4.3` · `deepseek-v4.1-flash-1017-fast` | **55.2 s** | `1` | `12,039` in (`28,928` cache) · `3,290` out (`2,374` reasoning) |
 | **OpenCode `v0.5.0` council** | OpenCode `2.4.3` · `deepseek-v4.1-flash-1017-fast` | **7.17 min** (`429.9 s`) | `12` (`1 + 11`) | 11 workers: `28,519` in (`5,376` cache) · `5,188` out (`36,914` reasoning)<br>Total w/ coordinator: `51,818` in (`2,343,552` cache) · `56,414` out (`47,527` reasoning) |
 | **Codex baseline** | Codex `0.172.0` · `gpt-6.2-sol` (`high`) | **108.5 s** (`1.81 min`) | `1` | `385,520` in (`319,232` cache) · `4,526` out (`1,074` reasoning) |
 | **Codex `v0.7.0` council** | Codex `0.172.0` · `gpt-6.2-sol` (`high`) | **20.80 min** (`1,247.8 s`) | `12` (`1 + 11`) | 11 workers: `184,119` in (`118,656` cache) · `9,133` out (`5,100` reasoning)<br>Coordinator: `2,868,694` in (`2,780,800` cache) · `36,696` out (`2,940` reasoning) |
+| **Command Code baseline** | Command Code `1.93.6` · `zai-org/GLM-5.3` (`$10` GOAT) | **111.9 s** (`1.87 min`) | `1` | `312,471` in (`267,968` cache) · `14,118` out |
+| **Command Code `v0.8.0` council** | Command Code `1.93.6` · `zai-org/GLM-5.3` (`$10` GOAT) | **27.61 min** (`1,656.5 s`) | `12` (`1 + 11`) | Parent session total: `3,795,803` in (`3,694,272` cache) · `102,127` out (workers logged 3.4k–6.5k advisor, 20k–32k reviewer, 36k chair; `0` tool uses) |
 
 Session IDs verified in native logs:
 - OpenCode baseline: `ses_dd16ea0e6ffeRA6UOBoe8KlOGF` · OpenCode council: `ses_dd16d7ae1ffeIb9sBzQ17u0kra` (`opencode debug agents` confirmed `mode: subagent`, `portable-llm-council-version: 0.5.0`, and trailing wildcard deny).
 - Codex baseline: `01a22ec5-ba08-7032-93a6-90586ef3ce11` · Codex council: `01a22ec7-aa86-79b1-ba2a-e14fdd2e3fd4` (`discovery-check` confirmed `llm-council` and all three `council_*.toml` roles at `0.7.0`, `fork_turns: "none"`, `4` concurrent slots max).
+- Command Code baseline: `76d88a5c-d8f7-4c6f-8e0b-d5776ad691b4` · Command Code council: `85c8d24c-bfe4-448f-be54-1bcfa42ecd0d` (`discovery-check` session `2a9688bd-95e1-468a-a73e-83c2deb9e101` confirmed `llm-council` and all three `council-*.md` roles at `0.8.0` registered in `agent.subagent_type`).
 
 ## 3. How model choice changed the verdict (why portability matters)
 
-Running the exact same 3-sentence prompt on two different models produced two distinct, defensible strategic playbooks:
+Running the exact same 3-sentence prompt across three distinct model families produced three meaningfully different strategic playbooks:
 
 - **OpenCode / DeepSeek v4.1 Flash:** Advised **against** sending a bare `$5,500` ask. Recommended getting the draft contract first, testing a 60–90 day paid trial before locking in a 12-month non-compete, and anchoring any price counter around **`$5,000`** bundled with narrow exclusivity and termination protection.
 - **Codex / `gpt-6.2-sol` (`high`):** Recommended **countering at `$5,500`** for a firm 30-hour weekly cap while explicitly protecting `$4,500` as a fallback, or offering a **reduced `24–25 hr/wk` package at `$4,500`** to preserve the `$42/hr` rate.
-- **Speed vs. reasoning depth:** OpenCode's open-weight council ran 5 advisors concurrently and finished in **7.2 minutes**, nearly 3x faster than Codex's **20.8 minutes** (which ran `high` reasoning with Codex's 3-worker concurrency cap). Yet OpenCode's blind review still surfaced gaps that even a much heavier model's single prompt did not raise (such as the 60–90 day paid trial).
+- **Command Code (`$10/mo` GOAT) / `zai-org/GLM-5.3`:** Refused to treat the decision as `$4,500 vs. $5,500`. Recommended requesting the draft agreement first (plus one hour of legal review), then countering once at `$5,500` packaged with four non-negotiable protections (including **exclusivity coterminous with payment**), and **walking away from a hollow 12-month term at any price** in favor of a smaller `20–25 hr` retainer (`$3,000–$3,750/month`) while keeping part of the book.
+- **Speed vs. reasoning depth:** OpenCode's fast open-weight council ran 5 advisors concurrently and finished in **7.2 minutes**, vs. **20.8 minutes** on Codex (`high` reasoning with 3-worker batching) and **27.6 minutes** on Command Code (`GLM-5.3` with parallel background workers and long-form analysis). Every single council caught concrete blind spots that its own model's single-prompt baseline missed.
 
 ## 4. OpenCode 2.4.3 (`deepseek-v4.1-flash-1017-fast`): single prompt vs. council
 
@@ -76,3 +80,27 @@ Codex's single-prompt baseline was noticeably sharper than DeepSeek's single pro
 - **Concurrency observed:** `codex-cli 0.172.0` caps active threads at **4 total** (coordinator + up to **3 concurrent workers**) and automatically reclaimed slots as completed workers dropped from the active roster (no explicit close tool was exposed in the schema).
 - **Real isolation limits confirmed in rollout logs:** Even with `features.shell_tool`, `apps`, `plugins`, `memories`, `request_permissions_tool`, and `skills` disabled in the TOML role files, worker logs confirmed that ambient workspace/harness instructions, shared sandbox scope, and deferred MCP tool namespaces (Exa, Perplexity, X API, etc.) were still advertised in worker config (none were called).
 - **Minor nuance preserved verbatim:** The Codex coordinator's web search cited general UK Small Business Commissioner payment-practice guidance (transparently labeled non-jurisdictional in the transcript), and the replay logs encrypt the raw dispatch body so packet hashes verify coordinator copies while return hashes verify exact worker output text.
+
+## 6. Command Code 1.93.6 (`zai-org/GLM-5.3`, `$10/mo` GOAT plan): single prompt vs. council
+
+### What the 111.9-second Command Code single-prompt baseline got right (and where it went wrong)
+
+`GLM-5.3`'s single-prompt baseline framed the `$5,500` counter as pricing the fintech non-compete rather than the hours, computed exact hourly rates (`$25/hr` vs. `$35/hr` vs. `$42/hr`), and flagged the risk of a 30-day convenience exit. **However, it recommended two risky moves:** sending the `$5,500` counter immediately *before* reading the draft agreement, and telling the consultant *"if they refuse everything, take the deal anyway at `$4,500`."* It also missed self-employment tax erosion, whether the offering client already sits inside the `$3,800` book, coterminous non-compete lapse, and a smaller partial-retainer structure.
+
+### What the 27.6-minute `v0.8.0` Command Code blind council changed and caught
+
+1. **Reversed both risky baseline recommendations:** Instead of leading with a `$5,500` ask and accepting a hollow term anyway, the council chair advised requesting the draft contract and one hour of legal review first, packaging price with four non-negotiable terms, and **refusing to sign at any price if the 12-month term is hollow and unfixable** — countering instead with a smaller `20–25 hr` retainer (`$3,000–$3,750/month`) plus partial book retention.
+2. **Blind peer review caught the coordinator's own brief error in real time (`RV-4`):** When drafting the shared brief, the coordinator accidentally wrote *"about 10 fewer hours/week"* (`A8`) instead of `5 hrs/week` (`35 - 30 = 5`). All five advisors missed the error (two repeated the inflated side-work hours). **Blind Reviewer 4** caught the brief defect (`1,820 − 1,560 = 260 hrs/yr`, proving freed capacity was half what the brief claimed: `$543–$750/month`, not `$1,000–$1,430/month`). The coordinator disclosed its own defect to the chair and recorded it transparently in Section 10 of the transcript and in the HTML report.
+3. **Every single blind reviewer caught a distinct blind spot missed by the baseline and all five advisors:**
+   - **`RV-1`:** The offeror is already the consultant's biggest client, so payment promptness, real hours consumed, and scope creep are already observable in existing records.
+   - **`RV-2`:** Require the **non-compete to lapse automatically on early termination or payment default** (exclusivity coterminous with payment).
+   - **`RV-3`:** Declining is not risk-free — a client seeking 30 dedicated hours may hire someone else and pull its current share of the `$3,800`.
+   - **`RV-4`:** Caught the coordinator's `10` vs. `5` freed-hours brief defect.
+   - **`RV-5`:** Proposed the `20–25 hr` smaller retainer + partial book retention fallback adopted by the chair.
+4. **Quantified self-employment tax on the living-expense floor:** Verified `14.13%` effective SE tax (`$636/month` on `$4,500`), leaving about **`$3,864/month` net before income tax** — showing that `$4,500` gross may not actually clear living expenses.
+
+### Command Code `1.93.6` protocol compliance & observed runtime behavior
+
+- **Passed:** `11 of 11` workers completed on attempt 1 in clean parallel background batches (`5` advisors in one turn via `run_in_background: true` -> `agent_output`; `5` reviewers in `2 + 3` parallel batches -> `agent_output`; `1` foreground chair). Verified exact `0.8.0` role markers, per-reviewer `A–E` relabeling across all 5 rotations, anonymized chair (`Response 1–5`), SHA-256 hashes of all 11 returns, deterministic Python verification, and **0 tool uses across all 11 workers**. The HTML report (`commandcode/council-report-20261201T061158Z.html`) rendered cleanly in headless Chrome at `1280x900` and `390x844` (`0px` horizontal overflow, `5` `<details>`, `2` tables, `0` console errors).
+- **Observed runtime boundaries:** Headless CLI runs (`cmd -p`) require `--yolo` to inspect `~/.commandcode/agents/` outside the working directory and save output files. Command Code does not expose per-worker model IDs or a mechanical parent-history proof in `agent_output` results, so reviewer isolation rests on fresh invocations plus omitted `tools` (disclosed honestly in the transcript and `references/commandcode.md`).
+- **Transparent defect disclosure:** The coordinator's own `~10` vs. `5` freed-hours brief error (and its detection by Reviewer 4) is preserved verbatim and documented in Section 10 of `commandcode/council-transcript-20261201T061158Z.md`.

@@ -1,14 +1,15 @@
-# Solo Consultant Retainer: 2x2 Comparison (OpenCode 2.4.3 & Codex 0.172.0)
+# Solo Consultant Retainer: 3x2 Comparison (OpenCode, Codex & Command Code)
 
-**Fictional raw 3-sentence prompt; four real observed runs across two harnesses and two models.**
+**Fictional raw 3-sentence prompt; six real observed runs across three harnesses and three distinct model families.**
 
 This example tests three things the earlier ClearFold Laundry runs did not:
 
 1. **Starting from a messy 3-sentence prompt** rather than a pre-engineered decision brief, exercising Step 1 of `llm-council` (neutral brief framing with explicit conditional assumptions).
 2. **Fair same-model single-prompt controls** run in separate clean directories on each harness and model, so readers can judge directly what eleven isolated workers add over one thorough reply.
-3. **Apples-to-apples portability across two different harnesses and models** on the exact same question:
-   - **OpenCode `2.4.3`** (`isoquant/deepseek-v4.1-flash-1017-fast`, open-weight model): `55.2 s` single prompt vs. `7.17 min` `v0.5.0` council.
+3. **Apples-to-apples portability across three different harnesses and three model families** on the exact same question:
+   - **OpenCode `2.4.3`** (`isoquant/deepseek-v4.1-flash-1017-fast`, open-weight): `55.2 s` single prompt vs. `7.17 min` `v0.5.0` council.
    - **Codex `0.172.0`** (`gpt-6.2-sol`, `high` reasoning): `108.5 s` single prompt vs. `20.80 min` `v0.7.0` council.
+   - **Command Code `1.93.6`** (`zai-org/GLM-5.3`, open-weight on the `$10/mo` GOAT plan): `111.9 s` single prompt vs. `27.61 min` `v0.8.0` council.
 
 All returned files are preserved verbatim without edits:
 
@@ -22,5 +23,10 @@ All returned files are preserved verbatim without edits:
 - [Codex council HTML report (`codex/council-report-20261130T234504Z.html`)](codex/council-report-20261130T234504Z.html)
 - [Codex council Markdown transcript (`codex/council-transcript-20261130T234504Z.md`)](codex/council-transcript-20261130T234504Z.md)
 
+### Command Code 1.93.6 (`zai-org/GLM-5.3`, `$10/mo` GOAT plan)
+- [Command Code single-prompt baseline (`commandcode/single-prompt-baseline.md`)](commandcode/single-prompt-baseline.md)
+- [Command Code council HTML report (`commandcode/council-report-20261201T061158Z.html`)](commandcode/council-report-20261201T061158Z.html)
+- [Command Code council Markdown transcript (`commandcode/council-transcript-20261201T061158Z.md`)](commandcode/council-transcript-20261201T061158Z.md)
+
 ### Side-by-side audit
-- [Independent verification & 2x2 audit (`verification.md`)](verification.md)
+- [Independent verification & 3x2 audit (`verification.md`)](verification.md)

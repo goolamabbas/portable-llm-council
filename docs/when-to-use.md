@@ -2,7 +2,7 @@
 
 Use Portable LLM Council when getting a decision wrong would cost you real time, money, or trust, and testing competing angles could change what you choose. You do not need to be a developer or run a large company. The same structure works for hiring, pricing, signing a major contract, picking a job offer, or deciding a product roadmap.
 
-A full run uses 11 separate worker calls (five advisors, five blind reviewers, one chair). Expect roughly 5 to 8 minutes on fast or 5-worker concurrent setups (for example, 7.2 minutes on OpenCode 2.4.3 / DeepSeek v4.1 Flash) and up to about 20 minutes with high-reasoning models under 3-worker batching (20.8 minutes on Codex 0.172.0 / gpt-6.2-sol), with roughly 150,000+ sub-agent tokens on a detailed brief — so save it for choices that are hard to undo.
+A full run uses 11 separate worker calls (five advisors, five blind reviewers, one chair). Expect roughly 5 to 8 minutes on fast 5-worker concurrent setups (for example, 7.2 minutes on OpenCode 2.4.3 / DeepSeek v4.1 Flash) and roughly 20 to 28 minutes on high-reasoning or longer-form runs (20.8 minutes on Codex 0.172.0 / gpt-6.2-sol; 27.6 minutes on Command Code 1.93.6 / GLM-5.3), with roughly 150,000+ sub-agent tokens on a detailed brief — so save it for choices that are hard to undo.
 
 ## Council, single chat, or small experiment?
 
