@@ -562,7 +562,7 @@ const retainerSummaryHtml = `
 <blockquote>My biggest client just offered me $4,500/month for a 12-month retainer, which would cover all my living expenses, but they want 30 hours a week and a non-compete in fintech. Right now I make about $3,800/month across four smaller clients working about 35 hours, though it’s bumpy. Should I take the retainer or ask for $5,500/month?</blockquote>
 
 <h2>What a finished report looks like</h2>
-<figure class="report-preview" style="margin:18px 0 28px">
+<figure class="report-preview report-showcase">
   <a href="commandcode-report.html">
     <img src="../../assets/report-preview.png" alt="Screenshot of the Command Code HTML council report showing the retainer question, green verdict box, and verified hourly-rate decision math cards." width="960" height="758">
   </a>
@@ -572,13 +572,21 @@ const retainerSummaryHtml = `
 </figure>
 
 <h2>What actually happened across all five apps</h2>
-<p>We tested that exact 3-sentence prompt three ways on every supported app (one test per app, 15 saved runs in total, each council using one model wearing five advisor lenses) so you can see where extra effort pays off and where a quick follow-up is enough:</p>
+<p>We tested that 3-sentence prompt three ways on every supported app (one test per app, 15 saved runs total, each council using one model wearing five lenses):</p>
 <ul>
   <li><strong>1 prompt (43–81 s):</strong> Three of five apps pitched a $5,500 price counter in their very first reply, before seeing the contract.</li>
-  <li><strong>2-turn pushback (1.4–3.2 min):</strong> Asking the same chat to push back on its own advice fixed that mistake on every model that made it and surfaced shorter trials, fewer hours, and IP traps ($0.008 on OpenCode and $0.022 on Claude Code).</li>
-  <li><strong>Full blind council (6–16 min):</strong> Combining five lenses, checked brief math, and blind review caught advisor errors on Claude Code and OpenCode, surfaced app-specific additions (for example, Claude Code’s council caught whether the offering client was already inside $3,800/month when both Claude baselines missed it; Codex’s council added explicit 11- and 9-payment floor benchmarks), flipped Command Code’s default verdict to $4,500 once risk gates pass, and produced one clear action plan.</li>
+  <li><strong>2-turn pushback (1.4–3.2 min):</strong> Asking the same chat to push back on its own advice fixed that mistake on every model that made it and surfaced shorter trials, fewer hours, and IP traps ($0.008 on OpenCode; $0.022 on Claude Code).</li>
+  <li><strong>Full blind council (6–16 min):</strong> Caught advisor errors on Claude Code and OpenCode, surfaced distinct app-specific risks and thresholds (see table below), flipped Command Code’s default verdict to $4,500 once risk gates pass, and returned one clear action plan.</li>
 </ul>
-<p class="caption"><strong>Fair caveats:</strong> One CLI test per app on a single prompt, graded by the author, with no single “right” answer (different models reached different final calls). Two of the five runs (Claude Code and Codex) needed a mid-run retry. Full-run costs were measured on OpenCode/Isoquant ($0.11 pay-as-you-go) and Claude Code ($0.28); Command Code’s logged parent session came to about $0.80 in plan credits (worker tokens are not logged locally), while Droid and Codex were unpriced subscriptions. Because a council combines five lenses, checked math, blind review, and roughly 10–14× the spend of a 2-turn chat, one example cannot separate how much each piece contributed. Full technical details and exact prompts live on the <a href="verification.html">verification record →</a>.</p>
+
+<div class="caveats-box">
+  <p class="caveats-title">Fair caveats</p>
+  <ul>
+    <li>One CLI test per app on a single prompt, graded by the author, with no single “right” answer. Two of the five runs (Claude Code and Codex) needed a mid-run retry.</li>
+    <li>Full-run costs were measured on OpenCode/Isoquant ($0.11 pay-as-you-go) and Claude Code ($0.28); Command Code’s logged parent session came to about $0.80 in plan credits (worker tokens not logged locally), while Droid and Codex were unpriced subscriptions.</li>
+    <li>Because a council combines five lenses, checked math, blind review, and roughly 10–14× the spend of a 2-turn chat, one example cannot separate how much each piece contributed. <a href="verification.html">Full verification record&nbsp;→</a></li>
+  </ul>
+</div>
 
 <div class="table-scroll stack-mobile" role="region" aria-label="Five-app three-tier comparison" tabindex="0">
   <table>
@@ -625,24 +633,29 @@ const retainerSummaryHtml = `
   </table>
 </div>
 
-<div class="callout" style="margin-top:20px">
-  <h3>Why 2-turn pushback is often enough</h3>
-  <p>Asking the same chat <em>“push back on your own advice”</em> fixed the biggest sequencing mistake on every model that made it and surfaced shorter trials, fewer hours, and IP traps in 1.4 to 3.2 minutes (costing $0.008 on OpenCode and $0.022 on Claude Code). Save the full council for hard-to-reverse choices — or grab the tested <a href="../../when-to-use/#try-a-2-minute-pushback-first">2-minute pushback prompt →</a>.</p>
+<div class="callout" style="margin-top:24px">
+  <h3>Want the faster shortcut first?</h3>
+  <p>The 2-turn pushback took 1.4–3.2 minutes ($0.008 on OpenCode; $0.022 on Claude Code) and fixed the opening mistake on every model that made it. Save the full council for hard-to-reverse choices — or grab the tested <a href="../../when-to-use/#try-a-2-minute-pushback-first">2-minute pushback prompt →</a>.</p>
 </div>
 
 <h2>Inspect each app’s verbatim files</h2>
-<p>Start with Command Code’s report for the cleanest visual layout, or open any app’s interactive HTML report, full transcript, and expanded 1-turn and 2-turn answers below.</p>
+<p>Start with Command Code’s report for the cleanest visual layout, or open any app’s report, full transcript, and baseline answers below.</p>
 
 <div class="run-grid">
   <article class="card">
-    <span class="pill">Command Code · Step 5 model · 11.7 min · est. ~$0.80 logged parent credits</span>
-    <h3>Recommended preview: flipped the default call to $4,500 once terms pass</h3>
-    <p>Cleanest visual report layout (verdict box, verified math cards, agreements, clashes, and blind spots). Overturned both its own 1-turn and 2-turn recommendations to diligence-first with $4,500 as default once risk gates pass, adding a 41% counter break-even (assuming rejection reverts to $3,800) and flagging an unverified, jurisdiction-dependent offer-cancellation legal risk.</p>
+    <div class="run-card-head">
+      <span class="pill">Command Code</span>
+      <span class="run-card-meta">Step 5 model · 11.7 min · est. ~$0.80 logged parent credits</span>
+    </div>
+    <h3>Recommended preview: flipped default call to $4,500 once terms pass</h3>
+    <p>Cleanest report layout (verdict box, verified math cards, agreements, clashes, and blind spots). Added a 41% counter break-even (assuming rejection reverts to $3,800) and flagged an unverified, jurisdiction-dependent offer-cancellation risk.</p>
     <div class="run-card-actions">
-      <a href="commandcode-report.html">HTML report →</a>
-      <a href="commandcode-transcript.md" download>Transcript ↓</a>
-      <a href="commandcode-baseline.md" download>1-turn ↓</a>
-      <a href="commandcode-two-turn.md" download>2-turn ↓</a>
+      <a class="run-report-btn" href="commandcode-report.html">Open HTML report →</a>
+      <span class="run-downloads">
+        <a href="commandcode-transcript.md" download>Transcript ↓</a>
+        <a href="commandcode-baseline.md" download>1-turn ↓</a>
+        <a href="commandcode-two-turn.md" download>2-turn ↓</a>
+      </span>
     </div>
     <details id="commandcode-controls">
       <summary>Read 1-turn baseline (75 s) &amp; 2-turn critique (3.2 min)</summary>
@@ -654,14 +667,19 @@ const retainerSummaryHtml = `
   </article>
 
   <article class="card">
-    <span class="pill">OpenCode 2.x · DeepSeek v4.1 Flash (Isoquant) · 13.4 min · $0.11</span>
-    <h3>Lowest measured cost ($0.11 pay-as-you-go) &amp; three advisor error catches</h3>
-    <p>Billed pay-as-you-go via Isoquant ($0.04/$0.005/$0.37 per 1M tokens, separate from OpenCode Go). Separated billed capacity from actual 22–25h delivery time, tested walk-away break-even and expense gaps under the brief’s explicit conditional assumptions, and caught three advisor errors (dominance, marginal tax, and a 40h rate cut).</p>
+    <div class="run-card-head">
+      <span class="pill">OpenCode 2.x</span>
+      <span class="run-card-meta">DeepSeek v4.1 Flash (Isoquant) · 13.4 min · $0.11</span>
+    </div>
+    <h3>Lowest measured cost ($0.11 pay-as-you-go) &amp; three error catches</h3>
+    <p>Billed pay-as-you-go via Isoquant (separate from OpenCode Go). Separated billed capacity from 22–25h delivery time, tested break-even under brief assumptions, and caught three advisor errors (dominance, marginal tax, and a 40h rate cut).</p>
     <div class="run-card-actions">
-      <a href="report.html">HTML report →</a>
-      <a href="transcript.md" download>Transcript ↓</a>
-      <a href="single-prompt-baseline.md" download>1-turn ↓</a>
-      <a href="opencode-two-turn.md" download>2-turn ↓</a>
+      <a class="run-report-btn" href="report.html">Open HTML report →</a>
+      <span class="run-downloads">
+        <a href="transcript.md" download>Transcript ↓</a>
+        <a href="single-prompt-baseline.md" download>1-turn ↓</a>
+        <a href="opencode-two-turn.md" download>2-turn ↓</a>
+      </span>
     </div>
     <details id="opencode-controls">
       <summary>Read 1-turn baseline (76 s) &amp; 2-turn critique (2.3 min · $0.008)</summary>
@@ -673,14 +691,19 @@ const retainerSummaryHtml = `
   </article>
 
   <article class="card">
-    <span class="pill">Claude Code · Haiku 5.5 · 5.9 min · $0.28</span>
+    <div class="run-card-head">
+      <span class="pill">Claude Code</span>
+      <span class="run-card-meta">Haiku 5.5 · 5.9 min · $0.28</span>
+    </div>
     <h3>Fastest full council (under 6 minutes)</h3>
-    <p>Caught whether the offering client is already counted in the $3,800 baseline (missed by both Claude Code baselines), added a 25-hour trade-off option, and unanimously caught an advisor’s $1,700 math slip. (Note: raw report layout is more transcript-style than the Command Code card layout above.)</p>
+    <p>Caught whether the offering client already sits inside $3,800/mo (missed by both Claude baselines), added a 25h option, and caught a $1,700 math slip. Raw report layout is more transcript-style than Command Code’s card layout.</p>
     <div class="run-card-actions">
-      <a href="claude-report.html">HTML report →</a>
-      <a href="claude-transcript.md" download>Transcript ↓</a>
-      <a href="claude-baseline.md" download>1-turn ↓</a>
-      <a href="claude-two-turn.md" download>2-turn ↓</a>
+      <a class="run-report-btn" href="claude-report.html">Open HTML report →</a>
+      <span class="run-downloads">
+        <a href="claude-transcript.md" download>Transcript ↓</a>
+        <a href="claude-baseline.md" download>1-turn ↓</a>
+        <a href="claude-two-turn.md" download>2-turn ↓</a>
+      </span>
     </div>
     <details id="claude-controls">
       <summary>Read 1-turn baseline (48 s) &amp; 2-turn critique (1.4 min · $0.022)</summary>
@@ -692,14 +715,19 @@ const retainerSummaryHtml = `
   </article>
 
   <article class="card">
-    <span class="pill">Droid · Gemini 4 Hydrogen (medium) · 9.6 min · subscription</span>
+    <div class="run-card-head">
+      <span class="pill">Droid</span>
+      <span class="run-card-meta">Gemini 4 Hydrogen (medium) · 9.6 min · subscription</span>
+    </div>
     <h3>Reversed opening move &amp; surfaced upfront billing protection</h3>
-    <p>Held back price numbers until the written contract is reviewed, flagged upfront vs. Net-30/60 billing timing and an unverified, jurisdiction-dependent contractor-misclassification leverage point, and rejected an advisor’s unsupported $75+/hr rate claim.</p>
+    <p>Held back price numbers until the contract is reviewed, flagged upfront vs. Net-30/60 billing timing plus an unverified, jurisdiction-dependent misclassification point, and rejected an unsupported $75+/hr claim.</p>
     <div class="run-card-actions">
-      <a href="droid-report.html">HTML report →</a>
-      <a href="droid-transcript.md" download>Transcript ↓</a>
-      <a href="droid-baseline.md" download>1-turn ↓</a>
-      <a href="droid-two-turn.md" download>2-turn ↓</a>
+      <a class="run-report-btn" href="droid-report.html">Open HTML report →</a>
+      <span class="run-downloads">
+        <a href="droid-transcript.md" download>Transcript ↓</a>
+        <a href="droid-baseline.md" download>1-turn ↓</a>
+        <a href="droid-two-turn.md" download>2-turn ↓</a>
+      </span>
     </div>
     <details id="droid-controls">
       <summary>Read 1-turn baseline (43 s) &amp; 2-turn critique (1.6 min)</summary>
@@ -711,14 +739,19 @@ const retainerSummaryHtml = `
   </article>
 
   <article class="card">
-    <span class="pill">Codex · GPT-6.2 Sol (medium) · 16.3 min · subscription</span>
-    <h3>Clear early-cancellation floor benchmarks &amp; outside-work break-even</h3>
-    <p>Reversed its opening move to ask for the draft terms and decision deadline before naming a price, building on its strong 2-turn critique with explicit minimum paid-month benchmarks (11 of 12 at $4,500; 9 at $5,500) and a $46/hr outside-work break-even rate.</p>
+    <div class="run-card-head">
+      <span class="pill">Codex</span>
+      <span class="run-card-meta">GPT-6.2 Sol (medium) · 16.3 min · subscription</span>
+    </div>
+    <h3>Clear early-cancellation floors &amp; outside-work break-even</h3>
+    <p>Reversed its opening move to request draft terms and a deadline first, adding minimum paid-month benchmarks (11 of 12 at $4,500; 9 at $5,500) and a $46/hr outside-work break-even rate.</p>
     <div class="run-card-actions">
-      <a href="codex-report.html">HTML report →</a>
-      <a href="codex-transcript.md" download>Transcript ↓</a>
-      <a href="codex-baseline.md" download>1-turn ↓</a>
-      <a href="codex-two-turn.md" download>2-turn ↓</a>
+      <a class="run-report-btn" href="codex-report.html">Open HTML report →</a>
+      <span class="run-downloads">
+        <a href="codex-transcript.md" download>Transcript ↓</a>
+        <a href="codex-baseline.md" download>1-turn ↓</a>
+        <a href="codex-two-turn.md" download>2-turn ↓</a>
+      </span>
     </div>
     <details id="codex-controls">
       <summary>Read 1-turn baseline (81 s) &amp; 2-turn critique (2.8 min)</summary>
