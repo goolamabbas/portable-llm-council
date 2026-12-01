@@ -2,11 +2,11 @@
 
 Use Portable LLM Council when getting a decision wrong would cost you real time, money, or trust, and testing competing angles could change what you choose. You do not need to be a developer or run a large company. The same structure works for hiring, pricing, signing a major contract, picking a job offer, or deciding a product roadmap.
 
-Skip the council if you need an answer in the next few minutes, or if a two-minute single prompt followed by one "push back on your own advice" follow-up is enough. In our [5-app Retainer test](../sample/retainer/), a **2-turn pushback** (1.4 to 3.2 minutes) fixed the biggest opening-step sequencing mistake on almost every model and surfaced key structural levers (draft-first sequencing, reduced hours, shorter trials, and IP traps). Save the full council for hard-to-reverse choices where you want competing lenses, verified brief math, blind review, and one clear action plan — and remember AI agreement never replaces checking real facts or contracts.
+Skip the council if you need an answer in the next few minutes, or if a two-minute single prompt followed by one "push back on your own advice" follow-up is enough. In our [5-app Retainer test](../sample/retainer/), a **2-turn pushback** (1.4 to 3.2 minutes) fixed the biggest opening-step sequencing mistake on every model that made it and surfaced key structural levers (draft-first sequencing, reduced hours, shorter trials, and IP traps). Save the full council for hard-to-reverse choices where you want competing lenses, verified brief math, blind review, and one clear action plan — and remember AI agreement never replaces checking real facts or contracts.
 
 ## Try a 2-minute pushback first
 
-Before installing anything or waiting for a full council, paste this exact follow-up (the wording we tested across all five apps) right after any AI chat's first answer:
+Before installing anything or waiting for a full council, paste this follow-up (the wording tested across all five apps, minus the test's file-saving line) right after any AI chat's first answer:
 
 ```text
 Before I act on that, push back on your own advice. What assumptions did you
@@ -81,19 +81,23 @@ out lower-margin jobs.
 Recommend a direction, tell me what would change it, and give one concrete first step.
 ```
 
-### Startup / product: paid pilot or full product first?
+### Career: take the higher-paying offer or stay for growth?
 
 ```text
-Use the llm-council skill to evaluate whether we should run a paid pilot
-or build the full product first.
+Use the llm-council skill to evaluate whether I should accept a competing
+job offer or stay in my current role.
 
-Goal: find a repeatable customer problem worth paying for within eight weeks.
-Team & limits: Two developers, no hiring this quarter.
-Evidence: Six prospective customers described the same workflow bottleneck in
-interviews, but none has committed to pay yet.
-Tradeoff: A pilot requires manual support by hand; building the full product
-takes most of the eight weeks. Treat willingness to pay as unknown.
-Evaluate the options, challenge our framing, and recommend one first step.
+Goal: grow my career over the next 24 months without burning out or hurting
+family time.
+Facts: Current role pays $92,000/year, fully remote, stable team, but no
+clear path to a promotion for at least 18 months. New offer pays $114,000/year
+at a faster-growing company, 3 days/week in office (45 minutes each way),
+with a larger scope and a newer manager.
+Constraints: I cannot relocate, and I need predictable evenings at least
+three days a week.
+Unknowns: How realistic the new company's promotion timeline and work hours
+are once the honeymoon period ends.
+Evaluate the tradeoffs, challenge my framing, and give one concrete first step.
 ```
 
 ### Engineering: incremental migration or clean-slate cutover?
@@ -115,4 +119,4 @@ needed before committing.
 
 You get an interactive **HTML report** to scan in your browser and a complete **Markdown transcript** with all five advisor answers, all five blind reviews, the chair's verdict, and any math or factual checks. Sometimes the best output is not picking Option A or B, but spotting a better hybrid or a two-hour check that settles the decision before you spend money.
 
-Across all five supported apps at fast or medium settings, a full council took **6 to 16 minutes** (**20+ minutes** on high-reasoning models). Across the three priced runs, total cost was **$0.11** pay-as-you-go on OpenCode 2.x (DeepSeek v4.1 Flash via Isoquant, separate from OpenCode Go), **$0.28** on Claude Code (Haiku 5.5), and about **$0.80** estimated credit draw on Command Code's `$10/month` plan (against `$20/month` in included Step 5 credits). Droid and Codex were unpriced subscription runs. See the [5-app Retainer verification record](../sample/retainer/verification.html) for exact token counts and timing.
+Across all five supported apps at fast or medium settings, a full council took **6 to 16 minutes** (**20+ minutes** on high-reasoning models). Measured full-run costs were **$0.11** pay-as-you-go on OpenCode 2.x (DeepSeek v4.1 Flash via Isoquant, separate from OpenCode Go) and **$0.28** on Claude Code (Haiku 5.5), plus about **$0.80** in logged parent-session credits on Command Code's `$10/month` plan (against `$20/month` in included credits for the Step 5 model; worker tokens are not logged locally). Droid and Codex were unpriced subscription runs. See the [5-app Retainer verification record](../sample/retainer/verification.html) for exact token counts and timing.

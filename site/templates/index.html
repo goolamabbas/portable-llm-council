@@ -46,8 +46,8 @@
             <a class="button" href="get-started/">Get started →</a>
             <a class="button secondary" href="#example">See the 5-app test ↓</a>
           </div>
-          <p style="margin-top:16px"><strong>Where it runs:</strong> Inside five desktop and terminal AI agent apps (<strong>OpenCode 2.x</strong>, <strong>Command Code</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, and <strong>Droid</strong>). Built originally for developers, they are general-purpose AI workspaces that can launch fresh worker sessions — something <strong>ChatGPT Web</strong> and <strong>Claude Chat</strong> cannot do. No coding required.</p>
-          <p class="caption" style="margin-bottom:6px">Want a zero-install start? <a href="#pushback-prompt">Try the 2-minute pushback prompt in any AI chat ↓</a></p>
+          <p style="margin-top:16px"><strong>Where it runs:</strong> Inside five desktop and command-line AI apps (<strong>OpenCode</strong>, <strong>Command Code</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, and <strong>Droid</strong>). Built originally for developers, they are general-purpose AI workspaces that can launch fresh worker sessions — something <strong>ChatGPT Web</strong> and <strong>Claude Chat</strong> cannot do. No coding required.</p>
+          <p style="margin-bottom:8px"><strong>No install needed to start:</strong> <a href="#pushback-prompt"><strong>Try the 2-minute pushback prompt in any AI chat ↓</strong></a></p>
           <p class="caption">Checking setup or limits? <a href="get-started/#requirements">See app requirements &amp; isolation limits →</a></p>
         </div>
 
@@ -67,7 +67,7 @@
       <section class="section" id="example">
         <div class="intro">
           <div class="eyebrow">Worked example · Same 3-sentence prompt across 5 apps</div>
-          <h2>Single prompt vs. 2-turn pushback vs. 11-worker council.</h2>
+          <h2>Single prompt vs. 2-turn pushback vs. full blind council.</h2>
           <p class="lead">We tested the same messy 3-sentence retainer question — take $4,500/month for 30 hours plus a fintech non-compete, or ask for $5,500? — three ways across all five supported apps (one test per app, 15 saved runs in total).</p>
         </div>
 
@@ -77,8 +77,8 @@
             <h2>2-turn pushback fixes the obvious mistake fast; a full council adds deeper stress-testing and one synthesized verdict.</h2>
             <ul>
               <li><strong>1-turn prompt (under 2 min):</strong> Fast and often directionally helpful, but 3 of 5 apps pitched a price counter in their very first reply, before seeing the contract.</li>
-              <li><strong>2-turn pushback (1.5–3 min):</strong> Asking the same chat to push back on its own advice fixed that mistake on almost every model and surfaced shorter trials, fewer hours, and IP traps.</li>
-              <li><strong>Full blind council (6–16 min):</strong> Caught advisor math slips on Claude Code and OpenCode, flipped the default recommendation on Command Code (using the Step 5 model), and delivered one clear action plan.</li>
+              <li><strong>2-turn pushback (1.4–3.2 min):</strong> Asking the same chat to push back on its own advice fixed that mistake on every model that made it and surfaced shorter trials, fewer hours, and IP traps.</li>
+              <li><strong>Full blind council (6–16 min):</strong> Caught advisor errors on Claude Code and OpenCode, flipped the default recommendation on Command Code (using the Step 5 model), and delivered one clear action plan.</li>
             </ul>
             <p class="caption" style="margin-top:12px"><strong>Fair caveats:</strong> One test per app on a single prompt, graded by the author, with no single “right” answer. Two of the five runs needed a mid-run retry, and one example cannot separate blind review from the five lenses, checked math, or extra time and cost.</p>
             <div class="actions" style="margin-bottom:0">
@@ -90,7 +90,7 @@
           <div class="card">
             <span class="pill">Why portable?</span>
             <h3>Three practical payoffs</h3>
-            <p><strong>Affordable to run:</strong> Measured runs cost <strong>$0.11</strong> pay-as-you-go on OpenCode (Isoquant DeepSeek v4.1 Flash), <strong>$0.28</strong> on Claude Code (Haiku 5.5), and about <strong>$0.80</strong> in credits on Command Code’s $10/month plan (Droid and Codex were unpriced subscription runs).</p>
+            <p><strong>Affordable to run:</strong> Measured full-run costs were <strong>$0.11</strong> pay-as-you-go on OpenCode (Isoquant DeepSeek v4.1 Flash) and <strong>$0.28</strong> on Claude Code (Haiku 5.5), plus about <strong>$0.80</strong> in logged parent-session credits on Command Code’s $10/month plan (worker tokens not logged locally; Droid and Codex were unpriced subscription runs).</p>
             <p><strong>Compare verdicts across models:</strong> Each run uses one model wearing five lenses, and portability lets you run the exact same method on different models across sessions to see where they agree or split.</p>
             <p><strong>Built for everyday stakes:</strong> Bring contracts, hiring, career offers, pricing, or major business bets — not just software — into an isolated review.</p>
           </div>
@@ -98,8 +98,8 @@
 
         <div class="callout" id="pushback-prompt" style="margin-top:24px">
           <span class="pill">No install needed · Works in any AI chat</span>
-          <h3 style="margin-top:10px">Try the exact 2-minute pushback prompt right now</h3>
-          <p>Paste this follow-up (the exact wording tested across all five apps above) right after any AI chat gives you advice on a decision:</p>
+          <h3 style="margin-top:10px">Try the 2-minute pushback prompt right now</h3>
+          <p>Paste this follow-up (the wording tested across all five apps above, minus the test’s file-saving line) right after any AI chat gives you advice on a decision:</p>
           <div class="codebox" style="margin:14px 0">
             <div class="codebox-bar">
               <button type="button" class="copy" data-copy="home-pushback">Copy 2-minute prompt</button>
@@ -227,7 +227,7 @@
 
           <div class="card">
             <h3>Time, cost, and a 2-minute shortcut</h3>
-            <p>Expect <strong>6 to 16 minutes</strong> at fast or medium settings (<strong>20+ minutes</strong> on high-reasoning models). Across the three priced runs, a full council cost <strong>$0.11</strong> (OpenCode / Isoquant), <strong>$0.28</strong> (Claude Code), and about <strong>$0.80</strong> in plan credits (Command Code). Remember that AI agreement never replaces checking real contracts or invoices.</p>
+            <p>Expect <strong>6 to 16 minutes</strong> at fast or medium settings (<strong>20+ minutes</strong> on high-reasoning models). Measured full-run costs were <strong>$0.11</strong> (OpenCode / Isoquant) and <strong>$0.28</strong> (Claude Code), plus about <strong>$0.80</strong> in logged parent-session credits on Command Code (worker tokens not logged locally). Remember that AI agreement never replaces checking real contracts or invoices.</p>
             <p>Not sure your decision warrants a full council? Start with the <a href="#pushback-prompt">2-minute pushback prompt ↑</a> above, or open the decision guide for a quick scope-check prompt and more copyable examples.</p>
             <p><a href="when-to-use/">Open the decision guide &amp; examples →</a></p>
           </div>
