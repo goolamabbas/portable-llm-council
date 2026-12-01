@@ -290,10 +290,10 @@ function pageChrome({ title, description, canonicalPath, depth = 1, activeNav = 
   <meta property="og:title" content="${escapeHtml(title)} · Portable LLM Council">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${siteBase}/assets/social-card.png">
+  <meta property="og:image" content="${siteBase}/assets/social-card.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portable LLM Council: five advisors, five blind reviews, one chair.">
+  <meta property="og:image:alt" content="Portable LLM Council: ask five AI advisors instead of one, and make them check each other blind. One model, five lenses, blind peer review, one verdict. Tested across 5 AI apps.">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
