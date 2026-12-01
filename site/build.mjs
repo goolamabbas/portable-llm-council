@@ -563,7 +563,7 @@ write('sample/transcript.md', transcript);
 write('sample/publication-review.md', read(example + 'publication-review.md'));
 write('sample/decision-brief.md', scenario);
 
-// Second worked example: Solo Consultant Retainer (2x2 comparison: OpenCode 2.4.3 open-weight + Codex 0.172.0 high-reasoning, each with single-prompt baseline)
+// Second worked example: Solo Consultant Retainer (3x2 comparison: OpenCode 2.4.3 + Codex 0.172.0 + Command Code 1.93.6, each with single-prompt baseline)
 const retainerDir = 'examples/consultant-retainer/';
 const retainerBaseline = read(retainerDir + 'single-prompt-baseline.md');
 const retainerVerification = read(retainerDir + 'verification.md');
@@ -572,49 +572,62 @@ const retainerReport = read(retainerDir + 'council-report-20261130T222829Z.html'
 const retainerCodexBaseline = read(retainerDir + 'codex/single-prompt-baseline.md');
 const retainerCodexTranscript = read(retainerDir + 'codex/council-transcript-20261130T234504Z.md');
 const retainerCodexReport = read(retainerDir + 'codex/council-report-20261130T234504Z.html');
+const retainerCcBaseline = read(retainerDir + 'commandcode/single-prompt-baseline.md');
+const retainerCcTranscript = read(retainerDir + 'commandcode/council-transcript-20261201T061158Z.md');
+const retainerCcReport = read(retainerDir + 'commandcode/council-report-20261201T061158Z.html');
 
 write(
   'sample/retainer/index.html',
   pageChrome({
-    title: 'Solo consultant retainer: 2×2 comparison (OpenCode 2.4.3 & Codex 0.172.0)',
-    description: '2×2 comparison from a raw 3-sentence prompt across OpenCode 2.4.3 (deepseek-v4.1-flash-1017-fast) and Codex 0.172.0 (gpt-6.2-sol high): fair single-prompt baselines vs. 11-worker blind councils.',
+    title: 'Solo consultant retainer: 3×2 comparison (OpenCode, Codex & Command Code)',
+    description: '3×2 comparison from a raw 3-sentence prompt across OpenCode 2.4.3 (DeepSeek v4.1 Flash), Codex 0.172.0 (gpt-6.2-sol high), and Command Code 1.93.6 (GLM-5.3 on $10 GOAT): fair single-prompt baselines vs. 11-worker blind councils.',
     canonicalPath: '/sample/retainer/',
     depth: 2,
     activeNav: 'sample',
     breadcrumbHref: '../',
     breadcrumbLabel: 'Back to ClearFold example',
-    eyebrow: 'Example 2 · Raw 3-sentence prompt · 2×2 OpenCode 2.4.3 & Codex 0.172.0 comparison',
-    heading: 'Single prompt vs. blind council across two harnesses and models',
-    lead: 'Same messy 3-sentence solo consultant retainer question run four ways: OpenCode 2.4.3 (deepseek-v4.1-flash-1017-fast: 55.2 s baseline vs. 7.2 min council) and Codex 0.172.0 (gpt-6.2-sol high: 108.5 s baseline vs. 20.8 min council). Inspect how model choice changed the verdict and what 11 blind workers caught that even strong single prompts missed.',
+    eyebrow: 'Example 2 · Raw 3-sentence prompt · 3×2 OpenCode, Codex & Command Code comparison',
+    heading: 'Single prompt vs. blind council across three harnesses and models',
+    lead: 'Same messy 3-sentence solo consultant retainer question run six ways across three distinct model families: OpenCode 2.4.3 (DeepSeek v4.1 Flash: 55.2 s vs. 7.2 min), Codex 0.172.0 (gpt-6.2-sol high: 108.5 s vs. 20.8 min), and Command Code 1.93.6 ($10/mo GOAT, GLM-5.3: 111.9 s vs. 27.6 min). Inspect how model choice changed the verdict and how blind peer review even caught a coordinator brief defect in real time.',
     bodyHtml:
       `<div class="actions" style="margin-bottom:14px">` +
-      `<a class="button" href="report.html">Open OpenCode HTML report →</a>` +
-      `<a class="button" href="codex-report.html">Open Codex HTML report →</a>` +
+      `<a class="button" href="report.html">Open OpenCode report →</a>` +
+      `<a class="button" href="codex-report.html">Open Codex report →</a>` +
+      `<a class="button" href="commandcode-report.html">Open Command Code report →</a>` +
       `</div>` +
       `<div class="actions" style="margin-bottom:24px">` +
       `<a class="button secondary" href="transcript.md" download>OpenCode transcript ↓</a>` +
       `<a class="button secondary" href="single-prompt-baseline.md" download>OpenCode baseline ↓</a>` +
       `<a class="button secondary" href="codex-transcript.md" download>Codex transcript ↓</a>` +
       `<a class="button secondary" href="codex-baseline.md" download>Codex baseline ↓</a>` +
+      `<a class="button secondary" href="commandcode-transcript.md" download>Command Code transcript ↓</a>` +
+      `<a class="button secondary" href="commandcode-baseline.md" download>Command Code baseline ↓</a>` +
       `</div>` +
       renderMarkdown(retainerVerification.replace(/^#\s+.*\n+/, ''), { idPrefix: 'retainer' }) +
       `<details class="card-drawer" id="opencode-baseline-full" style="margin-top:24px"><summary>Read the verbatim OpenCode 2.4.3 single-prompt baseline (55.2 s)</summary><div class="rendered-md">${renderMarkdown(retainerBaseline, { idPrefix: 'oc-baseline' })}</div></details>` +
       `<details class="card-drawer" id="codex-baseline-full" style="margin-top:16px"><summary>Read the verbatim Codex 0.172.0 single-prompt baseline (108.5 s)</summary><div class="rendered-md">${renderMarkdown(retainerCodexBaseline, { idPrefix: 'cx-baseline' })}</div></details>` +
+      `<details class="card-drawer" id="commandcode-baseline-full" style="margin-top:16px"><summary>Read the verbatim Command Code 1.93.6 single-prompt baseline (111.9 s)</summary><div class="rendered-md">${renderMarkdown(retainerCcBaseline, { idPrefix: 'cc-baseline' })}</div></details>` +
       `<div class="actions" style="margin-top:24px"><a class="button" href="../../get-started/">Install the council →</a><a class="button secondary" href="../">See ClearFold Laundry example →</a></div>`,
   })
 );
 write(
   'sample/retainer/report.html',
-  decorateSavedReport(retainerReport, 'OpenCode 2.4.3 · DeepSeek v4.1 Flash · Nov 30, 2026', './', 'Back to Retainer 2×2 comparison')
+  decorateSavedReport(retainerReport, 'OpenCode 2.4.3 · DeepSeek v4.1 Flash · Nov 30, 2026', './', 'Back to Retainer 3×2 comparison')
 );
 write('sample/retainer/transcript.md', retainerTranscript);
 write('sample/retainer/single-prompt-baseline.md', retainerBaseline);
 write(
   'sample/retainer/codex-report.html',
-  decorateSavedReport(retainerCodexReport, 'Codex 0.172.0 · gpt-6.2-sol (high) · Nov 30, 2026', './', 'Back to Retainer 2×2 comparison')
+  decorateSavedReport(retainerCodexReport, 'Codex 0.172.0 · gpt-6.2-sol (high) · Nov 30, 2026', './', 'Back to Retainer 3×2 comparison')
 );
 write('sample/retainer/codex-transcript.md', retainerCodexTranscript);
 write('sample/retainer/codex-baseline.md', retainerCodexBaseline);
+write(
+  'sample/retainer/commandcode-report.html',
+  decorateSavedReport(retainerCcReport, 'Command Code 1.93.6 · GLM-5.3 ($10 GOAT) · Dec 1, 2026', './', 'Back to Retainer 3×2 comparison')
+);
+write('sample/retainer/commandcode-transcript.md', retainerCcTranscript);
+write('sample/retainer/commandcode-baseline.md', retainerCcBaseline);
 
 // robots.txt & sitemap.xml
 const canonicalPages = [
@@ -628,6 +641,7 @@ const canonicalPages = [
   '/sample/retainer/',
   '/sample/retainer/report.html',
   '/sample/retainer/codex-report.html',
+  '/sample/retainer/commandcode-report.html',
   '/when-to-use/',
   '/skill/',
   ...adapterList.map(([slug]) => `/skill/${slug}.html`),

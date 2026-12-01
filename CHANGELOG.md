@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 — 2026-12-01
+
+Adds a live end-to-end Command Code `1.93.6` (`zai-org/GLM-5.3` on the `$10/mo` GOAT plan) single-prompt baseline + 11-worker council run on the Solo Consultant Retainer prompt, reaching **5 of 5 supported harnesses (100% published end-to-end coverage across 5 distinct model families)**:
+
+- **3×2 comparison in `examples/consultant-retainer/` and `/sample/retainer/`:** Publishes the verbatim Command Code `1.93.6` single-prompt baseline (`111.9 s`), full `v0.8.0` council HTML report (`commandcode/council-report-20261201T061158Z.html`), and transcript (`27.61 min`) alongside OpenCode `2.4.3` (`deepseek-v4.1-flash-1017-fast`) and Codex `0.172.0` (`gpt-6.2-sol`, `high`). Shows how the council overturned two risky calls in `GLM-5.3`'s own single-prompt baseline (request draft + legal check before countering; walk away from a hollow term at any price in favor of a `20–25 hr` smaller retainer), how blind Reviewer 4 caught the coordinator's own `~10` vs. `5` freed-hours brief error in real time, and how all five blind reviewers surfaced distinct blind spots (known counterparty history, coterminous non-compete lapse on early termination/non-payment, decline risking existing revenue, the brief defect, and the partial-retainer structure).
+- **Command Code upgraded to Published end-to-end run (`llm-council/references/commandcode.md`):** Documents verified `cmd 1.93.6` behavior (`agent` / `agent_output` live schemas, parallel background batches `5` -> `2+3` -> foreground chair, `11/11` first-attempt completion, `0` worker tool uses with omitted `tools`, headless `--yolo` requirement, and honest disclosure that per-worker model IDs and mechanical parent-history proof are not exposed in `agent_output`).
+- **Version & release sync (`v0.9.0`):** Updated `SKILL.md`, all 15 role files (`portable-llm-council-version: 0.9.0`), pinned `install.md` links, runtime notes, site templates, `sitemap.xml`, and deterministic `portable-llm-council-bundle.zip` + `SHA256SUMS`.
+
 ## 0.8.0 — 2026-12-01
 
 Adds a live end-to-end Codex `0.172.0` (`gpt-6.2-sol`, `high` reasoning) single-prompt baseline + 11-worker council run on the exact same Solo Consultant Retainer prompt, upgrading **Codex** to **Published end-to-end run** (4 of 5 supported harnesses = 80%):
