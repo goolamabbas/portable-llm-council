@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Council Transcript: Retainer or $5,500 Counter</title>
+<style>
+:root { --fg:#1d1d1f; --muted:#5b5b62; --bg:#fbfbfd; --card:#ffffff; --line:#e3e3e8; --accent:#2b5bd7; --ok:#1f7a3d; --warn:#9a5b00; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#ededf2; --muted:#a3a3ad; --bg:#16161a; --card:#1f1f25; --line:#33333b; --accent:#8fb0ff; --ok:#7fd6a0; --warn:#f0c070; }
+}
+* { box-sizing: border-box; }
+body { margin:0; font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; line-height:1.25; margin: 0 0 8px; }
+h2 { font-size: 1.25rem; margin: 0 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 18px 0 8px; }
+section { background: var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 18px 8px; margin: 18px 0; }
+p, li { overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: .92rem; margin-bottom: 14px; }
+.verdict { border-left: 5px solid var(--accent); background: var(--card); border-radius: 10px; padding: 16px 18px; margin: 18px 0; border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+.verdict h2 { border: 0; margin: 0 0 6px; font-size: 1.05rem; color: var(--accent); }
+.status { display:inline-block; padding:2px 10px; border-radius:999px; background: rgba(31,122,61,.12); color: var(--ok); font-weight:600; font-size:.9rem; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: 7px 9px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+th { color: var(--muted); font-weight: 600; }
+code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: rgba(127,127,140,.14); padding: 1px 4px; border-radius: 4px; }
+details.worker { border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; padding: 0 12px; }
+details.worker > summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+details.worker > .worker-body { padding: 0 0 10px; }
+ul, ol { padding-left: 1.25rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>LLM Council Transcript: Retainer or $5,500 Counter</h1>
+<div class="meta"><span class="status">Status: Complete</span> &nbsp; Timestamp 20261201T035942Z &nbsp; Lite record &middot; five advisors, five blind reviews, one chair</div>
+<div class="verdict"><h2>Question</h2><p>A freelancer's biggest client offers a $4,500/month, 12-month retainer that would cover all living expenses, requiring 30 hours/week and a non-compete covering fintech work. The freelancer currently earns about $3,800/month across four smaller clients at about 35 hours/week, with bumpy income. Should they accept the retainer as offered, or counter with $5,500/month?</p>
+<h2>Verdict</h2><p>Do not accept the $4,500 retainer as offered, and do not drop the other clients yet. Counter at $5,500 while keeping the four current clients in place, and make the non-compete scope and termination terms part of the negotiation. Two conditions are decisive and must be resolved before any commitment: (1) whether the biggest client's current pay sits inside or outside the $3,800 baseline, and (2) the exact non-compete text (duration, geography, definition of "fintech"). If the baseline excludes the biggest client, the retainer may be a pay cut or additive, which would reverse this recommendation. This is a recommendation to proceed to verification and a counter, not approval to accept or to release clients.</p></div>
+<h1>LLM Council Transcript: Retainer or $5,500 Counter</h1>
+<p><strong>Status:</strong> Complete <strong>Timestamp (UTC):</strong> 20261201T035942Z <strong>Mode:</strong> Lite record (default). Forensic audit mode was not requested. <strong>Skill version:</strong> llm-council 0.10.0 (role files <code>council-advisor</code>, <code>council-reviewer</code>, <code>council-chair</code> all carry marker <code>0.10.0</code>)</p>
+<section><h2>Original question</h2>
+<p>A freelancer's biggest client offers a $4,500/month, 12-month retainer that would cover all living expenses, requiring 30 hours/week and a non-compete covering fintech work. The freelancer currently earns about $3,800/month across four smaller clients at about 35 hours/week, with bumpy income. Should they accept the retainer as offered, or counter with $5,500/month?</p>
+<p>The request was run non-interactively. Missing details were handled as explicit conditional assumptions in the brief, not as questions.</p>
+</section>
+<section><h2>Checked brief and sources</h2>
+<p><strong>Objective (assumed):</strong> Maximize the owner's financial security and sustainable earnings over the next 12 months and beyond, while protecting career optionality and wellbeing.</p>
+<p><strong>Current situation (facts as stated by the owner):</strong></p>
+<ul><li>Current income: about $3,800/month gross across four smaller clients.</li><li>Current workload: about 35 hours/week.</li><li>Current income is "bumpy" (variable month to month; exact variance not given).</li></ul>
+<p><strong>Offer (facts as stated):</strong></p>
+<ul><li>Biggest client offers a 12-month retainer at $4,500/month.</li><li>The retainer would cover all of the owner's living expenses.</li><li>Required: 30 hours/week.</li><li>Required: a non-compete covering fintech work.</li></ul>
+<p><strong>Counter option:</strong> $5,500/month for the same terms.</p>
+<p><strong>Checked derived figures</strong> (recomputed with a deterministic calculation, 52 weeks/yr = 4.333 weeks/month):</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Figure</th>
+<th>Value</th>
+</tr></thead><tbody>
+<tr><td>Current annual income</td><td>$45,600</td></tr>
+<tr><td>Current effective rate ($3,800 / 151.67 h)</td><td>about $25.05/h</td></tr>
+<tr><td>Retainer annual value</td><td>$54,000 (+$8,400/yr, +$700/mo vs current)</td></tr>
+<tr><td>Retainer effective rate ($4,500 / 130 h)</td><td>about $34.62/h</td></tr>
+<tr><td>Counter annual value</td><td>$66,000 (+$20,400/yr, +$1,700/mo vs current)</td></tr>
+<tr><td>Counter effective rate ($5,500 / 130 h)</td><td>about $42.31/h</td></tr>
+<tr><td>Counter vs retainer</td><td>+$1,000/mo, +$12,000/yr (about 22%)</td></tr>
+<tr><td>Hours freed under retainer</td><td>5 h/week (about 21.67 h/month)</td></tr>
+<tr><td>Retainer rate if the owner kept 35 h/week</td><td>about $29.67/h (reference only)</td></tr>
+</tbody></table></div>
+<p><strong>Assumptions (conditional, explicit):</strong></p>
+<ul><li>A1: Accepting the retainer means the other four clients are largely dropped or reduced to fit within the remaining 5 hours/week.</li><li>A2: All figures are comparable gross amounts. Tax, benefits, and self-employment costs are not given.</li><li>A3: The $4,500 is the full amount for 30 hours/week (no bonus, expense reimbursement, or scope-creep clause).</li><li>A4: The non-compete's duration, geography, and definition of "fintech" are unknown and may outlast the 12-month term.</li><li>A5: Current living expenses are at or below $4,500/month (the brief says the retainer covers them; no exact figure given).</li><li>A6: The client's willingness to accept $5,500 is unknown.</li><li>A7: Whether the owner has fintech clients or pipeline now is unknown.</li></ul>
+<p><strong>Unknowns that materially affect the choice:</strong> exact monthly variance of current income; savings buffer; non-compete scope, duration, and carve-outs; likelihood the client expands, cuts, or pays late; early-termination terms and notice; the client's reaction to a counter; health insurance and benefits; the owner's preferences about the work and about fintech. Also open: whether the biggest client's current pay is already inside the $3,800 baseline. The brief's wording ("four smaller clients") suggests it is not, but the 35-hour total makes that less likely.</p>
+<p><strong>Sources:</strong> The brief is the only source. No web or external facts were gathered.</p>
+</section>
+<section><h2>Lens mapping (revealed)</h2>
+<p>The advisors were anonymized for the chair and reviewers. The coordinator reveals the mapping here.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Anonymous ID</th>
+<th>Lens</th>
+</tr></thead><tbody>
+<tr><td>Response 1</td><td>Outsider</td></tr>
+<tr><td>Response 2</td><td>Expansionist</td></tr>
+<tr><td>Response 3</td><td>Contrarian</td></tr>
+<tr><td>Response 4</td><td>Executor</td></tr>
+<tr><td>Response 5</td><td>First Principles Thinker</td></tr>
+</tbody></table></div>
+<p>The canonical anonymous slots were assigned with a seeded shuffle (seed <code>20261201</code>, Python <code>random.shuffle</code>). The seed is recorded so the assignment can be reproduced.</p>
+</section>
+<section><h2>Advisor answers</h2>
+<p>Five advisors ran concurrently, each with the same checked brief and one lens. No peer answers were shared.</p>
+<details class="worker"><summary>Response 1 (Outsider)</summary><div class="worker-body">
+<p><strong>Terms an outsider would need decoded</strong></p>
+<ul><li><strong>Retainer:</strong> A fixed monthly fee for reserved availability, not tied to deliverables. The owner keeps the risk if the client shrinks scope, and the brief does not say whether the client can end it early or on what notice.</li><li><strong>Effective rate:</strong> The $34.62 and $42.31 figures assume all 130 monthly hours are paid work. Unbilled admin, sales, and revision time are excluded, and the same gap applies to the current $25.05.</li><li><strong>Non-compete and "fintech":</strong> Neither is defined. If "fintech" covers adjacent work, the restriction could cost clients beyond this one, and it may outlast the 12-month term.</li><li><strong>Gross and "covers living expenses":</strong> The $4,500 is pre-tax. Whether it covers expenses depends on tax, health insurance, and retirement costs, none of which are given. Comparing $3,800 and $4,500 gross is not like-for-like.</li><li><strong>"Bumpy":</strong> Without a variance figure, the stability benefit cannot be measured. A $3,800 average could include months near zero.</li></ul>
+<p><strong>How the gaps could change the decision</strong></p>
+<ul><li>If the owner can keep part of the four smaller clients (A1), the retainer is not a simple swap and the counter carries less risk.</li><li>If the non-compete blocks fintech work the owner expects to win, the true cost may exceed the $8,400 per year shown, and the retainer could be worse than it looks.</li><li>If health insurance is not included, the extra $1,700 per month in the counter may be necessary, not optional.</li></ul>
+<p><strong>Verify before committing</strong></p>
+<ol><li>Obtain the non-compete text: duration, geography, the definition of fintech, and any carve-outs.</li><li>Obtain the termination clause and whether any notice period is paid.</li><li>Compute after-tax, benefits-adjusted monthly income for each option.</li><li>Pull 12 months of actual invoices to measure variance and the worst month.</li><li>Confirm the cash buffer in months of expenses.</li></ol>
+<p><strong>Likely client response</strong></p>
+<p>A client paying $4,500 for 30 hours plus exclusivity probably values the non-compete and reserved capacity. A $5,500 counter may be refused outright or met with a narrower non-compete rather than more pay. Asking to narrow the restriction may be more achievable than asking for price.</p>
+<p><strong>Least reversible commitment</strong></p>
+<p>Dropping the four other clients and signing a 12-month non-compete. Lapsed relationships are hard to rebuild, and the restriction limits alternatives during the term. The price can be renegotiated at renewal; the exclusivity is much harder to undo.</p>
+</div></details>
+<details class="worker"><summary>Response 2 (Expansionist)</summary><div class="worker-body">
+<p><strong>Overlooked upside: the non-compete may be the costliest term.</strong></p>
+<p>The brief frames the choice as money versus stability, but the largest long-run upside may be the fintech carve-out. If the owner has fintech demand or a credible path into it (unknown, per A7), the non-compete closes off the highest-value adjacent market for at least 12 months and possibly longer (A4). Scope, duration, and carve-outs are therefore worth more negotiating effort than the $1,000 monthly gap between the two numbers.</p>
+<p><strong>If the retainer works better than expected</strong></p>
+<p>Suppose the client is stable, pays on time, and the owner delivers well. The 5 freed hours per week (about 21.7 per month) become a real asset. At the counter rate of about $42/hour, even a modest new engagement using those hours would add roughly $900/month. That is an assumption, not a fact: it requires demand the owner can actually win. Still, a single well-run anchor client also gives credible references and a stronger case for raising rates with others.</p>
+<p><strong>Counter-party response</strong></p>
+<p>A $5,500 counter is an anchor, not a demand for acceptance. The client's willingness is unknown (A6). A likely response is to trade price against the non-compete: they may accept a higher rate if the fintech restriction is narrowed to direct competitors, or they may hold firm on the non-compete and push back on price. The owner should decide in advance which term is more valuable and be willing to concede the other.</p>
+<p><strong>Least reversible commitment</strong></p>
+<p>Dropping the four smaller clients is the hardest step to undo, since those relationships and their pipeline may not return once the retainer ends. The non-compete is close behind if it outlasts the term. Before signing, the owner should confirm early-termination rights (A-unknown in the brief) and whether the non-compete survives them.</p>
+<p><strong>Recommendation for exploration</strong></p>
+<p>Counter at $5,500 and negotiate the non-compete as a separate line item. Do not drop the other clients until the retainer is signed and the termination terms are clear. If the owner has no fintech plans, a narrow non-compete costs little. If they do, that clause is the upside worth protecting.</p>
+</div></details>
+<details class="worker"><summary>Response 3 (Contrarian)</summary><div class="worker-body">
+<p><strong>Most vulnerable assumption: A1, that the other four clients largely go away.</strong> The income gain depends on it. The owner earns $3,800/month from four clients in 35 hours. The retainer leaves 5 hours. If all four must be dropped, the net gain is $700/month, and the owner trades a bumpy income for one client's payment. If the owner can keep two or three at reduced volume, the comparison changes. Until that is known, the $54,000 retainer figure is a ceiling, not a forecast.</p>
+<p><strong>Failure modes that are real, not manufactured:</strong></p>
+<ol><li><strong>Sequencing.</strong> Releasing the four clients before the retainer is signed is the least reversible step. If the counter is refused, the client re-scopes, or the deal stalls, the owner has no income base.</li></ol>
+<ol><li><strong>Single-payer concentration.</strong> If the retainer covers all living expenses, one late payment or early termination is a single point of failure. The stability benefit holds only if payment terms and termination notice are written in. Both are unknown.</li></ol>
+<ol><li><strong>Scope drift.</strong> At 35 hours, the retainer pays about $29.67/hour, still above the current $25.05 but well below the $34.62 headline. Unwritten overflow is the usual way retainer rates erode, so the 30-hour cap needs to be explicit.</li></ol>
+<ol><li><strong>Non-compete.</strong> Duration, geography, and the definition of "fintech" are unknown (A4, A7). A clause that runs past 12 months, or reaches fintech-adjacent work, could block the owner's best alternative exactly when the retainer ends. This may matter more than the $1,700/month gap between the two options.</li></ol>
+<p><strong>Counter risk.</strong> The client's response to $5,500 is unknown (A6). A budget-constrained client may settle near $5,000 or treat the counter as a reason to reopen scope. Either outcome is survivable only if the other clients are still active. The counter costs little if the owner has not yet released them.</p>
+<p><strong>Least reversible commitment:</strong> the 12-month non-compete combined with dropping the four clients. Before committing, the owner should confirm the savings buffer (A5 and the expense figure), since a bumpy-income year with no buffer is the case where the single-payer risk bites hardest.</p>
+<p><strong>Recommendation from this lens:</strong> keep the other clients in place until the signed terms fix the hour cap, payment terms, termination notice, and a narrowed non-compete. Then counter. If the client refuses to narrow the non-compete, that refusal is the most informative signal in the decision.</p>
+</div></details>
+<details class="worker"><summary>Response 4 (Executor)</summary><div class="worker-body">
+<p><strong>Feasibility first: is the $3,800 figure inclusive of the biggest client?</strong> The brief describes the $3,800 as coming from "four smaller clients," which suggests the retainer client is currently outside that number. If so, the comparison changes. The retainer might be additive rather than a replacement, and assumption A1 (dropping the other four) may be wrong. Confirm this before running any comparison.</p>
+<p><strong>Dependencies, in rough order (1 to 5 days):</strong></p>
+<ol><li><strong>Get the offer in writing.</strong> Confirm the termination clause and notice period, payment terms and late-payment remedies, and whether 30 hours/week is a cap or a floor.</li><li><strong>Read the non-compete.</strong> Duration, geography, and the definition of "fintech" determine its real cost. If it runs past 12 months or covers adjacent work, the true cost exceeds the $700/month premium. This is the term most likely to be hard to unwind.</li><li><strong>Inventory the four smaller clients.</strong> Check notice periods, what each pays, and whether any can be kept within 5 hours/week. Dropping clients is hard to reverse. Rebuilding a pipeline could take months.</li><li><strong>Check runway.</strong> Count months of expenses in savings. This determines how much the "bumpy" income actually threatens the owner and whether the retainer's stability justifies the concentration risk.</li></ol>
+<p><strong>Counter mechanics.</strong> $5,500 is 22% above the offer. It can be sent within a day. The likely client responses are a split at roughly $5,000, or holding $4,500 while narrowing the non-compete. Before countering, set a floor and decide whether a narrower non-compete is worth more to the owner than the extra $500/month. The client's budget and alternatives are unknown, so a counter could be declined or could cause the offer to be withdrawn.</p>
+<p><strong>Least reversible commitment:</strong> signing the non-compete and releasing the other clients. Rate and terms can be renegotiated later. Those two steps cannot easily be undone.</p>
+<p><strong>Practical first step:</strong> Within 48 hours, request the full contract, including termination and non-compete language, and confirm whether the $3,800 includes the biggest client. Do not send a counter or notify the other clients until both answers are in hand.</p>
+</div></details>
+<details class="worker"><summary>Response 5 (First Principles Thinker)</summary><div class="worker-body">
+<p><strong>Reframing the problem.</strong> The brief treats this as a price question: $4,500 or $5,500. The stated objective points to a different problem. The owner needs income that is stable enough to cover living costs while keeping hours and career options open. Price is one lever among several. Concentration, non-compete scope, and term length are others.</p>
+<p><strong>Facts versus assumptions.</strong> The brief states that the retainer is $4,500 for 30 hours, covers living expenses, and carries a fintech non-compete. The $700/month gain over current income is real only if the four smaller clients are dropped (A1). The brief also does not say whether the biggest client is already in the $3,800 baseline. If that client's pay is additive, the baseline is understated and the retainer may be a pay cut. That would reverse the analysis, so it should be resolved first.</p>
+<p><strong>Calculation check.</strong> The retainer implies $34.62/hour against $25.05/hour now. The 5 freed hours (about 21.7/month) could earn roughly $540/month at the current rate, if non-fintech work exists. A fair comparison is therefore about $5,040/month for the retainer plus freed-time work, versus $4,500 for the retainer alone. The counter is $1,000/month above the offer ($12,000/year), about 22% higher, with identical hours and restrictions.</p>
+<p><strong>Least reversible commitment.</strong> Exiting the four clients combined with the non-compete. Those relationships and any fintech pipeline are costly to rebuild within 12 months, and the non-compete may outlast the term (A4). Price can be renegotiated later. This cannot easily be undone.</p>
+<p><strong>Likely response from the client.</strong> A 22% counter on a single retainer will probably draw a middle figure or a firm insistence on the non-compete. The client's budget and alternatives are unknown (A6), so the counter could also end the offer.</p>
+<p><strong>Suggested test.</strong> If $4,500 covers expenses (A5, unverified), the extra $1,000 is buffer, not necessity. The owner might get more value by trading for a narrower non-compete (shorter, fintech defined tightly, carve-outs) or an early-termination clause than by pressing on price. Ask which term matters most before spending negotiating capital on the number.</p>
+</div></details>
+</section>
+<section><h2>Blind peer review</h2>
+<p>Five fresh reviewers each received the shared brief and all five anonymized answers. Each reviewer saw the answers under local labels <code>Response A</code> to <code>Response E</code> in a balanced, non-cyclic reading order. No reviewer saw lens names, the identity mapping, other reviews, or a coordinator preference.</p>
+<p>Local-to-canonical mappings are below. Canonical IDs are the anonymous slots <code>Response 1</code> to <code>Response 5</code> from the lens mapping table.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Reviewer</th>
+<th>Presentation order</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>12534</td><td>Response 1</td><td>Response 2</td><td>Response 5</td><td>Response 3</td><td>Response 4</td></tr>
+<tr><td>2</td><td>23145</td><td>Response 2</td><td>Response 3</td><td>Response 1</td><td>Response 4</td><td>Response 5</td></tr>
+<tr><td>3</td><td>34251</td><td>Response 3</td><td>Response 4</td><td>Response 2</td><td>Response 5</td><td>Response 1</td></tr>
+<tr><td>4</td><td>45312</td><td>Response 4</td><td>Response 5</td><td>Response 3</td><td>Response 1</td><td>Response 2</td></tr>
+<tr><td>5</td><td>51423</td><td>Response 5</td><td>Response 1</td><td>Response 4</td><td>Response 2</td><td>Response 3</td></tr>
+</tbody></table></div>
+<details class="worker"><summary>Reviewer 1 (presentation order 12534; A=Response 1, B=Response 2, C=Response 5, D=Response 3, E=Response 4)</summary><div class="worker-body">
+<ol><li>Strongest: C (= Response 5). It recomputes the key figures correctly: the freed-hour value (about $540/month at the current rate) and the counter's premium over the offer ($1,000/month, about 22%). It separates stated facts from assumptions, and it flags the baseline question, whether the biggest client is already inside the $3,800, which could reverse the analysis. Its suggested test is concrete.</li></ol>
+<ol><li>Weakest: D (= Response 3). It cites "the $1,700/month gap between the two options." The gap between the retainer ($4,500) and the counter ($5,500) is $1,000. The $1,700 figure is the counter versus current income, so D inflates the non-compete's relative weight. A's "extra $1,700 per month in the counter" has the same ambiguity.</li></ol>
+<p>The most consequential unconventional claim is E's (= Response 4): the $3,800 excludes the biggest client, so the retainer would be additive. Tested against the brief, the wording ("across four smaller clients") supports it. The hours arithmetic cuts against it: the brief's 5 freed hours assume the 35-hour workload is the whole base being replaced. If the biggest client were additive, the owner would be working more than 35 hours, or the figures are inconsistent. This is an open question to resolve, not an established fact. If confirmed, it would undercut assumption A1 and lower the counter's risk.</p>
+<ol><li>No additional universal gap identified. C and E raise the baseline question. Most responses address the non-compete and sequencing. E raises cap-versus-floor on hours, and D raises scope drift, so that point is covered.</li></ol>
+</div></details>
+<details class="worker"><summary>Reviewer 2 (presentation order 23145; A=Response 2, B=Response 3, C=Response 1, D=Response 4, E=Response 5)</summary><div class="worker-body">
+<ol><li>Strongest: D (= Response 4). It isolates the fact most likely to reverse the analysis. The brief calls the retainer client the "biggest" client but says current income comes from "four smaller clients," so that client's existing payments may sit outside the $3,800 baseline. D then orders the steps by reversibility (terms in writing, non-compete, client inventory, runway) and says not to counter or notify clients until those answers are in. E (= Response 5) reaches the same point with a useful reframing, but D is more actionable.</li></ol>
+<ol><li>Weakest error: B (= Response 3). B cites a "$1,700/month gap between the two options." The gap between $4,500 and $5,500 is $1,000/month. The $1,700 figure is the counter against current income. This is a calculation error, and it overstates the stakes of the non-compete in B's argument. B's other figures check out, including $29.67/hour at 35 hours and $700/month net if all four clients drop.</li></ol>
+<p>Most consequential unconventional claim: D's additive-retainer reading (= Response 4). Test against the brief: the brief supports treating the four smaller clients as the baseline, but it never says whether the biggest client already pays the owner. This is a disputed assumption, not an arithmetic error. If true, the $700/month gain is overstated and the retainer could be a pay cut, which would reverse the recommendation. The council should confirm it before relying on any comparison.</p>
+<ol><li>Missed by all five: No response computes net, after-tax, benefits-adjusted income for each option, although C recommends doing so (C = Response 1). The non-compete's dollar cost is also thin: A and B flag it, but none estimates the value of fintech work it could block. Other gaps (savings buffer, termination terms, payment terms) are covered by at least one response, so no additional gap beyond these two is needed.</li></ol>
+</div></details>
+<details class="worker"><summary>Reviewer 3 (presentation order 34251; A=Response 3, B=Response 4, C=Response 2, D=Response 5, E=Response 1)</summary><div class="worker-body">
+<ol><li>Strongest: B (= Response 4). It tests the brief's own wording. The brief places the $3,800 across "four smaller clients," so the biggest client may sit outside the baseline. Its sequencing follows from the reversibility question: confirm terms, then counter, and do not release clients until the answers are in. The 48-hour first step is specific and actionable.</li></ol>
+<ol><li>Weakest error: A (= Response 3). It calls the gap between the two options $1,700/month. The gap between $4,500 and $5,500 is $1,000. The $1,700 figure is the counter measured against current income, and E's (= Response 1) "extra $1,700 per month in the counter" has the same ambiguity. The unconventional claim that would most change the recommendation is B's (= Response 4) additive reading. Tested against the brief: if the 35-hour workload covers only the four smaller clients, a 30-hour retainer would total 65 hours/week, which is not feasible without dropping clients. The brief's hours therefore mostly support A1, and B should have raised this constraint itself. The calculations in C and D check out.</li></ol>
+<ol><li>Not entirely. Tax and benefits appear only in E (= Response 1). Partial retention of the other clients appears in A and B. No response weighs wellbeing from the 5 freed hours, though the objective names it. None proposes trading hours for price, such as 25 hours at $4,500, as a counter. No additional gap identified beyond these.</li></ol>
+</div></details>
+<details class="worker"><summary>Reviewer 4 (presentation order 45312; A=Response 4, B=Response 5, C=Response 3, D=Response 1, E=Response 2)</summary><div class="worker-body">
+<ol><li>Strongest: Response A (= Response 4). It catches a textual problem in the brief. The $3,800 is described as coming from "four smaller clients," while the retainer comes from the separate "biggest client," so the baseline may exclude current biggest-client income. A then sequences verification (get the contract, read the non-compete, inventory clients, check runway) before any counter or client exit. Its reasoning is grounded in the brief's wording.</li></ol>
+<ol><li>Weakest and the claim to test. Responses C and D both put the counter premium over the retainer at $1,700/month (C = Response 3, D = Response 1). The correct figure is $1,000 ($5,500 minus $4,500). The $1,700 is the counter's gain over current income. This error weakens C's "gap" argument and D's health-insurance argument. The claim that would most change the recommendation is A's (= Response 4): the biggest client's pay is additive to $3,800, so the retainer may be a pay cut. The brief partly supports this, since the $3,800 is "across four smaller clients." But the 35-hour total workload conflicts with it unless the biggest client uses no current hours. The claim is plausible but unverified, and it would change the $45,600 baseline. It should be resolved first.</li></ol>
+<ol><li>Gap missed by all five. None asks whether existing fintech work among the four smaller clients would violate the non-compete. If it would, the "drop the other four" step may be forced, or the non-compete could cost current income, not just future opportunities. The brief leaves this open (A7), and it bears directly on the least reversible step all five identify.</li></ol>
+</div></details>
+<details class="worker"><summary>Reviewer 5 (presentation order 51423; A=Response 5, B=Response 1, C=Response 4, D=Response 2, E=Response 3)</summary><div class="worker-body">
+<ol><li>Strongest: Response A (= Response 5). Its figures check out ($540/month for freed hours, a $1,000 counter gap, 22%, and a $5,040 versus $4,500 comparison). It also flags that the $3,800 baseline may exclude the biggest client, which could reverse the analysis, and it proposes non-price levers such as non-compete scope and termination terms. Response C (= Response 4) is close behind for its sequencing.</li></ol>
+<ol><li>Weakest error: Response E (= Response 3). It cites a "$1,700/month gap between the two options." That is the counter's gain over current income. The gap between the counter and the retainer is $1,000/month. This is a calculation slip, but it overstates the price stakes it weighs against the non-compete.</li></ol>
+<p>Most consequential unconventional claim: that the biggest client sits outside the $3,800 baseline (raised by A (= Response 5) and C (= Response 4)). The brief's wording ("$3,800 across four smaller clients") supports this. However, the stated 35-hour workload would then have to exclude that client's hours too, which makes it less likely. The brief does not resolve it. If the client is currently paid above $4,500, the retainer is a pay cut and the recommendation flips, so this must be confirmed before deciding.</p>
+<ol><li>Shared gaps. Tax, self-employment costs, and health insurance appear only in B (= Response 1). No response builds the after-tax, benefits-adjusted comparison that the stated objective requires. No response asks about the owner's own preferences regarding the work or about fintech, which the brief lists as unknown and which bear directly on career optionality and wellbeing.</li></ol>
+</div></details>
+</section>
+<section><h2>Chair verdict</h2>
+<p><strong>Opening verdict:</strong> Do not accept the $4,500 retainer as offered, and do not drop the other clients yet. Counter at $5,500 while keeping the four current clients in place, and make the non-compete scope and termination terms part of the negotiation. Two conditions are decisive and must be resolved before any commitment: (1) whether the biggest client's current pay sits inside or outside the $3,800 baseline, and (2) the exact non-compete text (duration, geography, definition of "fintech"). If the baseline excludes the biggest client, the retainer may be a pay cut or additive, which would reverse this recommendation. This is a recommendation to proceed to verification and a counter, not approval to accept or to release clients.</p>
+<h3>Where the Council Agrees</h3>
+<ul><li><strong>The least reversible step is releasing the four smaller clients and signing a 12-month exclusivity.</strong> All five responses identify this, and it is the central reason for sequencing. Rates can be renegotiated at renewal; lost pipeline and restricted fintech work are hard to recover.</li><li><strong>The key unknowns are the non-compete scope, termination and notice terms, payment reliability, and the savings buffer.</strong> Most responses ask for these before committing, and none treats the brief as sufficient to decide on price alone.</li><li><strong>The counter is an anchor, not a demand, and the client's response is unknown.</strong> Responses expect either a middle figure near $5,000 or a trade of price against narrower restrictions.</li><li><strong>The figures that matter are the ones in the brief.</strong> Current effective rate is about $25.05/hour; the retainer is about $34.62/hour at 30 hours; the counter is about $42.31/hour; the 5 freed hours are about 21.7/month; the counter adds $1,000/month (about 22%) over the retainer, and the retainer adds $8,400/year over current income. The retainer alone yields +$700/month against current income.</li></ul>
+<h3>Where the Council Clashes</h3>
+<ul><li><strong>Price versus non-compete as the main lever.</strong> Response 2 and Response 5 argue the non-compete may be the costlier term, and that the $1,000 price gap is smaller than the fintech upside it could block. Response 1 and Response 3 agree the restriction matters but treat price and exclusivity as separate issues. Response 5 proposes trading for narrower restrictions rather than pressing on price. This disagreement is about relative value and is not settled: it depends on whether the owner has fintech demand (A7), which is unknown.</li><li><strong>Whether the biggest client is inside the baseline.</strong> Responses 4 and 5 treat the wording "$3,800 across four smaller clients" as evidence that the retainer client's current pay is additive, which could make the retainer a pay cut. Responses 1, 2, and 3 assume the baseline is the full current income. The 35-hour total argues against additive pay: a 30-hour retainer on top of 35 hours would be 65 hours/week, which is not feasible without dropping work. The reviews split on this. The conflict is real and unresolved; the brief does not settle it.</li><li><strong>Whether to keep the other clients during the counter.</strong> Response 3 and Response 4 say keep them until terms are signed. Response 2 says do not drop them until the retainer is signed. Response 1 and Response 5 focus on the exit as the irreversible step. These converge in practice: retain the four clients until signed terms are in hand.</li><li><strong>Whether the non-compete can be narrowed.</strong> Response 1 and Response 2 expect the client to prefer narrowing the restriction over raising price. Response 3 treats a refusal to narrow as the most informative signal. Response 5 is less confident. No response has evidence on the client's position.</li></ul>
+<h3>Blind Spots the Council Caught</h3>
+<ul><li><strong>The baseline question (biggest client inside or outside the $3,800).</strong> Not asked in the original brief's framing, and only surfaced by peer review. If the client is outside, the $700/month "gain" is overstated and the retainer could reduce total income. This is the most consequential unconventional claim. It is plausible from the wording but contradicted by the hours arithmetic, so it needs a direct check (the owner's invoices for the last 12 months).</li><li><strong>Single-payer concentration.</strong> If the retainer covers all living expenses, one late payment or early termination is a single point of failure. Termination notice and payment terms determine whether the stability benefit is real.</li><li><strong>Scope drift on the 30-hour cap.</strong> Unwritten overflow is the usual way retainer rates erode. The effective rate at 35 hours would be about $29.67, not $34.62. The cap must be explicit.</li><li><strong>Non-compete affecting current work.</strong> Reviewer 4 flagged that existing fintech work among the four smaller clients could be affected. This is open (A7) and could force an exit or cost current income.</li><li><strong>Unverified tax, benefits, and health insurance.</strong> No response built an after-tax, benefits-adjusted comparison, though the objective requires it. The brief's $4,500 and $5,500 are gross.</li><li><strong>Wellbeing and the owner's own preferences</strong> about fintech and the work itself are named in the objective but not weighed.</li></ul>
+<p>Note on figures: the reviews identified a $1,700 vs. $1,000 error in some responses. The correct counter-versus-retainer gap is $1,000/month. The $1,700 figure is the counter versus current income and is not used as a price gap here.</p>
+<h3>The Recommendation</h3>
+<p><strong>Choose: counter, do not accept as offered, and do not release the other clients yet.</strong></p>
+<p>Reasons:</p>
+<ol><li>The retainer's gain over current income is modest (+$700/month, +$8,400/year) and rests on dropping four clients (A1), which is the least reversible step.</li><li>The counter adds $1,000/month for identical hours and restrictions. That is a meaningful premium at 22%, and the client's alternatives are unknown.</li><li>The non-compete may carry more value than the price gap, so the counter should include narrowing its scope, duration, and carve-outs, and a termination clause with paid notice.</li><li>The evidence cannot yet settle whether the retainer is additive or a replacement. That is the decisive check, and it must come before any counter is sent or clients are notified.</li></ol>
+<p><strong>Decisive conditions (must hold before proceeding):</strong></p>
+<ul><li>The baseline is confirmed: the owner's 12-month invoices show whether the biggest client is inside the $3,800.</li><li>The non-compete text is known. If it covers fintech for longer than 12 months or reaches work the owner expects to win, the owner should reject or narrow it before accepting.</li><li>Termination notice and payment terms are written in.</li><li>The 30-hour cap is written in.</li><li>The savings buffer covers enough months of expenses to absorb one late payment or early termination.</li></ul>
+<p>If the baseline check shows the biggest client is additive (current pay above $4,500), the retainer is a pay cut and the recommendation flips to refusing the retainer. If the non-compete cannot be narrowed and blocks fintech work the owner would otherwise win, the decision leans toward declining the exclusivity.</p>
+<p><strong>Feasibility checks still open (this is not approval to proceed):</strong> baseline, non-compete text, termination terms, payment terms, cap, savings buffer, tax and benefits.</p>
+<h3>The One Thing to Do First</h3>
+<p>Within 48 hours, request the full written contract from the client, including the non-compete (duration, geography, definition of "fintech", carve-outs), termination and notice terms, payment terms, and the 30-hour cap. Also pull the last 12 months of invoices to confirm whether the biggest client's pay is already inside the $3,800. Send no counter and notify no other clients until both are in hand.</p>
+</section>
+<section><h2>Coordinator checks (decision-critical)</h2>
+<p>Performed before writing these files. Worker text is reproduced unchanged above; the checks below are the coordinator's.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Check</th>
+<th>Result</th>
+</tr></thead><tbody>
+<tr><td>Retainer annual: 4,500 x 12</td><td>54,000. Matches.</td></tr>
+<tr><td>Current annual: 3,800 x 12</td><td>45,600. Matches.</td></tr>
+<tr><td>Retainer gain vs current: 54,000 - 45,600</td><td>8,400/yr, 700/mo. Matches.</td></tr>
+<tr><td>Counter annual: 5,500 x 12</td><td>66,000. Matches.</td></tr>
+<tr><td>Counter vs retainer: 5,500 - 4,500</td><td>1,000/mo, 12,000/yr. Matches.</td></tr>
+<tr><td>Counter premium as share of retainer: 1,000 / 4,500</td><td>22.2%. Matches "about 22%".</td></tr>
+<tr><td>Hours/month: 52/12 x 35 and x 30</td><td>151.67 and 130.0. Matches.</td></tr>
+<tr><td>Effective rates: 3,800/151.67, 4,500/130, 5,500/130</td><td>$25.05, $34.62, $42.31. Matches.</td></tr>
+<tr><td>Retainer rate at 35 h: 4,500/151.67</td><td>$29.67. Matches.</td></tr>
+<tr><td>Freed hours: 5 x 52/12</td><td>21.67/mo. Matches.</td></tr>
+<tr><td>Freed-hour value at $25.05: 21.67 x 25.05</td><td>about $543, reported as "about $540". Matches.</td></tr>
+<tr><td>Freed-hour value at $42: 21.67 x 42</td><td>about $910, reported as "roughly $900". Matches.</td></tr>
+<tr><td>Hours sum if additive: 35 + 30</td><td>65 h/week. Arithmetic correct; feasibility is a judgment.</td></tr>
+</tbody></table></div>
+<p><strong>Qualification.</strong> Two advisor responses describe the counter's premium as $1,700/month in the context of the gap between the two options. The correct gap is $1,000/month; $1,700 is the counter over current income. Response 3 (Contrarian) uses it as a gap explicitly. Response 1 (Outsider) says "extra $1,700 per month in the counter," which is ambiguous. The chair's verdict uses $1,000 and does not depend on the error. Advisor text is kept unchanged above, and the error is recorded here.</p>
+<p><strong>Qualification on the chair's attribution.</strong> In "Where the Council Clashes," the chair attributes to Responses 2 and 5 the argument that the non-compete may be the costlier term. Response 5 (First Principles) argues that price is one lever among several and proposes narrowing restrictions, which is close to but not identical to that claim. The substance of the clash stands; the attribution is loose.</p>
+<p><strong>Recommendation readiness.</strong> The numeric checks do not undermine the recommendation. The recommendation is conditional on one unresolved fact (whether the biggest client's pay is inside the $3,800 baseline). It is presented as conditional, not as ready to act on without that check.</p>
+</section>
+<section><h2>Dispatch summary (Lite record)</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Round</th>
+<th>Slot</th>
+<th>Attempt</th>
+<th>Worker ID</th>
+<th>Reviewer order and A-E lookup</th>
+<th>Model/effort</th>
+<th>Isolation limits</th>
+</tr></thead><tbody>
+<tr><td>Advisors</td><td>Response 1 (Outsider)</td><td>1</td><td>not exposed</td><td>n/a</td><td>inherited (<code>model: inherit</code>); specific model not reported by the harness</td><td>Role file <code>council-advisor</code>, <code>tools: []</code>; ambient context (working directory, git status, MCP instructions) may still load</td></tr>
+<tr><td>Advisors</td><td>Response 2 (Expansionist)</td><td>1</td><td>not exposed</td><td>n/a</td><td>as above</td><td>as above</td></tr>
+<tr><td>Advisors</td><td>Response 3 (Contrarian)</td><td>1</td><td>not exposed</td><td>n/a</td><td>as above</td><td>as above</td></tr>
+<tr><td>Advisors</td><td>Response 4 (Executor)</td><td>1</td><td>not exposed</td><td>n/a</td><td>as above</td><td>as above</td></tr>
+<tr><td>Advisors</td><td>Response 5 (First Principles Thinker)</td><td>1</td><td>not exposed</td><td>n/a</td><td>as above</td><td>as above</td></tr>
+<tr><td>Reviewers</td><td>Reviewer 1</td><td>1</td><td>not exposed</td><td>superseded (see Deviations)</td><td>as above</td><td>as above</td></tr>
+<tr><td>Reviewers</td><td>Reviewer 1</td><td>2</td><td>not exposed</td><td>superseded (see Deviations)</td><td>as above</td><td>as above</td></tr>
+<tr><td>Reviewers</td><td>Reviewer 1</td><td>3</td><td>not exposed</td><td>12534; A=R1, B=R2, C=R5, D=R3, E=R4</td><td>as above</td><td>as above</td></tr>
+<tr><td>Reviewers</td><td>Reviewer 2</td><td>1</td><td>not exposed</td><td>23145; A=R2, B=R3, C=R1, D=R4, E=R5</td><td>as above</td><td>as above</td></tr>
+<tr><td>Reviewers</td><td>Reviewer 3</td><td>1</td><td>not exposed</td><td>34251; A=R3, B=R4, C=R2, D=R5, E=R1</td><td>as above</td><td>as above</td></tr>
+<tr><td>Reviewers</td><td>Reviewer 4</td><td>1</td><td>not exposed</td><td>45312; A=R4, B=R5, C=R3, D=R1, E=R2</td><td>as above</td><td>as above</td></tr>
+<tr><td>Reviewers</td><td>Reviewer 5</td><td>1</td><td>not exposed</td><td>51423; A=R5, B=R1, C=R4, D=R2, E=R3</td><td>as above</td><td>as above</td></tr>
+<tr><td>Chair</td><td>Chair</td><td>1</td><td>not exposed</td><td>n/a</td><td>as above</td><td>Role file <code>council-chair</code>; no tools used</td></tr>
+</tbody></table></div>
+<p>Batching: advisors ran concurrently in one batch of five. Reviewer attempts 1 and 2 for slot 1 were dispatched and stopped; attempt 3 was the corrected run. The other four reviewers ran concurrently in one batch. The chair ran alone.</p>
+<p>Isolation limits: the role files set <code>omitClaudeMd: true</code> in their definitions, but managed policy, environment details (working directory, git status snapshot), and MCP instruction text may still load. Reviewers and the chair had no tool access in practice, and no reviewer had access to the advisor identity mapping.</p>
+</section>
+<section><h2>Deviations from method</h2>
+<ol><li><strong>Reviewer slot 1 packet defect (superseded, not used).</strong> Attempt 1 was built with an error: it omitted the Outsider answer and included a coordinator-written placeholder labeled as the fifth answer, which was not any advisor's return. Attempt 2 contained the correct five answers but had malformed trailing response tags. Both attempts were stopped before any review result was returned, and neither output was used. Attempt 3 was a complete, clean packet with the correct canonical mapping and the reviewer 1 presentation order and A-E lookup, and it produced the review used. The placeholder text was present in a worker's context for those attempts; this is disclosed because it crossed the isolation boundary for that worker, even though the worker did not return a result.</li></ol>
+<ol><li><strong>Chair packet brief was abbreviated.</strong> The chair received a condensed version of the shared brief: the assumptions were shortened, and the unknowns list was condensed. The chair also received the same figures, the same objective, and an added execution-limits section. The abbreviation did not change any figure or assumption's meaning, but it is a difference from the shared brief used for advisors and reviewers. Verdict depends on the assumptions as summarized in the chair's brief.</li></ol>
+<ol><li><strong>Interactive confirmation step skipped.</strong> The skill's pre-dispatch step asks interactive users to confirm the checked brief and runtime. This run was non-interactive per the request, so the brief was checked and dispatched without confirmation.</li></ol>
+<ol><li><strong>Shared-brief defect check.</strong> No shared-brief defect was found after dispatch. The derived figures were rechecked against the coordinator's table above and match. The advisor $1,700 errors are worker errors, not brief errors, and are recorded in the Qualification above; they are not a re-run trigger.</li></ol>
+<ol><li><strong>Reviewer packet assignment.</strong> The reviewer assignment was given in full, including the three evaluation questions and the 150-250 word target.</li></ol>
+<ol><li><strong>No web or external sources.</strong> The brief is the only source; no external facts were checked.</li></ol>
+<p><strong>Verdict on method compliance:</strong> Otherwise followed as written (five advisors, five blind reviews with balanced non-cyclic orders and per-reviewer A-E labels, one chair, coordinator checks, lens reveal in saved outputs).</p>
+</section>
+</main>
+</body>
+</html>

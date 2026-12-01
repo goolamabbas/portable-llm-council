@@ -76,13 +76,13 @@
               <tbody>
                 <tr>
                   <td><strong>Claude Code</strong> <a href="../skill/claude-code.html">notes →</a></td>
-                  <td><strong>No tools</strong> (<code>tools: []</code>, <code>omitClaudeMd: true</code>); managed policy, environment details &amp; git-status snapshot still load</td>
-                  <td>Published (<strong>v0.2.6</strong>, pre-v0.5.0; <a href="../sample/">ClearFold →</a>)</td>
+                  <td><strong>No tools</strong> (<code>tools: []</code>, <code>omitClaudeMd: true</code>; 0 worker tool calls on <code>2.1.333</code>); managed policy, environment details &amp; git-status snapshot still load</td>
+                  <td>Published, <strong>v0.10.0 Lite</strong> (Haiku 5.5, 5.9 min, $0.28; <a href="../sample/retainer/">Retainer →</a>)</td>
                 </tr>
                 <tr>
                   <td><strong>Droid</strong> <a href="../skill/factory-droid.html">notes →</a></td>
-                  <td><strong>Minimal tools</strong> (<code>tools: []</code> observed but undocumented in Factory docs; <code>mcpServers: []</code>); <code>TodoWrite</code>, <code>Skill</code> &amp; <code>AGENTS.md</code> still load</td>
-                  <td>Published (<strong>v0.3.x</strong>, pre-v0.5.0; <a href="../sample/">ClearFold →</a>)</td>
+                  <td><strong>Minimal tools</strong> (<code>tools: []</code> observed, undocumented in Factory docs; <code>mcpServers: []</code>; 0 worker tool calls on <code>1.24.0</code>); <code>TodoWrite</code>, <code>Skill</code> &amp; <code>AGENTS.md</code> still load</td>
+                  <td>Published, <strong>v0.10.0 Lite</strong> (Gemini 4 Hydrogen, 9.6 min, 0 deviations; <a href="../sample/retainer/">Retainer →</a>)</td>
                 </tr>
                 <tr>
                   <td><strong>OpenCode 2.x</strong> <a href="../skill/opencode.html">notes →</a></td>
@@ -257,16 +257,16 @@ Unknowns: [What am I assuming or still need to learn?]
 Recommend a course of action, explain what evidence would change it,
 and give me one concrete first step. Distinguish facts from assumptions.</pre>
         </div>
-        <p><a href="../when-to-use/">More copyable decision prompts →</a> · <a href="../sample/retainer/">See the 3-app Retainer comparison →</a></p>
+        <p><a href="../when-to-use/">More copyable decision prompts →</a> · <a href="../sample/retainer/">See the 5-app Retainer comparison →</a></p>
       </section>
 
       <section class="step" id="check-result">
         <div class="eyebrow">Step 5 · Review your output</div>
         <h2>Read the report, audit the transcript</h2>
         <p>Your coordinator checks decision-critical math and saves two files in your current folder: an interactive <strong>HTML report</strong> to scan in your browser and a complete <strong>Markdown transcript</strong> containing every advisor answer, blind review, revealed mapping, and chair verdict.</p>
-        <p class="caption">Allow roughly 7 minutes on fast open-weight models or 20 to 28 minutes on deep-reasoning setups (<a href="../sample/retainer/verification.html">see exact timing, cached token totals &amp; $10 plan credit impact →</a>). If any round cannot finish or roles are missing, the skill stops rather than silently downgrading.</p>
+        <p class="caption">Allow roughly 6 to 10 minutes on fast models or 20 to 30+ minutes on deep-reasoning setups (<a href="../sample/retainer/verification.html">see exact timing, cached token totals &amp; cost across all 5 apps →</a>). If any round cannot finish or roles are missing, the skill stops rather than silently downgrading.</p>
         <div class="actions">
-          <a class="button secondary" href="../sample/retainer/">See the primary worked example →</a>
+          <a class="button secondary" href="../sample/retainer/">See the 5-app worked example →</a>
           <a class="button secondary" href="../when-to-use/">When to use a council →</a>
         </div>
       </section>

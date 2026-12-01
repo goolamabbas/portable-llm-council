@@ -1,18 +1,18 @@
 # Verification Record & Forensic Attribution Audit: Solo Consultant Retainer
 
-**Run dates:** 2026-11-30 to 2026-12-01 (UTC) · **Apps tested:** OpenCode `v2.4.3` (`isoquant/deepseek-v4.1-flash-1017-fast`, skill `v0.5.0`), Codex `v0.172.0` (`gpt-6.2-sol` at `high` reasoning, skill `v0.7.0`), and Command Code `v1.93.6` (`zai-org/GLM-5.3` on the `$10/mo` GOAT plan, skill `v0.10.0` Lite record + archived `v0.8.0` forensic record)
+**Run dates:** 2026-11-30 to 2026-12-01 (UTC) · **Apps tested (all 5 supported apps across 5 model families):** Claude Code `v2.1.333` (`claude-haiku-5-5`, skill `v0.10.0` Lite), OpenCode `v2.4.3` (`isoquant/deepseek-v4.1-flash-1017-fast`, skill `v0.5.0`), Droid `v1.24.0` (`gemini-4-hydrogen` at `medium` reasoning, skill `v0.10.0` Lite), Codex `v0.172.0` (`gpt-6.2-sol` at `high` reasoning, skill `v0.7.0`), and Command Code `v1.93.6` (`zai-org/GLM-5.3` on the `$10/mo` GOAT plan, skill `v0.10.0` Lite + archived `v0.8.0` forensic record)
 
-**Headline conclusion (honest summary):** Across all three apps, **only Command Code (`GLM-5.3`) reversed its own single-prompt baseline's recommendation** — and it did so consistently across both the `v0.8.0` and `v0.10.0` council runs. In the other two apps (OpenCode and Codex), the council stayed close to its baseline's core direction while adding specific quantitative, contract, and sequencing checks. On `v0.10.0`, our new Step 4 pre-dispatch arithmetic gate eliminated brief math errors (`5 hrs/wk` verified deterministically) and the Lite record default cut pre-resume coordinator input tokens by **31%** (`2.61M` vs. `3.80M` in `v0.8.0`). Both Command Code runs carry the explicit status **Complete with qualification — brief defect, not re-run** (in `v0.8.0` for a 2x freed-hours error; in `v0.10.0` because the coordinator conservatively self-flagged not stating whether the offeror already sits inside the `$3,800` base).
+**Headline conclusion (honest summary):** Across all five apps, **only Command Code (`GLM-5.3`) reversed its own single-prompt baseline's core recommendation** (and did so consistently across both its `v0.8.0` and `v0.10.0` runs). In the other four apps (Claude Code, OpenCode, Droid, and Codex), the single-prompt baselines were already strong and the councils kept the same overall direction while adding concrete Step 1 sequencing changes, baseline-inclusion checks, reduced-hours alternatives, and math/legal catches that the baselines missed. Across all three `v0.10.0` Lite runs (Claude Code `5.90 min` / `$0.28`, Droid `9.59 min` / `0` deviations, and Command Code), the Step 4 pre-dispatch arithmetic gate prevented brief math errors, balanced non-cyclic orders ran with recorded seed `20261201`, and `0` tool calls occurred across all worker subagents.
 
 ## 1. Exact prompt, baseline wrapper, and CLI protocol
 
-All six sessions ran non-interactively in separate empty folders (`baseline/` and `council/` per app) so no prior transcripts or unrelated files existed in the working directory. All returned baselines, HTML reports, and Markdown transcripts are preserved verbatim.
+All ten baseline/council sessions (plus the archived `v0.8.0` Command Code run) ran non-interactively in separate empty folders (`baseline/` and `council/` per app) so no prior transcripts or unrelated files existed in the working directory. All returned baselines, HTML reports, and Markdown transcripts are preserved verbatim.
 
 **Raw 3-sentence question:**
 
 > My biggest client just offered me $4,500/month for a 12-month retainer, which would cover all my living expenses, but they want 30 hours a week and a non-compete in fintech. Right now I make about $3,800/month across four smaller clients working about 35 hours, though it's bumpy. Should I take the retainer or ask for $5,500/month?
 
-*Minor wording difference disclosed:* OpenCode and Codex received `"working ~35 hours"`, whereas Command Code received `"working about 35 hours"` (near-identical, not byte-identical).
+*Minor wording difference disclosed:* OpenCode and Codex received `"working ~35 hours"`, whereas Command Code, Claude Code, and Droid received `"working about 35 hours"` (near-identical, not byte-identical).
 
 **Baseline prompt wrapper (used for all three single-prompt controls):**
 
@@ -34,7 +34,9 @@ and Markdown transcript in the current directory.
 ```
 
 **CLI commands used:**
+- Claude Code `v2.1.333`: `claude -p --model haiku --dangerously-skip-permissions --output-format json "<prompt>"` (resolved to `claude-haiku-5-5`)
 - OpenCode `v2.4.3`: `opencode run --standalone --auto --format json -m isoquant/deepseek-v4.1-flash-1017-fast "<prompt>"`
+- Droid `v1.24.0`: `droid exec -m gemini-4-hydrogen -r medium --auto high -o json "<prompt>"`
 - Codex `v0.172.0`: `codex exec --dangerously-bypass-approvals-and-sandbox --json "<prompt>"` (inherited `gpt-6.2-sol` at `high` reasoning from `~/.codex/config.toml`)
 - Command Code `v1.93.6`: `cmd -p "<prompt>" -m zai-org/glm-5.3 --max-turns 150 --yolo --trust --skip-onboarding --no-auto-update --output-format json --verbose`
 
@@ -48,23 +50,27 @@ and Markdown transcript in the current directory.
 
 | Run | App & model | Wall-clock | Threads | Reported tokens (app-native accounting) |
 | --- | --- | --- | --- | --- |
+| Claude Code baseline | Claude Code 2.1.333 · `claude-haiku-5-5` | 48.4 s | 1 | 32,224 cache read, 27,374 cache write, 9,952 out (6,344 thinking); `$0.011` list cost |
+| Claude Code council (`v0.10.0` Lite) | Claude Code 2.1.333 · `claude-haiku-5-5` | 5.90 min (353.8 s JSONL; 97.3 s API) | 12 active (1 + 11; 2 stopped pre-return) | 2,207,229 cache read, 197,365 cache write, 130,045 out (44,032 thinking); `$0.28` list cost; 0 worker tool uses |
 | OpenCode baseline | OpenCode 2.4.3 · `deepseek-v4.1-flash-1017-fast` | 55.2 s | 1 | 12,039 non-cached in; 28,928 cache read; 3,290 out (2,374 reasoning) |
 | OpenCode council (`v0.5.0`) | OpenCode 2.4.3 · `deepseek-v4.1-flash-1017-fast` | 7.17 min (429.9 s) | 12 (1 + 11) | 11 workers: 28,519 non-cached in, 5,376 cache, 5,188 out (36,914 reasoning). Total w/ coord: 51,818 non-cached in, 2,343,552 cache read, 56,414 out (47,527 reasoning) |
+| Droid baseline | Droid 1.24.0 · `gemini-4-hydrogen` (`medium`) | 42.5 s | 1 | 18,460 in (13,344 cache read), 5,943 out (559 thinking) |
+| Droid council (`v0.10.0` Lite) | Droid 1.24.0 · `gemini-4-hydrogen` (`medium`) | 9.59 min (575.7 s) | 12 (1 + 11) | 192,426 in, 490,631 cache read, 107,471 out (8,148 thinking); 0 worker tool uses; 0 coordinator deviations |
 | Codex baseline | Codex 0.172.0 · `gpt-6.2-sol` (`high`) | 108.5 s (1.81 min) | 1 | 385,520 total in (319,232 cached); 4,526 out (1,074 reasoning) |
 | Codex council (`v0.7.0`) | Codex 0.172.0 · `gpt-6.2-sol` (`high`) | 20.80 min (1,247.8 s) | 12 (1 + 11) | 11 workers: 184,119 total in (118,656 cached), 9,133 out (5,100 reasoning). Coordinator: 2,868,694 total in (2,780,800 cached), 36,696 out (2,940 reasoning) |
 | Command Code baseline | Command Code 1.93.6 · `zai-org/GLM-5.3` (`$10` GOAT) | 111.9 s (1.87 min) | 1 | 312,471 total in (267,968 cached); 14,118 out |
 | Command Code council (`v0.10.0` Lite, qualified) | Command Code 1.93.6 · `zai-org/GLM-5.3` (`$10` GOAT) | Rounds 1+2: 8.9 min; chair + HTML: +39.0 min; +100 s resume after transport drop | 12 (1 + 11) | Pre-resume: 2,609,868 total in (2,509,248 cached), 67,396 out (-31% vs. v0.8.0). Resume turn: 370,910 in (206,464 cached), 12,599 out. Total: 2,980,778 in, 79,995 out; 0 worker tool uses |
 | Command Code council (`v0.8.0` Forensic, archived) | Command Code 1.93.6 · `zai-org/GLM-5.3` (`$10` GOAT) | 27.61 min (1,656.5 s) | 12 (1 + 11) | Parent session total: 3,795,803 total in (3,694,272 cached), 102,127 out. Transcript §8 logs approx. 3.4k–6.5k per advisor, 20k–32k per reviewer, 36k chair; 0 tool uses |
 
-*Skill-version note:* `v0.5.0` through `v0.9.1` kept the same core methodology. `v0.10.0` (tested live on Command Code above) added the Step 4 pre-dispatch brief arithmetic check, tool-generated canonical shuffle with recorded seed (`20261201`), balanced non-cyclic reviewer orders (`12534`–`51423`), Lite record default (cutting pre-resume coordinator input tokens by 31% and output tokens by 34%), and the required `Deviations from method` block.
+*Skill-version note:* `v0.5.0` through `v0.9.1` kept the same core methodology. `v0.10.0` (tested live across Claude Code, Droid, and Command Code above) added the Step 4 pre-dispatch brief arithmetic check, tool-generated canonical shuffle with recorded seed (`20261201`), balanced non-cyclic reviewer orders (`12534`–`51423`), Lite record default (cutting pre-resume Command Code input tokens by 31% and output tokens by 34%), and the required `Deviations from method` block.
 
 ## 3. Methodological confounds to keep in mind
 
 - **Sample size `n = 1` per app:** With one baseline and one council per model, single-run variance and council structure cannot be cleanly separated.
 - **Coordinator brief quality varies across runs:** Each coordinator authored its own Step 1 brief. OpenCode's brief pre-listed *"5. Hybrid (e.g., phased commitment, trial period, partial exclusivity)"*; Command Code's brief assumed US 1099 tax status (the prompt names no country) and introduced a 2x error in freed weekly hours (`~10` instead of `5`).
-- **Baseline and coordinator tool access differed:** Codex's baseline ran web searches (citing Parallel for FTC and India Contract Act references), and Codex's coordinator also searched (citing UK Small Business Commissioner payment guidance). Neither OpenCode nor Command Code ran web searches. Worker-level tool calls were `0` across all 33 worker invocations.
-- **Reviewer Q3 prompt pressure:** All 15 reviewers across the three runs reported a gap; none answered `"No additional gap identified"`. Reviewer gap counts partly reflect the prompt structure, not purely novel discoveries.
-- **Wall-clock overhead:** Councils took **7.8x** (OpenCode), **11.5x** (Codex), and **14.8x** (Command Code) longer than their single-prompt baselines.
+- **Baseline and coordinator tool access differed:** Codex's baseline ran web searches (citing Parallel for FTC and India Contract Act references), and Codex's coordinator also searched (citing UK Small Business Commissioner payment guidance). Claude Code, OpenCode, Droid, and Command Code ran zero web searches. Worker-level tool calls were `0` across all 66 worker invocations (55 across the five current runs + 11 in archived `v0.8.0` Command Code).
+- **Reviewer Q3 prompt pressure:** Across all five current runs (`25` blind reviews), `24` of `25` reported an additional gap; only Claude Code `RV-1` answered *"No additional universal gap identified."* Reviewer gap counts partly reflect the prompt structure, not purely novel discoveries.
+- **Wall-clock overhead:** Councils took **7.3x** (Claude Code), **7.8x** (OpenCode), **11.5x** (Codex), **13.5x** (Droid), and **14.8x** (archived Command Code) longer than their single-prompt baselines.
 - **Author-graded audit:** The attribution tables below were audited by the repo maintainers against the verbatim files (plus an independent Round 2 audit), not by blind human raters.
 
 ## 4. Strict attribution tables by app
@@ -126,3 +132,34 @@ and Markdown transcript in the current directory.
 #### Archived `v0.8.0` Forensic run (`council-transcript-20261201T061158Z.md`) — **Complete with qualification (brief arithmetic defect, not re-run)**
 
 Preserved in `examples/consultant-retainer/commandcode/` for provenance. In that earlier run, the coordinator introduced a 2x freed-hours error (`~10` vs. `5 hrs/week`) in the brief without a pre-dispatch check; Blind Reviewer 4 caught it (`1,820 − 1,560 = 260 hrs/yr`), and the run was not re-run. That exact failure directly motivated adding the Step 4 pre-dispatch arithmetic gate and explicit brief-defect status rule in `v0.10.0`. Both `v0.8.0` and `v0.10.0` HTML reports rendered in headless Chrome at `1280x900` and `390x844` with `0px` horizontal overflow and `0` console errors.
+
+### 4D. Claude Code 2.1.333 (`claude-haiku-5-5`, `v0.10.0` Lite record) — **`Complete`**
+
+**Verdict comparison:** Both the 48.4-second baseline (`$0.011`) and the 5.90-minute council (`$0.28`) recommended the same core direction: do not accept `$4,500` as written, do not send a bare `$5,500`, request the written contract first, and negotiate non-compete scope and termination terms alongside price. The council added the decisive baseline-inclusion check (pulling 12 months of invoices in Step 1), the existing-fintech-client conflict check, and the 25-hour-for-`$4,500` alternative.
+
+| Point raised (`v0.10.0` council) | Actual source inside council | Baseline already had it? | Notes |
+| --- | --- | --- | --- |
+| Request draft contract first; bundle non-compete narrowing & termination terms with `$5,500` counter | Advisors + Chair | **Yes** | Baseline already led with draft-first and bundled package terms. |
+| Whether the biggest client sits inside or outside the `$3,800` baseline (potential pay cut if outside) | Advisors (`Response 4, 5`), stress-tested by all 5 reviewers against `35h + 30h = 65h` + Chair | **No** (baseline assumed `$3,800` was complete current income) | Made mandatory Step 1 invoice check alongside requesting the contract. |
+| Whether any of the 4 existing smaller clients are already in fintech (immediate revenue loss) | Blind reviewer (`RV-4`) + Chair | **No** (missed by baseline and all 5 advisors) | Genuine review catch. |
+| Trade hours for price (`25 hrs/wk` at `$4,500`) | Blind reviewer (`RV-3`) | **No** (missed by baseline and all 5 advisors) | Genuine review catch. |
+| Quantified scope-creep erosion (`35 hrs/wk → $29.67/hr`) | Advisor (`Response 3`) + Coordinator | **No** (baseline noted hours creep qualitatively only) | Quantified rate drop. |
+| Contrarian (`Response 3`) mislabeled `$1,700/mo` as counter-vs-retainer gap (correct: `$1,000/mo`) | All 5 blind reviewers + Coordinator | N/A (council self-check) | Caught unanimously; excluded from Chair verdict. |
+
+*Protocol & runtime observations (Claude Code `2.1.333`, `claude-haiku-5-5`):* Step 4 pre-dispatch `python3` passed (`0` brief math errors); all 5 advisors ran in parallel in `1` turn (`9.1 s`–`20.6 s`); `python3 -I` seeded shuffle (`20261201`); balanced non-cyclic orders (`12534`–`51423`); `0` tool uses across all `13` subagent JSONLs (`claude-haiku-5-5`). Disclosed in `Deviations from method`: the coordinator caught two Reviewer 1 packet defects before either returned (`TaskStop`, zero model output), ran a clean 3rd attempt (`23.5 s`), and passed a condensed (figure-identical) brief to the chair. HTML report (`49.1 KB`) passed Chrome QA (`0px` overflow at `1280x900` & `390x844`, `0` console errors; raw file contains two `<h1>` tags, normalized only in the built website copy).
+
+### 4E. Droid 1.24.0 (`gemini-4-hydrogen`, `medium` reasoning, `v0.10.0` Lite record) — **`Complete` (`0` coordinator deviations)**
+
+**Verdict comparison:** Gemini Hydrogen 4's 42.5-second baseline was already thorough (recommending a two-option counter separating `$5,500` with non-compete from `$4,500` narrowed to direct competitors, and already flagging baseline-inclusion and fintech-overlap unknowns). The 9.59-minute council kept that two-option structure while **reversing Step 1 sequencing** (holding back all numbers until the written draft is reviewed) and surfacing three structural catches missed by both the baseline and all five advisors.
+
+| Point raised (`v0.10.0` council) | Actual source inside council | Baseline already had it? | Notes |
+| --- | --- | --- | --- |
+| Two-option counter (`$5,500` for narrowed exclusivity vs. `$4,500` without non-compete); check baseline & fintech overlap | Advisors (`Response 4, 5`) + Chair | **Yes** | Baseline already proposed the two-option trade and flagged both unknowns. |
+| Hold back all price numbers until the written draft is reviewed (do not quote `$5,500/$4,500` in reply #1) | Advisor (`Response 4`), unanimously picked strongest by all 5 reviewers + Chair | **No** (baseline's Step 1 email pitched `$5,500` and `$4,500` immediately) | Reversed Step 1 negotiation sequence. |
+| Reduced-hours alternative (`20–25 hrs/wk`) to keep 1–2 non-fintech clients for diversification | All 5 blind reviewers (`RV-1`–`RV-5`) + Chair | **No** (missed by baseline and all 5 advisors) | Unanimous blind-review catch adopted into Chair verdict. |
+| Contractor misclassification risk as non-adversarial leverage to refuse the non-compete | Blind reviewers (`RV-1`, `RV-2`, `RV-5`) + Chair | **No** (missed by baseline and all 5 advisors) | Genuine review catch. |
+| Payment timing (upfront monthly billing vs. Net-30/60) governing whether cash flow stops being bumpy | Blind reviewers (`RV-2`, `RV-4`) + Chair | **No** (missed by baseline and all 5 advisors) | Genuine review catch. |
+| Quantified scope-creep erosion (`40 hrs/wk → $25.96/hr`, erasing the gain over `$25.05/hr`) | Advisor (`Response 3`), verified by reviewers & Coordinator | **No** (baseline only assumed 30h was a hard cap) | Quantified rate inversion. |
+| Expansionist's unsupported `"$75+/hr"` non-fintech assumption (`3x` current `$25.05/hr` baseline) | All 5 blind reviewers (`RV-1`–`RV-5`) + Chair | N/A (council self-check) | Unanimously rejected and excluded from Chair verdict. |
+
+*Protocol & runtime observations (Droid `1.24.0`, `gemini-4-hydrogen`, `medium`):* `11/11` workers succeeded on attempt 1 with `0` coordinator deviations and `0` worker tool uses across all `11` subagent JSONLs in `~/.factory/sessions/`. Step 4 pre-dispatch `python3` passed (`0` brief math errors), `python3 random.Random(20261201)` shuffled canonical slots, balanced non-cyclic orders (`12534`–`51423`) ran in parallel, and post-chair `python3` verified `$25.96/hr`, `$36.92/hr`, and `$38.46/hr`. HTML report (`30.3 KB`) passed Chrome QA (`h1=1`, `0px` overflow at `1280x900` & `390x844`, `0` console errors).
