@@ -2,7 +2,7 @@
 
 Use Portable LLM Council when getting a decision wrong would cost you real time, money, or trust, and testing competing angles could change what you choose. You do not need to be a developer or run a large company. The same structure works for hiring, pricing, signing a major contract, picking a job offer, or deciding a product roadmap.
 
-Skip the council if you need an answer in the next few minutes, or if a two-minute single prompt followed by one "push back on your own advice" follow-up is enough. In our [5-app Retainer test](../sample/retainer/), a **2-turn pushback** (1.4 to 3.2 minutes) fixed the biggest opening-step sequencing mistake on every model that made it and surfaced key structural levers (draft-first sequencing, reduced hours, shorter trials, and IP traps). Save the full council for hard-to-reverse choices where you want competing lenses, verified brief math, blind review, and one clear action plan — and remember AI agreement never replaces checking real facts or contracts.
+Skip the council if you need an answer in the next few minutes, or if a two-minute single prompt followed by one "push back on your own advice" follow-up is enough. In our [5-app Retainer test](../sample/retainer/), a **2-turn pushback** (1.4 to 3.2 minutes) fixed the biggest first-step mistake on every model that made it and surfaced practical alternatives (reading the draft contract first, fewer hours, shorter trials, and IP traps). Save the full council for hard-to-reverse choices where you want competing viewpoints, checked math, blind review, and one clear action plan — and remember AI agreement never replaces checking real facts or contracts.
 
 ## Try a 2-minute pushback first
 
@@ -16,6 +16,19 @@ recommendation and first step if needed.
 ```
 
 If that follow-up settles your doubts, stop there. If the decision still feels risky, messy, or hard to reverse, run the full council.
+
+## Ask your AI if you even need the full council
+
+Not sure whether installing the full council is worth the effort for your day-to-day work? Paste this into the AI chat you already use most (with web browsing turned on):
+
+```text
+Read https://goolamabbas.github.io/portable-llm-council/when-to-use/ and https://github.com/goolamabbas/portable-llm-council.
+
+Based on what I usually ask you in our chats (if you do not have memory of past chats, ask me 3 quick questions about my work and big decisions first), give me an honest fit check:
+1. Should I skip this, stick to the 2-minute pushback prompt, or install the full 5-advisor council?
+2. Name 2 to 3 real decisions from my work or life where the full council would actually pay off, and 1 area where it would be overkill.
+3. Be blunt if it is not worth the 6 to 16 minute wait for how I use AI.
+```
 
 ## Council, single chat, or small experiment?
 
