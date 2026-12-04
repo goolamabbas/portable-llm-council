@@ -9,7 +9,7 @@ This package installs plain Markdown and TOML instruction files only. It does no
 Portable LLM Council has a clear minimum requirement: a harness and surface that can load **both** the shared `llm-council` skill **and** the three native sub-agent roles (`council-advisor`, `council-reviewer`, `council-chair`, or `council_*` in Codex). Tool restrictions vary by harness (see each adapter under `llm-council/references/`). If any role is missing or unregistered, stop and report what is missing rather than quietly falling back to an unrestricted generic sub-agent, and do not install on unsupported single-chat surfaces.
 
 1. Identify the active harness from the current runtime (not the model name):
-   - **Supported harnesses (5 of 5 with published end-to-end `v0.10.0` runs across 5 model families; `v0.10.1` is a docs-only patch with identical council instructions):**
+   - **Supported harnesses (5 of 5 with published end-to-end `v0.10.0` runs across 5 model families; `v0.10.2` tightens skill scannability, requires reading the matching adapter before dispatch, and aligns role-file safeguards while keeping the core 3-round method unchanged):**
      - **Claude Code** (including local **Code** sessions in Claude Desktop; published end-to-end run on `2.1.333`)
      - **Droid** (Factory, desktop and CLI; published end-to-end run on `1.24.0`)
      - **OpenCode 2.x** (check `opencode --version` first; proceed only on major version 2; published end-to-end run on `v2.4.3`)
@@ -36,10 +36,10 @@ If a sandbox blocks writes to the chosen directory, request permission for that 
 
 ## 2. Download and verify the matching release
 
-1. Download the exact release tag referenced in the user's install prompt (`v0.10.1`). Do not silently copy an untagged branch, `/releases/latest/`, or a lone `SKILL.md`.
+1. Download the exact release tag referenced in the user's install prompt (`v0.10.2`). Do not silently copy an untagged branch, `/releases/latest/`, or a lone `SKILL.md`.
 2. Download `portable-llm-council-bundle.zip` and `SHA256SUMS` into a temporary directory using `gh release download`, the GitHub Releases API, or HTTPS:
-   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.10.1/portable-llm-council-bundle.zip`
-   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.10.1/SHA256SUMS`
+   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.10.2/portable-llm-council-bundle.zip`
+   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.10.2/SHA256SUMS`
 3. Compute the SHA-256 hash of `portable-llm-council-bundle.zip` and verify it matches `SHA256SUMS` (and the expected checksum on the Get Started page when supplied). Stop and report if an asset is missing, unreachable, or mismatched. Note: because the bundle, `SHA256SUMS`, and the Get Started page live in the same GitHub repository, this checksum verifies download integrity rather than guarding against a compromised repository; all files inside the bundle are plain-text Markdown and TOML instructions that can be inspected directly before approving.
 4. Inspect ZIP entries before extracting: reject absolute paths, `..` traversal, or symlinks. Confirm the archive unpacks under `portable-llm-council/` with `llm-council/SKILL.md`, `LICENSE`, and the matching `*-llm-council/` folder.
 

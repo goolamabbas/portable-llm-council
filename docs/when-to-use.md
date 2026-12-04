@@ -22,11 +22,11 @@ If that follow-up settles your doubts, stop there. If the decision still feels r
 Not sure whether installing the full council is worth the effort for your day-to-day work? Paste this into the AI chat you already use most (with web browsing turned on):
 
 ```text
-Read https://goolamabbas.github.io/portable-llm-council/when-to-use/ and https://github.com/goolamabbas/portable-llm-council.
+Read https://goolamabbas.github.io/portable-llm-council/when-to-use/ (if you cannot browse web pages, ask me to paste the "When to use" summary first).
 
 Based on what I usually ask you in our chats (if you do not have memory of past chats, ask me 3 quick questions about my work and big decisions first), give me an honest fit check:
 1. Should I skip this, stick to the 2-minute pushback prompt, or install the full 5-advisor council?
-2. Name 2 to 3 real decisions from my work or life where the full council would actually pay off, and 1 area where it would be overkill.
+2. Name 2 to 3 real decisions from my work or life where the full council would actually pay off (or say none if none fit), and 1 area where it would be overkill.
 3. Be blunt if it is not worth the 6 to 16 minute wait for how I use AI.
 ```
 

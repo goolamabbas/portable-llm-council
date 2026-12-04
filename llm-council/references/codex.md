@@ -1,14 +1,32 @@
 # Codex execution notes
 
-Use native subagent tools and inspect their live schema. Do not create separate user-owned tasks as a substitute. This skill calls for delegation; active host permissions still apply.
+Use native subagent tools and inspect their live schema. Do not create separate user-owned tasks as a substitute. Active host permissions still apply.
 
-- **Context:** Prefer fresh inputs. If the active Codex subagent tool exposes a history-fork control (such as `fork_turns` when present in the live schema), set `fork_turns: "none"` and supply the complete [dispatch packet](subagents.md#dispatch-templates-and-records) explicitly (verified on `codex-cli 0.172.0`). If parent history is necessarily inherited, disclose the reduced isolation, especially for review.
-- **Capacity & batching:** Keep five advisors and five fresh reviewers, even when batching is necessary. Respect round barriers. On `codex-cli 0.172.0`, the runtime reports **four concurrent threads total** (coordinator plus up to **three concurrent workers**) and automatically reclaims slots as completed workers drop from the active roster (no explicit close operation is exposed in the spawn schema). Reclaim slots only through a supported lifecycle operation; idle or interrupted agents may still occupy capacity (`agents.max_concurrent_threads_per_session`). If fresh workers cannot be created, report the incomplete round rather than recycling contaminated contexts or bypassing limits.
-- **Capability restrictions and MCP inheritance:** In Codex, custom agent files inherit `sandbox_mode`, `approval_policy`, `model_provider`, and `mcp_servers` from the parent session (a custom agent TOML file cannot override `sandbox_mode` or strip inherited `mcp_servers`). To minimize worker tool surface and context leakage using documented custom-agent keys, the supplied TOML roles disable `features.shell_tool`, `features.apps`, `features.plugins`, `features.memories`, `features.request_permissions_tool`, `skills.include_instructions`, and `skills.bundled.enabled`. Live rollout logs on `codex-cli 0.172.0` confirmed **zero tool calls across all 15 worker sessions** in the published `v0.10.0` run (11 final workers plus 4 superseded sessions after coordinator order self-repair), while ambient workspace instructions, shared sandbox scope, and deferred MCP tool namespaces remained advertised in worker configuration. Note that the published run executed in an empty folder with permission prompts bypassed; in an active project with configured MCP servers, inspect effective runtime settings and disclose inherited MCP servers and ambient instructions in the transcript rather than assuming enforcement from config alone.
-- **Shared files:** Separate threads do not imply separate filesystem access. Workers should analyze only supplied inputs and return text; the coordinator checks numbers and writes the council artifacts. Retain dispatch records with their capture status outside worker access where supported. Earlier transcripts remain readable in a shared folder even if new artifacts are written after the chair finishes.
-- **Role selection:** Require registered `council_advisor`, `council_reviewer`, and `council_chair`. If any of the three roles is missing or unselectable, stop and report the setup gap rather than falling back to an unrestricted generic subagent. Files on disk alone do not establish registration.
-- **Settings & timing:** Inherit model and reasoning settings unless the user requests otherwise. Do not edit global configuration to make a run possible. With 3-worker batching, a full council takes longer than 5-worker concurrent runs (for example, `16.3 minutes` at `medium` reasoning in the published `v0.10.0` run on `codex-cli 0.172.0` with `gpt-6.2-sol`, and `20.8 minutes` at `high` reasoning in an earlier check). If isolated subagent tools are unavailable (for example in single-chat web surfaces), stop cleanly and state the minimum harness requirement instead of faking blind review in one thread.
+## Dispatch & fresh context
 
-This adapter targets local Codex workflows (Codex CLI, IDE extension, and local Codex sessions in the ChatGPT desktop app — verify local `~/.codex/agents/` discovery in your active desktop build, as the desktop app overview page does not enumerate local agent paths). ChatGPT Web and hosted ChatGPT Work are unsupported for local role files.
+- Require registered `council_advisor`, `council_reviewer`, and `council_chair` (files on disk alone do not establish registration; follow the stop rule in `SKILL.md` if any role is missing).
+- Prefer fresh inputs: when the active subagent tool exposes a history-fork control (such as `fork_turns`), set `fork_turns: "none"` and supply the complete [dispatch packet](subagents.md#dispatch-templates-and-records) explicitly.
+- If parent history is necessarily inherited, disclose the reduced isolation, especially for review.
 
-Sources & runtime checked 2026-12-01: [ChatGPT desktop app](https://developers.openai.com/codex/app), [OpenAI subagents and custom-agent file schema](https://learn.chatgpt.com/docs/agent-configuration/subagents?surface=app), and live end-to-end verification on `codex-cli 0.172.0` (published in `examples/consultant-retainer/codex/`).
+## Capacity & batching
+
+- Keep five advisors and five fresh reviewers, respecting round barriers even when batching is required.
+- Codex CLI enforces a **four-thread session cap** (coordinator plus up to **three concurrent workers**) and reclaims slots automatically as completed workers finish (no explicit close call is exposed in the spawn schema).
+- Idle or interrupted agents can continue occupying capacity (`agents.max_concurrent_threads_per_session`). Reclaim slots only through supported lifecycle operations; if fresh workers cannot be created, report an incomplete round rather than recycling contaminated contexts.
+
+## Capability restrictions & MCP inheritance
+
+- Custom agent TOML files inherit `sandbox_mode`, `approval_policy`, `model_provider`, and `mcp_servers` from the parent session and cannot override `sandbox_mode` or strip inherited `mcp_servers`.
+- To minimize tool surface and context leakage with documented keys, supplied TOML roles disable `features.shell_tool`, `features.apps`, `features.plugins`, `features.memories`, `features.request_permissions_tool`, `skills.include_instructions`, and `skills.bundled.enabled`.
+- Ambient workspace instructions, shared sandbox scope, and deferred MCP tool namespaces can still be advertised to workers. Inspect effective runtime settings and disclose inherited MCP servers and ambient instructions in the transcript rather than assuming enforcement from config alone.
+
+## Shared files & timing
+
+- Separate threads share filesystem scope. Workers analyze only supplied inputs and return text; the coordinator checks numbers and writes artifacts. Keep dispatch records outside worker access where supported; earlier transcripts in a shared folder remain readable.
+- Inherit model and reasoning settings unless requested otherwise; do not edit global configuration to complete a run. Expect longer wall-clock runs under 3-worker batching than on 5-worker concurrent harnesses.
+
+## Surface scope
+
+- Targets local Codex workflows (Codex CLI, IDE extension, and local Codex sessions in ChatGPT Desktop — verify local `~/.codex/agents/` discovery in your active desktop build).
+- ChatGPT Web and hosted ChatGPT Work do not load local role files and are unsupported.
+- Reference docs: [ChatGPT desktop app](https://developers.openai.com/codex/app), [OpenAI subagents and custom-agent file schema](https://learn.chatgpt.com/docs/agent-configuration/subagents?surface=app).
