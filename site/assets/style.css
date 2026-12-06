@@ -706,6 +706,7 @@ details > :not(summary) {
 /* Tables */
 .table-scroll,
 .comparison-scroll {
+  position: relative;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin: 20px 0;

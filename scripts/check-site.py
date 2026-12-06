@@ -34,8 +34,13 @@ class HtmlAuditor(html.parser.HTMLParser):
         self.ids: set[str] = set()
         self.h1 = 0
         self.del_count = 0
+        self.canonical: str | None = None
         self.og_url: str | None = None
+        self.og_image: str | None = None
+        self.twitter_card: str | None = None
+        self.twitter_image: str | None = None
         self.links: list[str] = []
+        self.raw_license_links: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         d = {k: v for k, v in attrs if v is not None}
@@ -45,8 +50,25 @@ class HtmlAuditor(html.parser.HTMLParser):
             self.h1 += 1
         if tag == "del":
             self.del_count += 1
-        if tag == "meta" and d.get("property") == "og:url":
-            self.og_url = d.get("content")
+        if tag == "link" and d.get("rel") == "canonical":
+            self.canonical = d.get("href")
+        if tag == "meta":
+            prop = d.get("property")
+            name = d.get("name")
+            if prop == "og:url":
+                self.og_url = d.get("content")
+            elif prop == "og:image":
+                self.og_image = d.get("content")
+            elif name == "twitter:card":
+                self.twitter_card = d.get("content")
+            elif name == "twitter:image":
+                self.twitter_image = d.get("content")
+        if tag == "a" and "href" in d:
+            href = d["href"]
+            if not href.startswith(("http://", "https://", "mailto:", "data:", "javascript:")):
+                path_part, _ = urldefrag(href)
+                if path_part == "LICENSE" or path_part.endswith("/LICENSE"):
+                    self.raw_license_links.append(href)
         if tag in ("a", "link") and "href" in d:
             self.links.append(d["href"])
         if tag in ("img", "script") and "src" in d:
@@ -83,9 +105,22 @@ def main() -> int:
         id_map[rel] = auditor.ids
 
         if auditor.del_count > 0:
-            errors.append(f"{rel}: found {auditor.del_count} <del> tag(s)")
+            errors.append(f"{rel}: found {auditor.del_count} <del> tag(s) (check for paired single tildes; write 'about ...')")
         if auditor.h1 != 1:
             errors.append(f"{rel}: h1={auditor.h1} (expected 1)")
+        if auditor.raw_license_links:
+            errors.append(f"{rel}: raw extensionless LICENSE link(s): {auditor.raw_license_links}")
+        if rel not in SAVED_REPORTS:
+            if not auditor.canonical:
+                errors.append(f"{rel}: missing <link rel='canonical'>")
+            elif auditor.canonical.endswith("/index.html"):
+                errors.append(f"{rel}: canonical URL ends with /index.html ({auditor.canonical!r})")
+            if not auditor.og_image:
+                errors.append(f"{rel}: missing og:image meta tag")
+            if auditor.twitter_card != "summary_large_image":
+                errors.append(f"{rel}: twitter:card={auditor.twitter_card!r} (expected 'summary_large_image')")
+            if not auditor.twitter_image:
+                errors.append(f"{rel}: missing twitter:image meta tag")
         if rel == "index.html" and auditor.og_url != "https://goolamabbas.github.io/portable-llm-council/":
             errors.append(f"index.html: og:url={auditor.og_url!r}")
 
