@@ -6,7 +6,7 @@ Skip the council if you need an answer in the next few minutes, or if a two-minu
 
 ## Try a 2-minute pushback first
 
-Before installing anything or waiting for a full council, paste this follow-up (the wording tested across all five apps, minus the test's file-saving line) right after any AI chat's first answer:
+Before installing anything or waiting for a full council, paste this follow-up (the wording tested across all six apps, minus the test's file-saving line) right after any AI chat's first answer:
 
 ```text
 Before I act on that, push back on your own advice. What assumptions did you
@@ -27,7 +27,7 @@ Read https://goolamabbas.github.io/portable-llm-council/when-to-use/ (if you can
 Based on what I usually ask you in our chats (if you do not have memory of past chats, ask me 3 quick questions about my work and big decisions first), give me an honest fit check:
 1. Should I skip this, stick to the 2-minute pushback prompt, or install the full 5-advisor council?
 2. Name 2 to 3 real decisions from my work or life where the full council would actually pay off (or say none if none fit), and 1 area where it would be overkill.
-3. Be blunt if it is not worth the 6 to 16 minute wait for how I use AI.
+3. Be blunt if it is not worth the 5 to 16 minute wait for how I use AI.
 ```
 
 ## Council, single chat, or small experiment?

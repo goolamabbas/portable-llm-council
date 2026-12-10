@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.1 — 2026-12-10
+
+Cold-eyes audit cleanup across the guide, verification audit, and `llm-council` skill pack following a fresh-session audit on Google Antigravity:
+
+- **Skill pack & installer precision (`v0.11.1`):** Updated `llm-council/references/subagents.md` so the Chair packet template explicitly requests **anonymized** advisor returns (matching Round 2 with explicit role/author labels stripped) rather than `"original advisor returns"`; added shuffle seed, role-label removals, and a brief **Coordinator verification** note to the Lite record checklist in `SKILL.md` and `subagents.md`; documented `invoke_subagent`'s `TypeName`, neutral `Role`, `Model: "inherit"`, and `Prompt` parameters in `references/antigravity.md`; added `Gemini Web` to `SKILL.md`'s unsupported single-chat examples; synced `README.md` (`6-app` link, manual Step 1 Antigravity note, `cofounding-with-a-friend` example listing) and bumped `SKILL.md` + all 18 role files to `0.11.1`.
+- **Guide & verification attribution fixes:** Corrected the Retainer Turn-1 price-counter count from `4 of 6` to **`3 of 6`** (Antigravity's Turn-1 Section 5 first step already led draft-first); fixed Antigravity's exact blind-reviewer counts (`5/5` enforceability, `3/5` misclassification, `2/5` payment timing) and net-new additions beyond Turn 2; added Section `4F. Google Antigravity` and reconciled all `18 runs / 6 apps / 30 blind reviews` counts in `examples/consultant-retainer/verification.md` and `README.md`; added explicit 2-turn & brief-seeding attribution on `/sample/cofounding/`; resolved duplicate `"Fastest full council"` card headings on `/sample/retainer/`; added Google Antigravity to Manual Install Step 1 on `/get-started/`; and updated remaining stale `5-app` / `1.4–3.2` / `6 to 16` strings across `docs/` and `site/`.
+
 ## 0.11.0 — 2026-12-10
 
 Adds **Google Antigravity** (App, CLI `agy`, and IDE) as the **6th supported app** (`18` native role files total across 6 apps), backed by a live end-to-end 3-tier Retainer benchmark on `agy 1.5.28` (`gemini-4-hydrogen-medium`):

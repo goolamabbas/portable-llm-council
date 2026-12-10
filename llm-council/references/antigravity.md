@@ -10,7 +10,7 @@ This adapter maps the shared council assignments to Google Antigravity across An
 
 ## Dispatch & completion
 
-- Select registered `council-advisor`, `council-reviewer`, and `council-chair` through `invoke_subagent`, supplying the complete [dispatch packet](subagents.md#dispatch-templates-and-records).
+- Select registered `council-advisor`, `council-reviewer`, and `council-chair` through `invoke_subagent`, passing `TypeName` (`"council-advisor"`, `"council-reviewer"`, or `"council-chair"`), a neutral `Role` (for example `"Council Advisor 1"`, `"Blind Reviewer 1"`, or `"Council Chair"` — never leak lens names or canonical slot order in reviewer `Role` labels), `Model: "inherit"`, and the complete [dispatch packet](subagents.md#dispatch-templates-and-records) in `Prompt`.
 - Subagents start with a clean-slate context window (no parent conversation history) and run concurrently in the background.
 - Wait for every worker's final `send_message` result across round barriers: five advisor answers before Round 2, five fresh blind reviews before Round 3, and the chair verdict before saving final artifacts.
 - Never re-awaken an advisor into a reviewer via direct messaging; always spawn fresh subagent sessions for Round 2 and Round 3.

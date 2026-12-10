@@ -118,7 +118,7 @@ ASSIGNMENT:
 [Complete shared brief.]
 </decision_brief>
 <anonymized_advisor_answers>
-[All five complete original advisor returns labeled Response 1 through Response 5, with lens names withheld.]
+[All five complete anonymized advisor returns (matching Round 2, with any explicit role/author labels stripped and lens names withheld), labeled Response 1 through Response 5.]
 </anonymized_advisor_answers>
 <reviews>
 [All five complete reviewer returns, each paired with its presentation order and local A-E to Response 1-5 lookup, without lens names.]
@@ -132,7 +132,7 @@ ASSIGNMENT:
 
 Before each dispatch, check that no placeholder remains, wrappers are complete, and every required input is present in full and in the intended order. Log explicit identity-label removals while preserving original advisor returns. Keep working records outside worker-readable project folders when supported, or disclose the limitation.
 
-- **Lite record (default for everyday runs):** Include one compact dispatch summary table listing round, slot, attempt, worker ID (or `"not exposed"`), reviewer presentation order and local `A-E` lookup, model/effort (if known), isolation limits, and a required **Deviations from method** block (`None` when clean, or every shortcut, paraphrase, or defect disclosed plainly).
+- **Lite record (default for everyday runs):** Include the shuffle seed (and any explicit role-label removals), a brief **Coordinator verification** note (confirming what was checked or noting `"no decision-critical math to verify"`), one compact dispatch summary table listing round, slot, attempt, worker ID (or `"not exposed"`), reviewer presentation order and local `A-E` lookup, model/effort (if known), isolation limits, and a required **Deviations from method** block (`None` when clean, or every shortcut, paraphrase, or defect disclosed plainly).
 - **Forensic record (opt-in when the user asks for forensic audit mode):** In addition to the Lite record, compute SHA-256 hashes of retained brief/advisor/reviewer/chair files, verify embedded bytes match before downstream dispatch, and label each dispatch record by evidence level:
   - **Verified capture:** mechanically captured from or compared against the actual dispatch (identify the method; use `"exact"` only for this level).
   - **Coordinator copy:** retained by the coordinator without mechanical verification against dispatch.

@@ -32,7 +32,7 @@ cp -i droid-llm-council/droid-subagents/*.md "$council_project/.factory/droids/"
 
 Start your harness in the target project and confirm it discovers both the `llm-council` skill and all three required council roles (matching the `portable-llm-council-version` marker in `SKILL.md`). Remember that personal copies in your home directory can still load alongside project files, and precedence varies by harness (for example, Claude Code gives personal skills higher priority than project skills while project agents override personal agents; Command Code gives personal agents higher priority than project agents).
 
-## Official references (checked 2026-12-01)
+## Official references (checked 2026-12-10)
 
 - Agent Skills open standard: [agentskills.io](https://agentskills.io/).
 - Claude Code: [skills](https://code.claude.com/docs/en/skills), [subagents](https://code.claude.com/docs/en/sub-agents), [Desktop](https://code.claude.com/docs/en/desktop).

@@ -1,13 +1,18 @@
-# Solo Consultant Retainer: 5-App × 3-Tier Comparison (`v0.10.0`)
+# Solo Consultant Retainer: 6-App × 3-Tier Comparison
 
-**Fictional raw 3-sentence prompt; 15 verbatim runs across all five supported apps and five distinct model families, all on the exact same `v0.10.0` Lite-record methodology.**
+**Fictional raw 3-sentence prompt; 18 verbatim runs across all six supported apps and five distinct model families (`v0.10.0` Lite on the five original apps; `v0.10.2` Lite on Google Antigravity).**
 
 Each app ran three tiers on the exact same prompt in clean directories:
-1. **1-turn single prompt** (`single-prompt-baseline.md`, `43` to `81 s`)
-2. **2-turn same-chat self-critique** (`two-turn-critique.md`, `1.4` to `3.2 min` cumulative — resuming the exact Turn 1 baseline session with one uniform pushback prompt)
-3. **11-worker `v0.10.0` blind council** (`council-report-*.html` + `council-transcript-*.md`, `5.9` to `16.3 min`, all five unqualified `Status: Complete`)
+1. **1-turn single prompt** (`single-prompt-baseline.md`, `35` to `81 s`)
+2. **2-turn same-chat self-critique** (`two-turn-critique.md`, `1.3` to `3.2 min` cumulative — resuming the exact Turn 1 baseline session with one uniform pushback prompt)
+3. **11-worker blind council** (`council-report-*.html` + `council-transcript-*.md`, `5.0` to `16.3 min`, all six unqualified `Status: Complete`)
 
 All returned files are preserved verbatim without edits:
+
+### Google Antigravity `agy 1.5.28` · Google (`gemini-4-hydrogen-medium`, `v0.10.2`)
+- [1-turn baseline (`antigravity/single-prompt-baseline.md`)](antigravity/single-prompt-baseline.md) (`35.1 s`)
+- [2-turn self-critique (`antigravity/two-turn-critique.md`)](antigravity/two-turn-critique.md) (`1.27 min` total)
+- [Council HTML report (`antigravity/council-report-20261210T112552Z.html`)](antigravity/council-report-20261210T112552Z.html) · [Transcript (`antigravity/council-transcript-20261210T112552Z.md`)](antigravity/council-transcript-20261210T112552Z.md) (`5.01 min`, `0` deviations)
 
 ### Claude Code 2.1.333 · Anthropic (`claude-haiku-5-5`)
 - [1-turn baseline (`claude-code/single-prompt-baseline.md`)](claude-code/single-prompt-baseline.md) (`48.4 s`, `$0.011`)
@@ -22,7 +27,7 @@ All returned files are preserved verbatim without edits:
 ### Command Code 1.93.6 · StepFun (`stepfun/step-5`, `$10/mo` GOAT)
 - [1-turn baseline (`commandcode/single-prompt-baseline.md`)](commandcode/single-prompt-baseline.md) (`75.2 s`)
 - [2-turn self-critique (`commandcode/two-turn-critique.md`)](commandcode/two-turn-critique.md) (`3.22 min` total)
-- [Council HTML report (`commandcode/council-report-20261201T054918Z.html`)](commandcode/council-report-20261201T054918Z.html) · [Transcript (`commandcode/council-transcript-20261201T054918Z.md`)](commandcode/council-transcript-20261201T054918Z.md) (`11.69 min`, about `$0.80`)
+- [Council HTML report (`commandcode/council-report-20261201T054918Z.html`)](commandcode/council-report-20261201T054918Z.html) · [Transcript (`commandcode/council-transcript-20261201T054918Z.md`)](commandcode/council-transcript-20261201T054918Z.md) (`11.69 min`, about `$0.80` logged parent-session credits)
 
 ### OpenCode 2.4.3 · DeepSeek (`isoquant/deepseek-v4.1-flash-1017-fast`, pay-as-you-go Isoquant)
 - [1-turn baseline (`opencode/single-prompt-baseline.md`)](opencode/single-prompt-baseline.md) (`75.9 s`)
