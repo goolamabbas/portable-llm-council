@@ -409,6 +409,99 @@ blockquote {
   margin-bottom: 14px;
 }
 
+.app-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 4px;
+}
+
+.app-strip-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 2px;
+}
+
+.app-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--green-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green-deep);
+  line-height: 1.3;
+}
+
+.vs-grid {
+  margin-top: 24px;
+  gap: 24px;
+}
+
+.vs-card {
+  margin: 0;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.vs-card.vs-council {
+  border-color: var(--green-border);
+  background: #f4f7ef;
+}
+
+.vs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.vs-head h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.vs-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.vs-badge-warn {
+  background: #f6e7dc;
+  color: #8f3d1c;
+}
+
+.vs-badge-good {
+  background: var(--green-soft);
+  color: var(--green-deep);
+}
+
+.vs-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.vs-card figcaption {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 .compare-list {
   list-style: none;
   padding: 0;
