@@ -764,6 +764,11 @@ const retainerSummaryHtml = `
 </div>
 
 <div class="callout">
+  <h3>Want to see a zero-math qualitative decision too?</h3>
+  <p>The council works just as well when no spreadsheet can settle the choice. Inspect our live 2-model qualitative test — <strong>Co-founding a product studio with a close friend</strong> on open-weight <strong>GLM-5.3</strong> vs. frontier <strong>Gemini 4 Hydrogen</strong> — on the <a href="../cofounding/">qualitative worked example →</a>.</p>
+</div>
+
+<div class="callout" style="margin-top:18px">
   <h3>Want the technical audit trail, token telemetry &amp; confounds?</h3>
   <p>Inspect exact prompts (1-turn, 2-turn, council), CLI flags, deviation and self-repair logs, native token and Isoquant/Haiku/Step-5 cost accounting, confounds, and source-by-source attribution tables on the <a href="verification.html">full 5-app verification record →</a>.</p>
 </div>
@@ -846,12 +851,164 @@ write('sample/retainer/codex-transcript.md', retainerCodexTranscript);
 write('sample/retainer/codex-baseline.md', retainerCodexBaseline);
 write('sample/retainer/codex-two-turn.md', retainerCodexTwoTurn);
 
+// Companion qualitative worked example: Co-founding with a close friend (2 models x 3 tiers on Droid v0.10.2)
+const cofoundDir = 'examples/cofounding-with-a-friend/';
+const cofoundGlmBaseline = read(cofoundDir + 'glm-5-3/single-prompt-baseline.md');
+const cofoundGlmTwoTurn = read(cofoundDir + 'glm-5-3/two-turn-critique.md');
+const cofoundGlmTranscript = read(cofoundDir + 'glm-5-3/council-transcript-20261210T063356Z.md');
+const cofoundGlmReport = read(cofoundDir + 'glm-5-3/council-report-20261210T063356Z.html');
+const cofoundGemBaseline = read(cofoundDir + 'gemini-4-hydrogen/single-prompt-baseline.md');
+const cofoundGemTwoTurn = read(cofoundDir + 'gemini-4-hydrogen/two-turn-critique.md');
+const cofoundGemTranscript = read(cofoundDir + 'gemini-4-hydrogen/council-transcript-20261210T065050Z.md');
+const cofoundGemReport = read(cofoundDir + 'gemini-4-hydrogen/council-report-20261210T065050Z.html');
+
+const cofoundSummaryHtml = `
+<h2>The raw qualitative question (zero spreadsheet math)</h2>
+<blockquote>A close friend wants to co-found a small product studio with me 50/50. I trust their taste and work ethic, but they avoid hard conflict, we have never shipped a stressful project together, and losing the friendship would hurt more than losing a few months of work. Should I co-found 50/50, propose a paid 60-day pilot project first, or stay friends and build solo?</blockquote>
+
+<h2>What actually happened across both models (6 saved runs)</h2>
+<p>To test a decision with no numbers to calculate, we ran the exact same prompt three ways — 1-turn reply, 2-turn pushback, and full <code>v0.10.2</code> blind council — inside <strong>Droid</strong> on an open-weight model (<strong>GLM-5.3</strong>, <code>0.56×</code>) and a frontier model (<strong>Gemini 4 Hydrogen</strong>, <code>0.6×</code>):</p>
+<ul>
+  <li><strong>Zero fake math:</strong> On both models, the coordinator confirmed no derived figures existed in the brief and audited qualitative cross-references instead of forcing arithmetic. Both councils completed cleanly on attempt 1 with <code>0</code> worker tool calls and <code>0</code> method deviations.</li>
+  <li><strong>The same human blind spot caught independently on both models:</strong> Across all five Round 1 advisors on both GLM-5.3 and Gemini 4 Hydrogen, conflict avoidance was treated solely as the friend’s trait. Blind peer review caught <strong>the owner’s own conflict avoidance</strong> (5 of 5 reviewers on GLM-5.3; 3 of 5 reviewers on Gemini 4 Hydrogen) — warning that valuing the friendship above months of work also tempts you to soften feedback or use a pilot to dodge saying “no.”</li>
+  <li><strong>Different models caught different strategic gates:</strong> <strong>GLM-5.3</strong> made verifying financial runway (whether either person is quitting primary income) the gating first step and proposed a <code>default-to-no</code> decision deadline. <strong>Gemini 4 Hydrogen</strong> replaced “run a 60-day pilot” with a <strong>14-day binary gate</strong> (lock funding, IP, and exit terms in two weeks or build solo), flagged the 60-day “honeymoon false positive,” and caught capability/leverage asymmetry between the two friends.</li>
+  <li><strong>Honest trade-off vs. 2-turn pushback:</strong> Both 2-turn pushbacks (1.3–2.3 min) were genuinely strong — GLM-5.3’s 2-turn critique surfaced studio legal traps (domain decision rights, shotgun-clause wealth asymmetry, mid-engagement client collapse) and a fourth option (build solo first, hire friend as contractor, convert later) that neither council raised, while Gemini’s 2-turn critique pivoted straight to permanent project-by-project collaboration.</li>
+</ul>
+
+<aside class="caveats-box" aria-label="Fair caveats">
+  <div class="caveats-title">Fair caveats</div>
+  <ul>
+    <li>One test per model on a single prompt inside one app (Droid <code>1.27.0</code>, <code>v0.10.2</code> Lite), graded by the author, with no single “right” answer.</li>
+    <li>Both runs used subscription multipliers (<code>0.56×</code> and <code>0.6×</code>) rather than dollar-billed API invoices.</li>
+    <li>Because both 2-turn pushbacks surfaced useful legal and structural angles the councils did not mention, treat the 2-minute pushback as your fast first check and save the full council for when you want independent blind review across competing viewpoints.</li>
+  </ul>
+</aside>
+
+<h2>Open-weight vs. frontier side by side</h2>
+<div class="table-scroll stack-mobile" role="region" aria-label="2-model qualitative comparison across 1-turn, 2-turn, and full blind council" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th>Model (Droid <code>v0.10.2</code>)</th>
+        <th>1-turn / 2-turn / Council</th>
+        <th>Council verdict &amp; first step</th>
+        <th>Notable blind-review additions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Model"><strong>GLM-5.3</strong><br>Open-weight (<code>0.56×</code>, high)</td>
+        <td data-label="Timing">51.6 s / 2.34 min / <strong>9.07 min</strong></td>
+        <td data-label="Verdict &amp; first step">Gated 60-day pilot; first step is verifying financial runway (<code>A1</code> — quitting primary income?) before drafting terms</td>
+        <td data-label="Blind-review additions">All 5 reviewers flagged the owner’s own conflict avoidance (and “friendship first” as a possible soft dodge); dismantled “deadlines resolve suppressed resentment”; paired with a <code>default-to-no</code> deadline</td>
+      </tr>
+      <tr>
+        <td data-label="Model"><strong>Gemini 4 Hydrogen</strong><br>Frontier (<code>0.6×</code>, medium)</td>
+        <td data-label="Timing">35.9 s / 1.33 min / <strong>6.76 min</strong></td>
+        <td data-label="Verdict &amp; first step">14-day binary gate (lock funding, IP/exit terms, and deliverable in writing within 14 days, or skip the pilot and build solo)</td>
+        <td data-label="Blind-review additions">3 of 5 reviewers flagged the owner’s own conflict avoidance; elevated the 60-day “honeymoon false positive” and upfront breakup-term test; surfaced capability/leverage asymmetry and post-pilot rejection sting</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Inspect both models’ verbatim files</h2>
+<p>Open either self-contained HTML report, download the full Markdown transcript and baseline files, or expand the 1-turn and 2-turn baselines right below.</p>
+
+<div class="run-grid">
+  <article class="card">
+    <div class="run-card-head">
+      <span class="pill">GLM-5.3</span>
+      <span class="run-card-meta">Open-weight · Droid 0.56× (high) · 9.07 min · 0 deviations</span>
+    </div>
+    <h3>Reframed as friendship-preservation first; gated on financial runway</h3>
+    <p>11/11 workers on attempt 1 with <code>0</code> worker tool calls. Reframed the choice as “a friendship-preservation decision with a business attached,” tested avoidance subtypes (decision paralysis vs. suppressed resentment), and made verifying primary-income risk the #1 gating conversation.</p>
+    <div class="run-card-actions">
+      <a class="run-report-btn" href="glm-report.html">Open HTML report →</a>
+      <span class="run-downloads">
+        <a href="glm-transcript.md" download>Transcript ↓</a>
+        <a href="glm-baseline.md" download>1-turn ↓</a>
+        <a href="glm-two-turn.md" download>2-turn ↓</a>
+      </span>
+    </div>
+    <details id="glm-controls">
+      <summary>Read 1-turn baseline (51.6 s) &amp; 2-turn critique (2.34 min)</summary>
+      <h4>1-turn baseline (51.6 s)</h4>
+      <div class="rendered-md">${renderMarkdown(cofoundGlmBaseline, { idPrefix: 'glm-baseline', minHeadingLevel: 5 })}</div>
+      <h4>2-turn self-critique (+88.7 s)</h4>
+      <div class="rendered-md">${renderMarkdown(cofoundGlmTwoTurn, { idPrefix: 'glm-twoturn', minHeadingLevel: 5 })}</div>
+    </details>
+  </article>
+
+  <article class="card">
+    <div class="run-card-head">
+      <span class="pill">Gemini 4 Hydrogen</span>
+      <span class="run-card-meta">Frontier · Droid 0.6× (medium) · 6.76 min · 0 deviations</span>
+    </div>
+    <h3>Replaced the pilot with a 14-day binary gate on exit terms &amp; funding</h3>
+    <p>11/11 workers on attempt 1 with <code>0</code> worker tool calls. Flagged the 60-day “honeymoon false positive,” post-pilot rejection sting, and solo-building leverage asymmetry, turning upfront exit-clause negotiation into the decisive 14-day filter before risking a live pilot.</p>
+    <div class="run-card-actions">
+      <a class="run-report-btn" href="gemini-report.html">Open HTML report →</a>
+      <span class="run-downloads">
+        <a href="gemini-transcript.md" download>Transcript ↓</a>
+        <a href="gemini-baseline.md" download>1-turn ↓</a>
+        <a href="gemini-two-turn.md" download>2-turn ↓</a>
+      </span>
+    </div>
+    <details id="gemini-controls">
+      <summary>Read 1-turn baseline (35.9 s) &amp; 2-turn critique (1.33 min)</summary>
+      <h4>1-turn baseline (35.9 s)</h4>
+      <div class="rendered-md">${renderMarkdown(cofoundGemBaseline, { idPrefix: 'gem-baseline', minHeadingLevel: 5 })}</div>
+      <h4>2-turn self-critique (+44.0 s)</h4>
+      <div class="rendered-md">${renderMarkdown(cofoundGemTwoTurn, { idPrefix: 'gem-twoturn', minHeadingLevel: 5 })}</div>
+    </details>
+  </article>
+</div>
+
+<div class="actions" style="margin-top:24px">
+  <a class="button secondary" href="../retainer/">← See the 5-app Retainer benchmark</a>
+  <a class="button" href="../../get-started/">Get the install prompt →</a>
+</div>
+`;
+
+write(
+  'sample/cofounding/index.html',
+  pageChrome({
+    title: 'Qualitative example: Co-founding with a close friend (open-weight vs. frontier)',
+    description: 'Zero-math qualitative decision tested across 1-turn, 2-turn pushback, and a full v0.10.2 blind council on open-weight GLM-5.3 and frontier Gemini 4 Hydrogen in Droid.',
+    canonicalPath: '/sample/cofounding/',
+    depth: 2,
+    activeNav: 'sample',
+    breadcrumbHref: '../retainer/',
+    breadcrumbLabel: 'Back to 5-app Retainer example',
+    eyebrow: 'Qualitative example · Zero spreadsheet math · 2 models · 6 runs',
+    heading: 'Co-found 50/50 with a close friend, pilot first, or build solo?',
+    lead: 'Not every hard decision has numbers to calculate. We ran this interpersonal and governance question across 1-turn, 2-turn pushback, and full blind council on open-weight GLM-5.3 and frontier Gemini 4 Hydrogen.',
+    bodyHtml: cofoundSummaryHtml,
+  })
+);
+write(
+  'sample/cofounding/glm-report.html',
+  decorateSavedReport(cofoundGlmReport, 'Droid 1.27.0 · GLM-5.3 (open-weight, high · v0.10.2 Lite)', './', 'Back to Co-founding comparison', 'glm-transcript.md')
+);
+write('sample/cofounding/glm-transcript.md', cofoundGlmTranscript);
+write('sample/cofounding/glm-baseline.md', cofoundGlmBaseline);
+write('sample/cofounding/glm-two-turn.md', cofoundGlmTwoTurn);
+write(
+  'sample/cofounding/gemini-report.html',
+  decorateSavedReport(cofoundGemReport, 'Droid 1.27.0 · Gemini 4 Hydrogen (frontier, medium · v0.10.2 Lite)', './', 'Back to Co-founding comparison', 'gemini-transcript.md')
+);
+write('sample/cofounding/gemini-transcript.md', cofoundGemTranscript);
+write('sample/cofounding/gemini-baseline.md', cofoundGemBaseline);
+write('sample/cofounding/gemini-two-turn.md', cofoundGemTwoTurn);
+
 // robots.txt & sitemap.xml (canonical site pages only; raw saved reports omitted)
 const canonicalPages = [
   '/',
   '/get-started/',
   '/sample/retainer/',
   '/sample/retainer/verification.html',
+  '/sample/cofounding/',
   '/when-to-use/',
   '/skill/',
   ...adapterList.map(([slug]) => `/skill/${slug}.html`),
