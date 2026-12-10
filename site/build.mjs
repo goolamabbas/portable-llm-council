@@ -418,6 +418,7 @@ const adapterList = [
   ['opencode', 'OpenCode 2.x', 'references/opencode.md'],
   ['commandcode', 'Command Code', 'references/commandcode.md'],
   ['codex', 'Codex & ChatGPT Desktop', 'references/codex.md'],
+  ['antigravity', 'Google Antigravity', 'references/antigravity.md'],
 ];
 
 const skillCards = `<div class="agent-links">${adapterList
@@ -436,14 +437,14 @@ write(
     breadcrumbLabel: 'Back to overview',
     eyebrow: 'Source methodology',
     heading: 'The llm-council skill & roles',
-    lead: 'One shared Agent Skill (SKILL.md) defines the council method, paired with three required native role files (advisor, reviewer, chair) across five supported apps (tool restrictions vary by app). If any role is missing, your assistant stops and tells you what to install instead of quietly downgrading.',
+    lead: 'One shared Agent Skill (SKILL.md) defines the council method, paired with three required native role files (advisor, reviewer, chair) across six supported apps (tool restrictions vary by app). If any role is missing, your assistant stops and tells you what to install instead of quietly downgrading.',
     bodyHtml:
       `<p>Inspect the exact skill instructions below or open the shared assignment contract and per-app execution notes:</p>${skillCards}` +
       renderMarkdown(read('llm-council/SKILL.md').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '').replace(/^#\s+.*\n+/, ''), {
         linkTransform: refLinkTransform,
         idPrefix: 'skill',
       }) +
-      `<div class="actions"><a class="button" href="../get-started/">Install the council →</a><a class="button secondary" href="../sample/retainer/">See the 5-app example →</a></div>`,
+      `<div class="actions"><a class="button" href="../get-started/">Install the council →</a><a class="button secondary" href="../sample/retainer/">See the 6-app example →</a></div>`,
   })
 );
 
@@ -556,6 +557,10 @@ const retainerCodexBaseline = read(retainerDir + 'codex/single-prompt-baseline.m
 const retainerCodexTwoTurn = read(retainerDir + 'codex/two-turn-critique.md');
 const retainerCodexTranscript = read(retainerDir + 'codex/council-transcript-20261201T050755Z.md');
 const retainerCodexReport = read(retainerDir + 'codex/council-report-20261201T050755Z.html');
+const retainerAgyBaseline = read(retainerDir + 'antigravity/single-prompt-baseline.md');
+const retainerAgyTwoTurn = read(retainerDir + 'antigravity/two-turn-critique.md');
+const retainerAgyTranscript = read(retainerDir + 'antigravity/council-transcript-20261210T112552Z.md');
+const retainerAgyReport = read(retainerDir + 'antigravity/council-report-20261210T112552Z.html');
 
 const retainerSummaryHtml = `
 <h2>The raw 3-sentence question</h2>
@@ -571,24 +576,24 @@ const retainerSummaryHtml = `
   </figcaption>
 </figure>
 
-<h2>What actually happened across all five apps</h2>
-<p>We tested that 3-sentence prompt three ways on every supported app (one test per app, 15 saved runs total, each council using one model wearing five lenses):</p>
+<h2>What actually happened across all six apps</h2>
+<p>We tested that 3-sentence prompt three ways on every supported app (one test per app, 18 saved runs total, each council using one model wearing five lenses):</p>
 <ul>
-  <li><strong>1 prompt (43–81 s):</strong> Three of five apps pitched a $5,500 price counter in their very first reply, before seeing the contract.</li>
-  <li><strong>2-turn pushback (1.4–3.2 min):</strong> Asking the same chat to push back on its own advice fixed that mistake on every model that made it and surfaced shorter trials, fewer hours, and IP traps ($0.008 on OpenCode; $0.022 on Claude Code).</li>
-  <li><strong>Full blind council (6–16 min):</strong> Caught advisor errors on Claude Code and OpenCode, surfaced distinct app-specific risks and thresholds (see table below), flipped Command Code’s default verdict to $4,500 once risk gates pass, and returned one clear action plan.</li>
+  <li><strong>1 prompt (35–81 s):</strong> Four of six apps suggested naming a price in their very first reply, before seeing the contract.</li>
+  <li><strong>2-turn pushback (1.3–3.2 min):</strong> Asking the same chat to push back on its own advice fixed that mistake on every model that made it and surfaced shorter trials, fewer hours, and IP traps ($0.008 on OpenCode; $0.022 on Claude Code).</li>
+  <li><strong>Full blind council (5–16 min):</strong> Caught advisor errors on Claude Code and OpenCode, surfaced distinct app-specific risks and thresholds (see table below), flipped Command Code’s default verdict to $4,500 once risk gates pass, and returned one clear action plan.</li>
 </ul>
 
 <div class="caveats-box">
   <p class="caveats-title">Fair caveats</p>
   <ul>
-    <li>One CLI test per app on a single prompt, graded by the author, with no single “right” answer. Two of the five runs (Claude Code and Codex) needed a mid-run retry.</li>
-    <li>Full-run costs were measured on OpenCode/Isoquant ($0.11 pay-as-you-go) and Claude Code ($0.28); Command Code’s logged parent session came to about $0.80 in plan credits (worker tokens not logged locally), while Droid and Codex were unpriced subscriptions.</li>
-    <li>Because a council combines five lenses, checked math, blind review, and roughly 10–14× the spend of a 2-turn chat, one example cannot separate how much each piece contributed. <a href="verification.html">Full verification record&nbsp;→</a></li>
+    <li>One CLI test per app on a single prompt, graded by the author, with no single “right” answer. Two of the six runs (Claude Code and Codex) needed a mid-run retry; Antigravity ran on <code>v0.10.2</code> (Dec 10) while the original five ran on <code>v0.10.0</code> (Dec 1).</li>
+    <li>Full-run costs were measured on OpenCode/Isoquant ($0.11 pay-as-you-go) and Claude Code ($0.28); Command Code’s logged parent session came to about $0.80 in plan credits (worker tokens not logged locally), while Antigravity, Droid, and Codex were unpriced/plan-quota runs.</li>
+    <li>Because a council combines five lenses, checked claims and math, blind review, and roughly 10–14× the spend of a 2-turn chat, one example cannot separate how much each piece contributed. <a href="verification.html">Full verification record&nbsp;→</a></li>
   </ul>
 </div>
 
-<div class="table-scroll stack-mobile" role="region" aria-label="Five-app three-tier comparison" tabindex="0">
+<div class="table-scroll stack-mobile" role="region" aria-label="Six-app three-tier comparison" tabindex="0">
   <table>
     <thead>
       <tr>
@@ -622,6 +627,12 @@ const retainerSummaryHtml = `
         <td data-label="Time &amp; cost">43 s / 1.6 min / <strong>9.6 min</strong> (subscription, unpriced)</td>
         <td data-label="Verdict shift">Reversed opening move (get draft contract before price)</td>
         <td data-label="Notable addition">Flagged unverified worker-misclassification leverage, upfront billing protection, and 40h/week scope drift ($25.96/hr)</td>
+      </tr>
+      <tr>
+        <td data-label="App &amp; model"><strong>Google Antigravity</strong><br>Gemini 4 Hydrogen (medium)</td>
+        <td data-label="Time &amp; cost">35 s / 1.3 min / <strong>5.0 min</strong> (free or AI Pro plan; ~4% Pro weekly quota for all 3 tiers)</td>
+        <td data-label="Verdict shift">Reversed opening move (get draft contract before price or offboarding)</td>
+        <td data-label="Notable addition">Fastest full council (5.0 min, 0 deviations); all 5 blind reviewers independently flagged jurisdictional non-compete enforceability &amp; misclassification leverage plus upfront billing/net take-home gaps</td>
       </tr>
       <tr>
         <td data-label="App &amp; model"><strong>Codex</strong><br>GPT-6.2 Sol (medium)</td>
@@ -740,6 +751,30 @@ const retainerSummaryHtml = `
 
   <article class="card">
     <div class="run-card-head">
+      <span class="pill">Google Antigravity</span>
+      <span class="run-card-meta">Gemini 4 Hydrogen (medium) · 5.0 min · free or AI Pro plan</span>
+    </div>
+    <h3>Fastest full council (5.0 min) &amp; unanimous blind-review leverage catch</h3>
+    <p>11/11 workers on attempt 1 with <code>0</code> unauthorized tool calls and <code>0</code> deviations. Reversed its Turn-1 price counter to draft-first, with all five blind reviewers independently flagging non-compete enforceability, misclassification leverage, and payment-timing traps.</p>
+    <div class="run-card-actions">
+      <a class="run-report-btn" href="antigravity-report.html">Open HTML report →</a>
+      <span class="run-downloads">
+        <a href="antigravity-transcript.md" download>Transcript ↓</a>
+        <a href="antigravity-baseline.md" download>1-turn ↓</a>
+        <a href="antigravity-two-turn.md" download>2-turn ↓</a>
+      </span>
+    </div>
+    <details id="antigravity-controls">
+      <summary>Read 1-turn baseline (35 s) &amp; 2-turn critique (1.3 min)</summary>
+      <h4>1-turn baseline (35.1 s)</h4>
+      <div class="rendered-md">${renderMarkdown(retainerAgyBaseline, { idPrefix: 'agy-baseline', minHeadingLevel: 5 })}</div>
+      <h4>2-turn self-critique (+40.8 s)</h4>
+      <div class="rendered-md">${renderMarkdown(retainerAgyTwoTurn, { idPrefix: 'agy-twoturn', minHeadingLevel: 5 })}</div>
+    </details>
+  </article>
+
+  <article class="card">
+    <div class="run-card-head">
       <span class="pill">Codex</span>
       <span class="run-card-meta">GPT-6.2 Sol (medium) · 16.3 min · subscription</span>
     </div>
@@ -770,7 +805,7 @@ const retainerSummaryHtml = `
 
 <div class="callout" style="margin-top:18px">
   <h3>Want the technical audit trail, token telemetry &amp; confounds?</h3>
-  <p>Inspect exact prompts (1-turn, 2-turn, council), CLI flags, deviation and self-repair logs, native token and Isoquant/Haiku/Step-5 cost accounting, confounds, and source-by-source attribution tables on the <a href="verification.html">full 5-app verification record →</a>.</p>
+  <p>Inspect exact prompts (1-turn, 2-turn, council), CLI flags, deviation and self-repair logs, native token and Isoquant/Haiku/Step-5 cost accounting, confounds, and source-by-source attribution tables on the <a href="verification.html">full 6-app verification record →</a>.</p>
 </div>
 
 <div class="actions" style="margin-top:24px">
@@ -782,16 +817,16 @@ const retainerSummaryHtml = `
 write(
   'sample/retainer/index.html',
   pageChrome({
-    title: 'Worked example: 1-turn vs. 2-turn vs. council across all five apps',
-    description: 'Same 3-sentence retainer question tested across 1-turn, 2-turn pushback, and a full blind council on Claude Code, Droid, Command Code, OpenCode, and Codex.',
+    title: 'Worked example: 1-turn vs. 2-turn vs. council across all six apps',
+    description: 'Same 3-sentence retainer question tested across 1-turn, 2-turn pushback, and a full blind council on Google Antigravity, Claude Code, Droid, Command Code, OpenCode, and Codex.',
     canonicalPath: '/sample/retainer/',
     depth: 2,
     activeNav: 'sample',
     breadcrumbHref: '../../',
     breadcrumbLabel: 'Back to overview',
-    eyebrow: 'Worked example · 5 apps · 5 model families',
-    heading: 'One messy question, five apps, three tiers.',
-    lead: 'We tested the exact same 3-sentence retainer question three ways — a single prompt, a 2-turn pushback, and a full blind council — across all five supported apps.',
+    eyebrow: 'Worked example · 6 apps · 5 model families',
+    heading: 'One messy question, six apps, three tiers.',
+    lead: 'We tested the exact same 3-sentence retainer question three ways — a single prompt, a 2-turn pushback, and a full blind council — across all six supported apps.',
     bodyHtml: retainerSummaryHtml,
   })
 );
@@ -800,15 +835,15 @@ write(
   'sample/retainer/verification.html',
   pageChrome({
     title: 'Retainer verification record & 3-tier attribution audit',
-    description: 'Exact 1-turn, 2-turn, and council prompts, CLI commands, token telemetry, confounds, and strict attribution for all 15 Solo Consultant Retainer runs.',
+    description: 'Exact 1-turn, 2-turn, and council prompts, CLI commands, token telemetry, confounds, and strict attribution for all 18 Solo Consultant Retainer runs across 6 apps.',
     canonicalPath: '/sample/retainer/verification.html',
     depth: 2,
     activeNav: 'sample',
     breadcrumbHref: './',
     breadcrumbLabel: 'Back to Retainer comparison',
-    eyebrow: 'Forensic verification record · 5 apps · 15 runs · v0.10.0',
+    eyebrow: 'Forensic verification record · 6 apps · 18 runs',
     heading: 'Retainer verification & 3-tier attribution audit',
-    lead: 'Exact prompts, CLI flags, native token telemetry, methodological confounds, and strict attribution across all 15 verbatim runs.',
+    lead: 'Exact prompts, CLI flags, native token telemetry, methodological confounds, and strict attribution across all 18 verbatim runs.',
     bodyHtml:
       renderMarkdown(retainerVerification.replace(/^#\s+.*\n+/, ''), { idPrefix: 'retainer-ver', minHeadingLevel: 2 }) +
       `<div class="actions" style="margin-top:24px"><a class="button secondary" href="./">← Back to Retainer summary</a><a class="button" href="../../get-started/">Install the council →</a></div>`,
@@ -850,6 +885,13 @@ write(
 write('sample/retainer/codex-transcript.md', retainerCodexTranscript);
 write('sample/retainer/codex-baseline.md', retainerCodexBaseline);
 write('sample/retainer/codex-two-turn.md', retainerCodexTwoTurn);
+write(
+  'sample/retainer/antigravity-report.html',
+  decorateSavedReport(retainerAgyReport, 'Google Antigravity agy 1.5.28 · Gemini 4 Hydrogen (medium · v0.10.2 Lite)', './', 'Back to Retainer comparison', 'antigravity-transcript.md')
+);
+write('sample/retainer/antigravity-transcript.md', retainerAgyTranscript);
+write('sample/retainer/antigravity-baseline.md', retainerAgyBaseline);
+write('sample/retainer/antigravity-two-turn.md', retainerAgyTwoTurn);
 
 // Companion qualitative worked example: Co-founding with a close friend (2 models x 3 tiers on Droid v0.10.2)
 const cofoundDir = 'examples/cofounding-with-a-friend/';
@@ -966,7 +1008,7 @@ const cofoundSummaryHtml = `
 </div>
 
 <div class="actions" style="margin-top:24px">
-  <a class="button secondary" href="../retainer/">← See the 5-app Retainer benchmark</a>
+  <a class="button secondary" href="../retainer/">← See the 6-app Retainer benchmark</a>
   <a class="button" href="../../get-started/">Get the install prompt →</a>
 </div>
 `;
@@ -980,7 +1022,7 @@ write(
     depth: 2,
     activeNav: 'sample',
     breadcrumbHref: '../retainer/',
-    breadcrumbLabel: 'Back to 5-app Retainer example',
+    breadcrumbLabel: 'Back to 6-app Retainer example',
     eyebrow: 'Qualitative example · Zero spreadsheet math · 2 models · 6 runs',
     heading: 'Co-found 50/50 with a close friend, pilot first, or build solo?',
     lead: 'Not every hard decision has numbers to calculate. We ran this interpersonal and governance question across 1-turn, 2-turn pushback, and full blind council on open-weight GLM-5.3 and frontier Gemini 4 Hydrogen.',

@@ -2,7 +2,7 @@
 name: llm-council
 description: "Run a five-advisor council with blind peer review for consequential decisions. Use when the user asks for a council, wants to pressure-test a decision, weigh major tradeoffs, stress-test a plan, or get a devil's advocate view on a hard-to-reverse choice; skip quick critiques, simple pros/cons, and routine factual or writing tasks."
 metadata:
-  version: "0.10.2"
+  version: "0.11.0"
 ---
 
 # LLM Council
@@ -14,15 +14,15 @@ Help the user examine a consequential decision beyond the framing and assumption
 1. **Frame a neutral decision brief** from the user's question and available context: objective, options, constraints, stakes, facts, and unknowns. Ask only when a missing detail would materially change the choice and cannot be handled with an explicit conditional assumption. Keep facts clearly separate from assumptions.
 2. **Load the method and matching harness adapter before dispatching workers.**
    - Read [subagent assignments and dispatch templates](references/subagents.md) for the roles, lenses, packet templates, and recording rules.
-   - Identify the active harness from the current runtime (not the model name) and **read its matching adapter before spawning any worker**: [Claude Code](references/claude-code.md), [Codex](references/codex.md), [Command Code](references/commandcode.md), [Factory Droid](references/factory-droid.md), or [OpenCode 2.x](references/opencode.md).
+   - Identify the active harness from the current runtime (not the model name) and **read its matching adapter before spawning any worker**: [Claude Code](references/claude-code.md), [Codex](references/codex.md), [Command Code](references/commandcode.md), [Factory Droid](references/factory-droid.md), [Google Antigravity](references/antigravity.md), or [OpenCode 2.x](references/opencode.md).
 3. **Verify the minimum harness requirement and role versions.**
    - This council requires **both** this skill and three registered isolated council roles (`council-advisor`, `council-reviewer`, `council-chair`, or `council_advisor`, `council_reviewer`, `council_chair` in Codex).
    - Confirm all three roles are discoverable before starting (reusing checks already established in the current session unless runtime or config changes).
-   - When role files are inspectable on disk, check that their `portable-llm-council-version` marker matches `0.10.2` and warn the user if older role files are still installed.
+   - When role files are inspectable on disk, check that their `portable-llm-council-version` marker matches `0.11.0` and warn the user if older role files are still installed.
    - **Stop cleanly on missing roles or unsupported surfaces:** If any role is missing or unregistered on a supported harness, stop and name what is missing (or tell the user to restart/open a fresh session). On single-chat or unlisted surfaces (such as Claude Web, Claude Desktop Chat, Cowork, or ChatGPT Web/Work), stop and state the supported harness requirement. Never substitute an unrestricted generic subagent or roleplay a council in one chat.
 4. **Pre-dispatch brief check & duration heads-up.**
    - When the brief includes numbers or dates, deterministically recompute every derived figure (rates, deltas, annualizations, capacity or hours differences) using available tools before spawning any advisor. Never rely on mental arithmetic in the shared brief.
-   - In interactive sessions, show the checked brief and expected runtime (roughly 6 to 16 minutes on fast or medium setups; 20+ minutes on high-reasoning models) so the user can confirm or switch models before dispatch.
+   - In interactive sessions, show the checked brief and expected runtime (roughly 5 to 16 minutes on fast or medium setups; 20+ minutes on high-reasoning models) so the user can confirm or switch models before dispatch.
 
 ## Run the council
 
