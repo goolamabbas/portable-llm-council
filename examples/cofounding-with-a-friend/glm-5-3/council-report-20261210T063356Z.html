@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Council Report — Co-found 50/50, Pilot First, or Build Solo?</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 780px; margin: 0 auto; padding: 16px 16px 48px;
+    line-height: 1.6; color: #1f2328;
+  }
+  header { border-bottom: 2px solid #d0d7de; padding-bottom: 12px; margin-bottom: 20px; }
+  h1 { font-size: 1.35rem; line-height: 1.3; margin: 0 0 6px; }
+  .meta { font-size: 0.85rem; color: #57606a; }
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 12px;
+    font-size: 0.78rem; font-weight: 600; background: #dafbe1; color: #116329;
+    border: 1px solid #2da44e; margin-bottom: 8px;
+  }
+  .question {
+    background: #f6f8fa; border: 1px solid #d0d7de; border-left: 4px solid #0969da;
+    border-radius: 8px; padding: 14px 16px; margin: 0 0 18px;
+    font-size: 1.02rem;
+  }
+  .verdict {
+    background: #f0f7ff; border: 1px solid #a5c8f0; border-radius: 8px;
+    padding: 14px 16px; margin: 0 0 22px;
+  }
+  .verdict h2 { margin-top: 0; font-size: 1.1rem; color: #0969da; }
+  h2.section { font-size: 1.05rem; border-bottom: 1px solid #d0d7de; padding-bottom: 4px; margin: 28px 0 10px; }
+  h3 { font-size: 0.98rem; margin: 18px 0 6px; }
+  p { margin: 0 0 10px; overflow-wrap: break-word; }
+  ul, ol { margin: 0 0 10px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  details {
+    border: 1px solid #d0d7de; border-radius: 8px; margin: 0 0 10px;
+    background: #ffffff; padding: 0;
+  }
+  summary {
+    cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: 0.95rem;
+    background: #f6f8fa; border-radius: 8px;
+  }
+  details[open] summary { border-bottom: 1px solid #d0d7de; }
+  .body { padding: 12px 16px; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  th, td { border: 1px solid #d0d7de; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; }
+  code { background: #f6f8fa; padding: 1px 4px; border-radius: 4px; font-size: 0.9em; }
+  .lens { color: #57606a; font-weight: 400; font-size: 0.85rem; }
+  .footer { border-top: 1px solid #d0d7de; margin-top: 28px; padding-top: 12px; font-size: 0.85rem; color: #57606a; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6edf3; background: #0d1117; }
+    header, .footer { border-color: #30363d; }
+    .question, summary, th { background: #161b22; }
+    details { background: #0d1117; border-color: #30363d; }
+    .badge { background: #12261e; color: #3fb950; border-color: #238636; }
+    .verdict { background: #101a28; border-color: #1f4470; }
+    .verdict h2 { color: #58a6ff; }
+    .question { border-color: #30363d; border-left-color: #58a6ff; }
+    th, td { border-color: #30363d; }
+    code { background: #161b22; }
+    .lens { color: #8b949e; }
+    .meta, .footer { color: #8b949e; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LLM Council Report</h1>
+  <div class="meta">
+    <span class="badge">Complete</span><br>
+    Run: 2026-12-10 06:33:56 UTC · Method: llm-council v0.10.2 · 5 advisors, 5 blind reviewers, 1 chair · Model: GLM-5.3 (inherited by all workers) · Harness: Factory Droid
+  </div>
+</header>
+
+<div class="question">
+  <strong>The question:</strong> A close friend wants to co-found a small product studio 50/50. I trust their taste and work ethic, but they avoid hard conflict, we have never shipped a stressful project together, and losing the friendship would hurt more than losing a few months of work. Should I co-found 50/50, propose a paid 60-day pilot project first, or stay friends and build solo?
+</div>
+
+<div class="verdict">
+  <h2>Verdict</h2>
+  <p><strong>Propose the paid 60-day pilot (Option 2) — but only as a gated, structured proposal; do not co-found 50/50 now.</strong> All five advisors independently rejected immediate 50/50: a deadlock-prone split with a conflict-avoidant partner and zero shared stress track record creates the exact conditions under which the friendship becomes the casualty. The pilot is the only option that produces new information at bounded, one-project distance from the friendship.</p>
+  <p><strong>Decisive conditions:</strong> (1) confirm first that neither of you is quitting stable income (assumption A1 — if false, the recommendation shifts toward building solo); (2) self-assess your own conflict style — every proposed safeguard requires <em>you</em> to initiate hard conversations; (3) draft one-page terms solo before proposing: scope, dates, pay source (client money if possible), a designed disagreement, success criterion "we had a real disagreement and resolved it," exit terms, and a default-to-no deadline; (4) sign nothing binding until the pilot concludes.</p>
+  <p><strong>The one thing to do first:</strong> have the direct income/runway conversation with your friend this week, and answer it honestly for yourself. It is the cheapest check, and it gates everything else.</p>
+</div>
+
+<h2 class="section">Where the Council Agrees</h2>
+<ul>
+  <li><strong>All five advisors reject immediate 50/50.</strong> The 50/50 structure doesn't merely risk the failure mode — it guarantees its preconditions: shared equity, shared decisions, shared failure, under a partner known to avoid hard conflict, with no tie-breaker and no shared stress record. Conflict gets delayed, not reduced, until the exit is the friendship itself.</li>
+  <li><strong>The stated priority inverts the usual founder calculus.</strong> Friendship above a few months of work makes this a friendship-preservation decision with a business attached. Option 1 risks losing both at once; the pilot prices the downside at one project's distance.</li>
+  <li><strong>Assumption A1 (finances) is load-bearing.</strong> If either party is quitting primary income, the venture — or even the pilot — becomes the most stressful shared project either has faced, aimed exactly at the untested weakness.</li>
+  <li><strong>The pilot's success criterion is a designed conflict, not smooth operation.</strong> "A smooth 60 days tests nothing." The criterion: a real disagreement surfaced and resolved, with written scope, compensation source, exit terms, and a default-to-no decision deadline.</li>
+  <li><strong>Expect warm acceptance masking reservations.</strong> A conflict-avoidant friend will likely say yes without negotiating. The proposal conversation is itself the first diagnostic: watch whether they engage on the exit clause or smooth past it.</li>
+</ul>
+
+<h2 class="section">Where the Council Clashes</h2>
+<ul>
+  <li><strong>Is the upside priced at zero by mistake?</strong> The Expansionist argued the rare asset is a partner with pre-verified taste and work ethic; the council's most-selected-strongest answer pushed back — that trust is verified only in low-stakes conditions, precisely the conditions this decision does not test. The unsupported "most small studios die from misaligned taste" claim and a garbled "least irreversible" phrase weakened but did not erase the substantive point: the pilot has underexplored upside and pays you to learn.</li>
+  <li><strong>Is "build solo" actually neutral?</strong> Two advisors argued declining likely reads as rejection and may cost the collaborative relationship anyway. Review verdict: plausible, unverified. The dissent strengthens the pilot; it does not rehabilitate 50/50.</li>
+  <li><strong>"Structure as a conflict substitute" is the most contested claim.</strong> If conflict-avoidant people perform well under client deadlines, a client-paid pilot would be a high-fidelity test. Two reviews tested it against the brief: it holds only for the decision-avoidance variant; the suppression-and-delay variant slips through smoothly while resentment compounds. Deadlines force delivery, not resolution.</li>
+</ul>
+
+<h2 class="section">Blind Spots the Council Caught</h2>
+<ul>
+  <li><strong>Your own conflict style — missed by all five advisors, flagged by all five reviewers.</strong> Every safeguard (the hard conversation, the honest debrief, raising uncomfortable clauses) requires the owner to initiate and hold hard conversations. Sharper still: the friendship-first priority may itself be conflict avoidance in disguise — a permanent pilot or soft decline could be dodging the hard "no." The pilot tests both people.</li>
+  <li><strong>"Paid by whom?" is the pilot's decisive design fact.</strong> A real client paying both of you tests the partnership; paying yourselves from savings tests almost nothing. This matters more than the 60-day length — and whether 60 days suffices to surface real conflict remains genuinely open.</li>
+  <li><strong>Default-to-no is the only mechanism robust to both parties avoiding conflict.</strong> "If we don't explicitly decide to co-found by date X, we don't" — it still works if you are both conflict-avoidant, and it neutralizes the drift trap where a strong pilot slides into an unwritten 50/50 without ever negotiating vesting or exit.</li>
+</ul>
+
+<h2 class="section">What Would Change the Recommendation</h2>
+<ul>
+  <li>Verification that A1 is false (either of you quitting income) → shifts toward solo.</li>
+  <li>The friend's avoidance is the suppression-and-delay variant → the pilot needs an internally designed disagreement; client deadlines won't surface it.</li>
+  <li>The friend refuses any pilot structure outright → treat the refusal as evidence; the decision converts to Option 3 with evidence in hand.</li>
+</ul>
+
+<h2 class="section">Advisor Lens Mapping (Revealed)</h2>
+<p>Advisors were anonymized during the run; canonical slots were assigned by a recorded random shuffle (seed 20261210).</p>
+<div class="tablewrap">
+<table>
+  <tr><th>Canonical ID</th><th>Lens</th><th>Position in one line</th></tr>
+  <tr><td>Response 1</td><td>Contrarian</td><td>Decline 50/50; pilot only with explicit success criteria and a conflict-survival test; verify A1 first.</td></tr>
+  <tr><td>Response 2</td><td>Outsider</td><td>Answer the cheap verifiable questions (income, tie-breaker, first customer, "paid by whom") before anything binding.</td></tr>
+  <tr><td>Response 3</td><td>First Principles Thinker</td><td>This is a friendship-preservation decision; only the pilot observes conflict before it happens inside a 50/50 legal structure.</td></tr>
+  <tr><td>Response 4</td><td>Expansionist</td><td>The pilot is optionality-maximizing, not a compromise; it pays you to learn and may become the studio's first product.</td></tr>
+  <tr><td>Response 5</td><td>Executor</td><td>Draft the one-page pilot terms solo first; default-to-no deadline; sign nothing until joint shipping evidence exists.</td></tr>
+</table>
+</div>
+
+<h2 class="section">Advisor Answers (Full Text, Collapsible)</h2>
+
+<details>
+<summary>Response 1 — Contrarian <span class="lens">(picked strongest by 3 of 5 reviews)</span></summary>
+<div class="body">
+  <p>The brief itself contains the fatal flaw; no manufacturing needed. The stated priority is that the friendship outranks the venture, and the one observed fact about the friend is conflict avoidance — yet the two have never shipped anything stressful together. Option 1 doesn't merely risk that combination; it guarantees the exact conditions (shared equity, shared decisions, shared failure) under which conflict avoidance becomes the failure mode. A partner who avoids hard conversations in a 50/50 structure doesn't reduce conflict — they delay it until it compounds into resentment or a freeze, at which point the exit is the friendship itself. The decision owner's own framing concedes this: the asymmetry between "lose a few months" and "lose the friendship" means the downside is entirely on one axis the 50/50 structure does nothing to protect.</p>
+  <p>The most vulnerable assumption is A1 (finances allow a low-stakes, part-time venture). It is doing more load-bearing work than any other assumption because it's the difference between a low-stress experiment and a stress amplifier. If either party is quitting stable income, the venture becomes the most stressful project either has faced — the precise condition that has never been tested between them, hitting the friend's known weakness hardest. Verify A1 first; if false, Option 1 moves from risky to near-certain friendship damage.</p>
+  <p>The least reversible commitment is signing 50/50 equity with no vesting (per A2, nothing binding exists yet — this is the moment to keep it that way). Unwinding a 50/50 split after a falling out with someone in your shared social and professional circles (A6) is a permanent, visible fracture. A pilot, by contrast, is reversible by design.</p>
+  <p>Likely response to Option 2: the friend — a conflict avoider receiving an implicit "I don't fully trust this yet" — may not negotiate the pilot's terms; they may just agree to avoid the harder conversation. That produces the pilot's own failure mode: a 60-day trial with no written exit criteria, no decision owner, no definition of the disagreement the trial exists to surface. A pilot without a designed conflict (a hard deadline, a scope dispute to resolve, explicit "we will have one hard conversation and see how it goes") is friendship theater, not diligence. If Option 2 is proposed, its terms — not the friendship — must carry the rejection risk.</p>
+  <p>Bottom line: decline Option 1 under current facts; Option 2 is correct only with explicit success criteria and a conflict-survival test built in, and A1 verified true before either path proceeds.</p>
+</div>
+</details>
+
+<details>
+<summary>Response 2 — Outsider <span class="lens">("paid by whom?" named the packet's best operational test)</span></summary>
+<div class="body">
+  <p>Reading this as someone outside the startup world, the first thing that jumps out is that the brief describes founding a business with no customers. "Product studio" is jargon that never gets grounded: the unknowns admit there may be no product ideas or clients attached. An outsider would ask what, on day one, this studio sells and to whom. If there's no answer, "co-found now" means committing to a 50/50 structure before there's anything to own.</p>
+  <p>"Paid 60-day pilot" also sounds concrete but hides its key fact: paid by whom? A real client paying both of you tests the partnership. Paying yourselves from savings tests almost nothing, and the brief doesn't say which. This distinction matters more than the 60-day length.</p>
+  <p>The comparison the owner uses to frame the decision is itself worth questioning: losing the friendship "would hurt more than losing a few months of work." That's stated as fact about the owner's values. But the framing quietly assumes the two losses are separate options, when option 1 risks both at once. A 50/50 partnership with a known conflict-avoidant partner, on zero shared track record under stress (stated fact), is the setup most likely to lose the friendship — not a separate risk from the work. A4 is right to flag that the conflict avoidance's severity is unknown, but the fact pattern (avoids hard conflict + never shipped together) points one direction, and the burden of proof sits on the optimistic reading.</p>
+  <p>Outsider questions the owner should answer before anything binding:</p>
+  <ul>
+    <li>Are either of us quitting income for this? A1 admits this is assumed, not verified. Cheap to ask, changes everything if false.</li>
+    <li>When two 50/50 owners disagree, who decides? "We'd work it out" is an answer that depends on a trait the friend is known to lack. Get a written tie-breaker or don't sign.</li>
+    <li>What happens to my 50% if my partner leaves in month three? A2 says nothing binding is signed yet — good; keep it that way until there's an answer.</li>
+    <li>What does the studio's first paying customer look like?</li>
+  </ul>
+  <p>The friend's likely response to a pilot proposal: a conflict-avoidant person will probably say yes to avoid the awkwardness — possibly while quietly feeling distrusted and never saying so. But that reaction is itself a free diagnostic. If the two of you cannot have one honest, slightly uncomfortable conversation about testing before committing, that conversation would have surfaced in month two anyway, with equity attached.</p>
+  <p>The least reversible commitment is clearly option 1: a signed 50/50 agreement (with A1 possibly false, i.e., someone's income on the line) means unwinding equity, shared liability, and possibly the friendship all at once. The pilot is largely reversible; building solo is fully reversible. Nothing in the brief justifies taking the one irreversible path before the cheap, verifiable questions above are answered.</p>
+</div>
+</details>
+
+<details>
+<summary>Response 3 — First Principles Thinker <span class="lens">(picked strongest by 2 of 5 reviews)</span></summary>
+<div class="body">
+  <p>The brief asks "which option," but the first-principles question is: what is the actual problem being solved? The owner's stated priority is preserving the friendship above a few months of work. That inverts the usual founder calculus — this is not a business decision with friendship as a side constraint; it is a friendship-preservation decision with a business attached. Framed that way, the three options are not parallel choices.</p>
+  <p>Working backward from the objective:</p>
+  <ol>
+    <li>The friendship's main threat is not the studio itself; it is unresolved co-founder conflict. The friend's conflict avoidance is the one variable most likely to convert ordinary disagreement into a falling out (A4 confirms its behavior under stress is unknown).</li>
+    <li>Therefore the decision's core job is to observe how conflict actually plays out between these two people before it happens inside a 50/50 legal structure.</li>
+    <li>Only the pilot generates that observation. Option 1 tests the variable at maximum stakes; Option 3 tests nothing and leaves the question permanently open, which itself corrodes a friendship ("why didn't you ever work with me?").</li>
+  </ol>
+  <p>Now challenge the framing of Option 1 specifically: 50/50 is presented as the neutral default, but it is a deadlock-prone structure — no tie-breaker, and both A2 (nothing signed) and A4 (friend avoids conflict) make it worse. Conflict avoidance plus deadlock plus a friendship is the classic implosion pattern. The friend's likely response to a pilot proposal is the main unknown: he may read it as distrust or a delay tactic. Mitigation is framing — "I want us to ship something together before paperwork" — but if he refuses any structure short of immediate 50/50, that refusal is itself high-quality evidence about his conflict behavior.</p>
+  <p>The least reversible commitment is co-founding 50/50 now: it entangles equity, money, and mutual reputation (A6 — they share circles afterward). The pilot's assumed reversibility holds only if exit terms, compensation source, and scope are defined before starting; a vague "let's try it" is a slow slide into Option 1.</p>
+  <p>One critical caveat: the pilot only works if it is genuinely stressful — real deadlines, real money, real disagreement. A smooth 60 days tests nothing; its success criterion should be "we had a real disagreement and resolved it," not "it went fine."</p>
+</div>
+</details>
+
+<details>
+<summary>Response 4 — Expansionist <span class="lens">(most contested claims; see clashes)</span></summary>
+<div class="body">
+  <p>The brief treats this as a downside-minimization problem — how to protect the friendship from co-founder stress. That framing hides the real asymmetry: the rare, compounding asset here is not the studio idea, it's a partner whose taste and work ethic you already trust. Most small studios die from misaligned taste, not missing skill. If this works better than expected, a two-person team with pre-verified trust has near-zero coordination overhead — the thing that usually caps small studios at mediocrity. That upside is being priced at zero in the current framing.</p>
+  <p>The pilot option is not a compromise; it's the optionality-maximizing move, and its upside case is underexplored. Three things a well-designed pilot produces that the brief ignores:</p>
+  <ol>
+    <li><strong>A shipped artifact and a paying client.</strong> Even if the partnership never forms, a paid 60-day project leaves behind revenue, a portfolio piece, and real stress-test data. Neither option 1 nor option 3 pays you to learn.</li>
+    <li><strong>Structure as a conflict substitute.</strong> Assumption, but a plausible one: conflict-avoidant people often perform well under external deadlines and client obligations, because decisions get forced by the work rather than by interpersonal confrontation. A pilot routes disagreements through a deliverable. A 50/50 founding routes them through each other.</li>
+    <li><strong>A possible productized adjacent opportunity.</strong> If the pilot format works, "paid 60-day test engagements" is itself a repeatable studio offering — a way to de-risk client relationships and future collaborations. The pilot could become the studio's first product.</li>
+  </ol>
+  <p>The friend's likely response to a pilot proposal: acceptance rather than hard negotiation (consistent with conflict avoidance), but with possible suppressed resentment if it reads as distrust. The mitigation is explicit, written terms — scope, compensation, success criteria, and exit — which are cheap in a pilot and brutally expensive in a 50/50 structure. Success criteria should also define what "works better than expected" means <em>before</em> starting, or a strong pilot drifts into default 50/50 equity without ever negotiating vesting or exit terms. That drift is the real trap: the least irreversible commitment here is not the pilot but an unwritten 50/50 split between people who share social circles indefinitely (A6) and where nothing binding has been drafted yet (A2). If the pilot overperforms, the correct move is still to sign proper agreements — with evidence instead of hope.</p>
+  <p>One overlooked opportunity cost: option 3 (build solo) is not neutral. Declining likely reads as rejection and may cost the collaborative relationship anyway, whereas the pilot converts the friendship into an upgradeable asset — and failure still preserves a working relationship at one project's distance rather than equity distance.</p>
+</div>
+</details>
+
+<details>
+<summary>Response 5 — Executor <span class="lens">(picked strongest by 1 of 5 reviews; "best operational execution")</span></summary>
+<div class="body">
+  <p><strong>The practical first step is not the partnership conversation — it is drafting the pilot's terms on one page before proposing anything.</strong> The pilot only does its job if it is concrete; a vague "let's try something small first" proposal plays directly into a conflict-avoider's habit of warm, noncommittal agreement, and you learn nothing.</p>
+  <p>Feasibility by option:</p>
+  <p><strong>Option 1 (50/50 now):</strong> Executable in weeks but rests on zero evidence of joint performance under stress — the exact gap the facts identify (never shipped a stressful project together; friend avoids hard conflict). At a 50/50 split with a conflict-avoider, the predictable operational failure is deadlock: neither decision rights nor a tie-break mechanism exists, and both parties know withdrawal means damaging the friendship. Acting now is fast, not feasible-in-principle.</p>
+  <p><strong>Option 2 (pilot):</strong> The only option that produces new information at bounded cost. It is executable immediately — the proposal conversation can happen within a week — but it has four unmet dependencies, all currently in the UNKNOWN list: (a) compensation source, (b) scope, (c) success criteria, (d) exit terms. The owner can resolve all four alone in a few days of solo drafting. Critically, the pilot needs to be <em>paid</em> work if possible — client deadlines and money are the stress that reveals conflict behavior; a casual side project is a weaker test.</p>
+  <p><strong>Option 3 (solo):</strong> Always available and costs nothing to keep open. It is the fallback, not the first move; exercising it now forfeits the information the pilot would have produced.</p>
+  <p><strong>Likely response from the friend:</strong> given the stated avoidance pattern (A4 flags severity as unknown), expect a "sure, great idea" that conceals reservations, or deferral. The proposal conversation is itself the first data point: watch whether the friend engages on the exit clause and failure criteria or smooths past them. Frame the pilot as standard practice, not a trust test — but do not strip out the uncomfortable parts to make it easy to accept.</p>
+  <p><strong>The least reversible commitment</strong> is signing 50/50 equity or formation documents before any joint shipping evidence exists — under A2 nothing is signed yet, so today nothing is binding, and it should stay that way through the pilot. Keep the pilot legally light: a one-page MOU with scope, dates, pay, and a hard decision deadline with a default — "if we don't explicitly decide to co-found by date X, we don't." Default-to-no protects two conflict-avoidant people from the drift-and-resentment path.</p>
+</div>
+</details>
+
+<h2 class="section">Blind Peer Review Highlights (Collapsible)</h2>
+<p>Five fresh reviewers read all five anonymized answers in balanced non-cyclic orders (local labels A–E differed per reviewer; canonical mappings are recorded in the transcript file). Full review texts are in the transcript.</p>
+
+<details>
+<summary>Review 1 <span class="lens">(reading order 1, 2, 5, 3, 4)</span></summary>
+<div class="body">
+  <p><strong>Strongest: the Contrarian answer.</strong> "Option 1 doesn't merely risk the failure mode, it guarantees its preconditions." "A pilot without a designed conflict is friendship theater" is the packet's sharpest line; A1 verification as a gating step is decisive.</p>
+  <p><strong>Weakest assumption: "structure as a conflict substitute."</strong> It only covers the decision-paralysis variant of avoidance; the highest-stakes 50/50 conflicts (equity, spending, strategy, exit) are never client-forced.</p>
+  <p><strong>Gap all five missed: the owner's own conflict style</strong> — and the sharper point that the friendship-first priority may itself be conflict avoidance in disguise; a permanent pilot or soft decline could be dodging the hard "no." The pilot tests both people.</p>
+</div>
+</details>
+
+<details>
+<summary>Review 2 <span class="lens">(reading order 2, 3, 1, 4, 5)</span></summary>
+<div class="body">
+  <p><strong>Strongest: the Contrarian answer.</strong> Every claim traces back to the brief; it identifies A1 as load-bearing and names the pilot's own failure mode (vague acceptance = "friendship theater, not diligence").</p>
+  <p><strong>Weakest: the Expansionist's opener</strong> ("misaligned taste, not missing skill, kills most small studios") is an unsupported empirical claim, and its "least irreversible" sentence inverts the intended meaning. The most decision-shifting unconventional claim — deadline tolerance in conflict-avoidant people — is self-labeled an assumption, so disputed, not an error.</p>
+  <p><strong>Remaining gaps: the owner's own conflict style</strong>, and whether 60 days is sufficient to surface real conflict at all.</p>
+</div>
+</details>
+
+<details>
+<summary>Review 3 <span class="lens">(reading order 3, 4, 2, 5, 1)</span></summary>
+<div class="body">
+  <p><strong>Strongest: the First Principles answer.</strong> The only one that restructures the problem around the stated priority ("a friendship-preservation decision with a business attached") and derives the choice from it. Its two sharpest points: refusal of any structure short of 50/50 is itself evidence, and a smooth 60 days tests nothing. The Executor's one-page MOU with default-to-no is the best operational execution.</p>
+  <p><strong>Weakest/error: the Expansionist's inverted "least irreversible" phrasing</strong> and the unsupported empirical claim. The most recommendation-changing claim — A1 as load-bearing — survives testing against the brief: if either party is quitting income, the pilot's premise flips and the recommendation shifts toward Option 3.</p>
+  <p><strong>Gap all five missed: the owner's own conflict style.</strong> If the owner also avoids hard conversations, the pilot only works if the owner personally commits to raising the uncomfortable clauses.</p>
+</div>
+</details>
+
+<details>
+<summary>Review 4 <span class="lens">(reading order 4, 5, 3, 1, 2)</span></summary>
+<div class="body">
+  <p><strong>Strongest: the Executor answer.</strong> It converts the shared diagnosis into executable mechanics. Its default-to-no clause is the only mechanism offered by any response that works even if both parties are conflict-avoidant, and it neutralizes the drift-into-unwritten-50/50 trap.</p>
+  <p><strong>Weakest assumption: "structure as a conflict substitute."</strong> Tested against the brief, it holds only for the decision-avoidance variant; under the suppression-and-delay variant a pilot passes smoothly while resentment compounds. The pilot needs a designed disagreement, not deadlines alone.</p>
+  <p><strong>Gap all five missed: the owner's own conflict style.</strong> Every proposed success criterion requires the owner to initiate and hold hard conversations; default-to-no prevents drift but not a dishonest debrief.</p>
+</div>
+</details>
+
+<details>
+<summary>Review 5 <span class="lens">(reading order 5, 1, 4, 2, 3)</span></summary>
+<div class="body">
+  <p><strong>Strongest: the Contrarian answer.</strong> It isolates the most load-bearing conditional (A1), names the pilot's own failure mode, and insists the pilot's terms — not the friendship — carry rejection risk.</p>
+  <p><strong>Weakest assumption: pricing the partner's "pre-verified trust" as the rare compounding asset.</strong> The trust is verified only in low-stakes conditions — exactly the conditions this decision does not test. Unconventional claim tested: "option 3 is not neutral" — plausible, unverified; it strengthens the pilot, it does not flip to Option 1.</p>
+  <p><strong>Gap all five missed: the owner's own conflict style.</strong> The proposal conversation tests the friend, but it equally tests the owner. Treat the owner as half of the observed conflict dynamic, not just the friend.</p>
+</div>
+</details>
+
+<h2 class="section">Chair's Full Recommendation (Verbatim)</h2>
+<p><strong>Propose the paid 60-day pilot (Option 2) — but only as a gated, structured proposal. Decisive conditions up front:</strong></p>
+<ol>
+  <li><strong>Gate on A1 before proposing anything.</strong> Confirm — in one direct conversation — that neither party is quitting primary income or burning real runway. If either is, the pilot's premise flips and the recommendation shifts toward Option 3 (solo) or at minimum a fundamental redesign.</li>
+  <li><strong>Gate on the owner's own conflict-style self-assessment.</strong> If the owner cannot initiate and hold hard conversations, the pilot degrades into the vague warm agreement it is meant to prevent, and default-to-no prevents only drift, not a dishonest debrief. The owner is half of the observed conflict dynamic, not its observer.</li>
+  <li><strong>Draft the one-page terms solo before the proposal conversation:</strong> scope, dates, compensation source (client money if at all possible), a designed disagreement in the plan, success criterion ("we had a real disagreement and resolved it, not 'it went fine'"), exit terms, and a default-to-no decision deadline. Frame it as standard practice, not a trust test — and do not strip out the uncomfortable clauses to make acceptance easy.</li>
+  <li><strong>Keep A2 true through the pilot:</strong> no equity, formation, or vesting documents signed before the pilot concludes. If the pilot overperforms, the correct move is still to sign proper agreements — with evidence instead of hope.</li>
+</ol>
+<p><strong>Reading the evidence as it arrives:</strong> a friend who negotiates terms, engages on the exit clause, and survives one real disagreement earns consideration for the 50/50 conversation. A friend who refuses any structure short of immediate 50/50 is providing high-quality evidence about conflict behavior — treat that refusal as data and lean toward Option 3. A pilot that passes smoothly with no surfaced disagreement is a failed test, not a successful one.</p>
+<p><strong>What would change this recommendation:</strong> verification that A1 is false (shifts toward solo); discovery that the friend's avoidance is the suppression-and-delay variant rather than decision-avoidance (weakens the pilot's test validity — the pilot would then need an internally designed disagreement, since client deadlines won't surface it); or the friend's outright refusal of any pilot structure (converts the decision to Option 3 with evidence in hand).</p>
+<p>The evidence — not the vote count — settles this: every advisor's reasoning traces to the same three stated facts (friendship-first priority, conflict avoidance, zero shared stress record), and those facts are jointly incompatible with immediate 50/50 and jointly well-served by a structured, gated pilot.</p>
+<p><strong>The One Thing to Do First:</strong> Have the direct A1 conversation this week — ask the friend plainly whether either of you would be quitting stable income or draining runway to do this, and answer it honestly for yourself. It is the cheapest check in the packet, it is gating for everything else (including the pilot's compensation design), and its answer either confirms the pilot path or redirects toward Option 3 before any terms get drafted or any expectations get set.</p>
+
+<h2 class="section">Brief, Verification, and Dispatch Record</h2>
+<h3>Checked decision brief (summary)</h3>
+<p>Facts were kept separate from six explicit conditional assumptions (A1 finances; A2 nothing signed; A3 small self-funded/client studio, not venture-backed; A4 avoidance severity under stress unknown; A5 logistics workable; A6 shared circles after a falling out). Missing details were handled with these assumptions rather than questions, per the non-interactive run. The brief contained no derived figures; the only quantity (60-day pilot length) was given directly, so nothing required recomputation. Full brief text is in the transcript.</p>
+<h3>Coordinator verification</h3>
+<p>No decision-critical math existed to verify. The chair's cross-references were checked against collected records and all verify: all five reviewers flagged the owner's own conflict style; Reviews 1 and 4 tested the "structure as a conflict substitute" claim; Reviews 2 and 3 caught the inverted "least irreversible" phrasing; Review 5 rejected the "pre-verified trust" framing. Contested claims flagged as unsupported in review (e.g., "most small studios die from misaligned taste") are not load-bearing for the recommendation.</p>
+<h3>Dispatch summary</h3>
+<div class="tablewrap">
+<table>
+  <tr><th>Round</th><th>Workers (all attempt 1)</th><th>Worker session IDs</th></tr>
+  <tr><td>1 — Advisors (concurrent batch of 5)</td><td>Contrarian; Outsider; First Principles; Expansionist; Executor</td><td>d3a43134…; 4bd06d26…; 741b065c…; fe6f7a41…; 95311203…</td></tr>
+  <tr><td>2 — Reviewers (concurrent batch of 5, fresh contexts)</td><td>Orders 12534 / 23145 / 34251 / 45312 / 51423</td><td>96a12e1f…; bd5ac998…; 9df6fc87…; de106abc…; c71c5e8f…</td></tr>
+  <tr><td>3 — Chair</td><td>1 chair, anonymized inputs</td><td>b5b63881…</td></tr>
+</table>
+</div>
+<p>All 11 workers ran as isolated subagent sessions on the inherited model (GLM-5.3), with no shared files; identity mappings and prior reviews were held only in the coordinator context. Canonical slot assignment used a tool-generated random shuffle (seed 20261210). Roles resolved from the personal droids directory at portable-llm-council-version 0.10.2, matching the skill version.</p>
+<h3>Deviations from method</h3>
+<p>None. All packets used the verbatim method assignments; the brief was identical across workers; reviews were blind, fresh-context, and balanced per the prescribed non-cyclic orders; the chair ran only after all reviews were collected; no placeholders remained; no corrective replacements were needed.</p>
+
+<div class="footer">
+  <p>Artifacts: <code>council-report-20261210T063356Z.html</code> (this file) and <code>council-transcript-20261210T063356Z.md</code> (full verbatim record, including all advisor answers, all five reviews with A–E mappings, the chair verdict, and the dispatch record). Companion transcript contains the complete record; this report summarizes and quotes it.</p>
+</div>
+
+</body>
+</html>

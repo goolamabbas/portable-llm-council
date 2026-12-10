@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Council Report — Co-Founding 50/50 vs. 60-Day Pilot vs. Solo</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --warn-soft: #fef3c7;
+      --warn-border: #f59e0b;
+      --ok-soft: #ecfdf5;
+      --ok-border: #10b981;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.status {
+      background: var(--ok-soft);
+      color: #065f46;
+      border: 1px solid var(--ok-border);
+    }
+    h1 {
+      font-size: 1.5rem;
+      line-height: 1.3;
+      margin: 0 0 12px;
+    }
+    .question-box {
+      background: #f1f5f9;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.98rem;
+      overflow-wrap: anywhere;
+    }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin: 0 0 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    h3 {
+      font-size: 1.02rem;
+      margin: 16px 0 8px;
+    }
+    p, li {
+      overflow-wrap: anywhere;
+    }
+    ul, ol {
+      padding-left: 20px;
+      margin: 8px 0 12px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .verdict-highlight {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .first-step {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 520px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+    }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      background: #fcfcfd;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--muted);
+    }
+    details[open] summary::after {
+      content: "−";
+    }
+    .details-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .meta {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      body { padding: 12px 10px 32px; }
+      header, section.card { padding: 16px; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badges">
+        <span class="badge status">Status: Complete</span>
+        <span class="badge">UTC: 2026-12-10T06:50:50Z</span>
+        <span class="badge">Shuffle Seed: 20261210</span>
+      </div>
+      <h1>Co-Found 50/50, Run a 60-Day Paid Pilot, or Build Solo?</h1>
+      <div class="question-box">
+        <strong>Original Question:</strong> A close friend wants to co-found a small product studio with me 50/50. I trust their taste and work ethic, but they avoid hard conflict, we have never shipped a stressful project together, and losing the friendship would hurt more than losing a few months of work. Should I co-found 50/50, propose a paid 60-day pilot project first, or stay friends and build solo?
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>The Verdict &amp; Recommendation</h2>
+      <div class="verdict-highlight">
+        <strong>Recommendation:</strong> Reject <strong>Option 1 (immediate 50/50 co-founding)</strong> unconditionally. Do not commit to Option 2 unconditionally either; instead, use an upfront terms-and-scope conversation as a <strong>14-day binary gate</strong> between a strictly bounded <strong>Option 2 (60-day paid pilot)</strong> and <strong>Option 3 (stay friends and build solo)</strong>.
+      </div>
+      <p><strong>Proceed to a 60-day paid pilot only if, within 14 days, you and your friend align in writing on four checks:</strong></p>
+      <ol>
+        <li><strong>Studio model &amp; funding source:</strong> Clarify client work vs. internal products, and secure immediate pilot funding (self-funded or an existing lead) so sales lead time does not stall the test.</li>
+        <li><strong>Written exit &amp; IP terms:</strong> Agree upfront on who owns code/design assets and how revenue or pay is split if you stop at Day 60.</li>
+        <li><strong>No-fault, active-opt-in gate:</strong> Continuing into a studio after Day 60 requires an active "yes" from both sides; the default at Day 60 is to close cleanly (or use per-project collaboration for client work).</li>
+        <li><strong>A real stress condition:</strong> Lock a fixed 60-day deliverable with a hard deadline and a scheduled Day 30 retrospective that forces at least one real tradeoff (scope cut, pricing, or launch call), testing both your friend's conflict tolerance and your own willingness to enforce hard calls.</li>
+      </ol>
+      <p><strong>When to take Option 3 immediately:</strong> If your friend deflects, smooths over, or grows quietly tense when asked to put exit, IP, and tie-breaker terms on paper upfront—or if funding and a concrete deliverable are not locked within 14 days—skip the pilot and build solo. Declining upfront (framed around protecting the friendship and keeping independent ownership) is cleaner than saying "no" after 60 days of shared work.</p>
+      <div class="first-step">
+        <strong>The One Thing to Do First:</strong> Schedule one candid conversation this week and put a <strong>one-page, three-term pilot memo</strong> on the table—framing it as a test of whether the <em>studio model</em> works for both of you, not a test of your friend's ability. Ask to agree in writing within 14 days on: (1) funding source and a specific Day 60 deliverable, (2) Day 60 exit IP/asset ownership, and (3) a default-to-close rule with a blunt Day 30 tradeoff review.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Where the Council Agrees &amp; Clashes</h2>
+      <h3>Where the Council Agrees</h3>
+      <ul>
+        <li><strong>Immediate 50/50 co-founding (Option 1) is the wrong move:</strong> All five advisors identify Option 1 as the least reversible commitment. Pairing an unformalized 50/50 split with a conflict-avoidant partner and no shared shipping history drives disagreements underground until high stakes force a friendship-ending breakup.</li>
+        <li><strong>Framing a pilot as "probation" will backfire:</strong> A conflict-avoidant friend who pitched 50/50 is unlikely to argue openly; they will agree politely while feeling demoted or quietly withdrawing.</li>
+        <li><strong>An unstructured 60-day pilot creates false confidence:</strong> Without a hard deadline, forced tradeoffs, clear funding/IP terms, and a continuation gate, a comfortable sprint proves nothing.</li>
+      </ul>
+      <h3>Where the Council Clashes</h3>
+      <ul>
+        <li><strong>Can a 60-day pilot reliably test conflict tolerance?</strong> <em>First Principles, Expansionist,</em> and <em>Executor</em> treat a bounded pilot with Day 30/60 gates as viable (and <em>Expansionist</em> notes it can graduate into a shipped asset or per-project joint venture). <em>Contrarian</em>—backed by four of five peer reviewers—warns of a <strong>"honeymoon false positive"</strong> where a conflict-avoider bites their tongue for 60 days, making upfront negotiation of exit and tie-breaker terms the true filter.</li>
+        <li><strong>Are the terms even defined enough for Option 2?</strong> <em>Outsider</em> flags unresolved ambiguity around client work vs. internal products, funding, and skill complementarity, whereas <em>Expansionist</em> assumes complementary execution and optimistic sprint framing (flagged by four reviewers as the council's weakest assumption).</li>
+        <li><strong>What is the least reversible commitment?</strong> Most advisors cite legal entity formation and equity issuance; <em>First Principles</em> argues it is granting the <em>expectation</em> of equal co-founder status.</li>
+      </ul>
+      <h3>Blind Spots Caught by Peer Review</h3>
+      <ul>
+        <li><strong>Your own conflict avoidance (Reviews 1, 4, 5):</strong> Because you value the friendship above months of work, you also have an incentive to keep Day 30/60 check-ins polite—creating mutual collusion.</li>
+        <li><strong>Post-pilot rejection sting (Review 2):</strong> Saying "no" at Day 60 after shared work if your friend wants to continue may hurt more than declining upfront (Option 3).</li>
+        <li><strong>Capability &amp; leverage asymmetry (Review 3):</strong> You can build solo, whereas your friend's ability to ship alone is unknown, creating structural imbalance under 50/50.</li>
+        <li><strong>Graceful exit into Option 3 (Review 5):</strong> Advisors did not spell out how to decline solo-first without triggering quiet hurt.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Revealed Lens Mapping &amp; Decision Brief</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Canonical ID</th>
+              <th>Revealed Lens</th>
+              <th>Core Argument</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Response 1</strong></td>
+              <td>Contrarian</td>
+              <td>60-day pilot risks a honeymoon false positive; real test is tolerating upfront breakup/tie-breaker terms.</td>
+            </tr>
+            <tr>
+              <td><strong>Response 2</strong></td>
+              <td>Outsider</td>
+              <td>Studio model, 50/50 governance, and pilot funding/IP are too ambiguous; verify three concrete items first.</td>
+            </tr>
+            <tr>
+              <td><strong>Response 3</strong></td>
+              <td>First Principles Thinker</td>
+              <td>Least reversible step is granting co-founder expectation; test the studio model with real constraints and default-to-close.</td>
+            </tr>
+            <tr>
+              <td><strong>Response 4</strong></td>
+              <td>Expansionist</td>
+              <td>Pilot can be a revenue launchpad or unlock a project-by-project JV without permanent 50/50 lock-in.</td>
+            </tr>
+            <tr>
+              <td><strong>Response 5</strong></td>
+              <td>Executor</td>
+              <td>Resolving funding, IP, and a Day 60 active-"yes" gate in a 14-day memo separates a viable pilot from Option 3.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <details style="margin-top: 14px;">
+        <summary>Checked Decision Brief (Facts &amp; Conditional Assumptions)</summary>
+        <div class="details-body">
+          <p><strong>Facts:</strong> Close friend proposed 50/50 small product studio; decision maker trusts friend's taste and work ethic; friend avoids hard conflict; never shipped a stressful project together; losing the friendship hurts more than losing a few months of work.</p>
+          <p><strong>Conditional Assumptions (non-interactive run):</strong> Studio assumed to require ongoing joint product/financial/operational calls; both have baseline runway for 60 days; decision maker can build solo; "50/50" currently lacks vesting/deadlock/buyout terms; "paid 60-day pilot" assumed compensated with clear exit/no-obligation terms.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Round 1 — Advisor Answers (Collapsible)</h2>
+      <details>
+        <summary>Response 1 — Contrarian</summary>
+        <div class="details-body">
+          <p>The most vulnerable assumption in this decision is that a 60-day pilot will reliably surface the risk you already know exists.</p>
+          <p>Start with the facts: your friend avoids hard conflict, you have never shipped under stress together, and you value the friendship more than a few months of work. In a 50/50 studio—assuming it requires ongoing joint calls on pricing, client scope, and which products to kill—hard conflict is not an edge case; it is the job. Pairing a 50/50 deadlock structure with a conflict-avoidant partner creates a specific failure mode. Disagreements do not get resolved; they go underground as quiet resentment, slow-walking, or sudden disengagement. Because neither party can outvote the other, a stalled studio forces an eventual buyout or breakup—the exact high-conflict conversation your friend is wired to evade.</p>
+          <p><strong>The least reversible commitment</strong> is forming a 50/50 entity or granting unvested equity before you have governance, IP exit terms, and a deadlock-breaker in writing. Once shared clients, bank accounts, or equity exist, walking away without damaging the friendship becomes nearly impossible.</p>
+          <p>Option 2 (a 60-day paid pilot) looks like a low-risk middle ground, but it carries two underappreciated failure modes: (1) <strong>False positives during the honeymoon:</strong> A conflict-avoider can easily bite their tongue and over-accommodate for 60 days to "pass the test," only for the real friction to appear at month six when revenue dips or roles feel unequal. (2) <strong>The friend's likely response:</strong> Someone who just pitched an equal partnership may privately read "let's do a 60-day paid trial" as distrust or demotion to a contractor. Because they avoid hard conflict, they are unlikely to tell you that directly—they may agree warmly while feeling cooled off, or quietly pull back.</p>
+          <p>Option 3 (building solo) also carries a mild relational cost: declining an excited pitch can create temporary awkwardness, though far less than a messy co-founder breakup.</p>
+          <p>The real test is not whether you can ship for 60 days. It is whether your friend can tolerate designing the terms of a breakup—decision tie-breakers, vesting, and what happens if one person wants out—<em>before</em> you commit to anything. If even negotiating a pilot's exit clause feels tense or gets deflected, you already have your answer without spending 60 days to find it.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Response 2 — Outsider</summary>
+        <div class="details-body">
+          <p>To someone outside startups, this brief rests on three labels that sound concrete but hide critical ambiguity: "small product studio," "50/50," and "paid 60-day pilot."</p>
+          <p>First, "product studio" is treated as one thing, yet the brief's own assumptions admit it could mean client work, internal products, or a mix. Those are different businesses. Client work creates immediate external deadlines and scope disputes; building your own products creates slow burn and disagreement over when to quit or pivot. You cannot evaluate a partner—or a 60-day test—without knowing which business you are actually entering.</p>
+          <p>Second, "50/50" is an unexamined slogan here. The facts confirm the friend avoids hard conflict and you have never shipped under stress together; the brief assumes "50/50" has no vesting, buyout, or tie-breaker rules yet. To an outsider, proposing an equal split with no tie-breaker for a partner who avoids conflict looks like building a stalemate into day one. Equally unconvincing is relying on "taste and work ethic" as qualifications: those describe someone you admire, not whether your actual skills complement each other or who handles sales, operations, and hard calls.</p>
+          <p>Third, "paid 60-day pilot" sounds low-risk, but the brief leaves unanswered who is paying. If a client pays, you are testing an unproven partnership on a live customer. If you fund it yourselves, you still have to agree on rates, IP ownership, and what "success" looks like. Worse, a 60-day pilot assumes a conflict-avoidant friend will show their real stress behavior in two months. They may simply swallow frustration to keep the peace, giving you a false pass—or feel put on probation.</p>
+          <p><strong>Likely response from the friend:</strong> Because they proposed 50/50 and avoid hard conflict, countering with a paid pilot may feel like a test or a lack of trust. Rather than argue, they may agree politely while feeling demoted, or quietly pull back.</p>
+          <p><strong>Least reversible commitment:</strong> Co-founding 50/50 immediately (Option 1). Unwinding shared equity, IP, and a deadlocked relationship is far harder to reverse than declining upfront or ending a bounded project.</p>
+          <p>Before choosing between Option 2 and Option 3, verify three things with your friend rather than assuming them: (1) whether you both mean client work or internal products, (2) who funds a pilot and owns its output if you part ways, and (3) what concrete disagreements (pricing, scope, missed deadlines) you both agree to surface explicitly rather than smooth over.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Response 3 — First Principles Thinker</summary>
+        <div class="details-body">
+          <p>The current framing treats this as a choice among three business structures: a 50/50 studio, a 60-day pilot, or going solo. From first principles, you are not solving a corporate-structuring problem. You are trying to answer an empirical question—<em>can we ship under stress and resolve disagreements?</em>—while strictly capping downside risk to a friendship you value more than several months of work.</p>
+          <p>When you rebuild from that objective, Option 1 (immediate 50/50 co-founding) fails a basic constraint check. You have two established facts: you have never shipped a stressful project together, and your friend avoids hard conflict. A 50/50 split without established tie-breakers does not eliminate conflict; it removes the mechanism to resolve it. When someone who avoids conflict holds equal veto power, disagreements go underground until stakes are high enough to break both the company and the friendship.</p>
+          <p>The <strong>least reversible commitment</strong> is not signing incorporation papers—it is granting the <em>expectation</em> of equal co-founder status. Legal equity can be subject to vesting, but you cannot cleanly unwind a 50/50 identity without the other person experiencing it as a demotion or betrayal. Once that expectation is set, exiting the partnership almost guarantees damaging the friendship.</p>
+          <p>Option 2 (a paid 60-day pilot) is the right direction in principle, but it rests on a fragile assumption: that 60 days of work will naturally surface how your friend handles conflict. If the pilot has comfortable deadlines or vague scope, you will get a false positive—two friends having a pleasant time until real studio pressure hits later. For a pilot to actually generate the evidence you need, it must include real constraints (a fixed client or launch deadline, explicit budget/scope tradeoffs) and a pre-scheduled, blunt retrospective at day 30 and day 60.</p>
+          <p>Also account for your friend’s likely response. Because they proposed 50/50 and avoid hard conflict, they are unlikely to push back openly if they feel slighted by a pilot proposal or a decline; instead, they may agree politely while harboring quiet hurt, or withdraw. Frame a pilot not as an audition of their capability—you already trust their taste and work ethic—but as a test of the <em>studio model itself</em>, with a default-to-close rule after 60 days unless both of you enthusiastically opt in to formalizing. If they resist even a bounded, paid test, that resistance itself is the data you needed before risking the friendship.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Response 4 — Expansionist</summary>
+        <div class="details-body">
+          <p>The biggest overlooked upside is not merely avoiding a bad breakup; it is what a <strong>paid 60-day pilot (Option 2)</strong> unlocks if the collaboration works <em>better</em> than expected.</p>
+          <p>Facts establish that you trust your friend’s taste and work ethic, have never shipped under stress together, and value the friendship above a few months of work. Assuming your skills are complementary—your solo-building capacity paired with their taste and execution—a successful duo has a much higher ceiling than building solo (Option 3). A solo builder hits bandwidth and perspective limits quickly; a high-trust studio pair can run parallel bets, blend client cashflow with internal products, and build a durable reputation that compounds over years.</p>
+          <p>However, treating Option 2 purely as a defensive "stress test" misses its offensive upside. A paid 60-day pilot can serve as a <strong>revenue-generating launchpad</strong>: (1) <strong>You graduate with an asset, not just an opinion:</strong> shipped product/client reference, cash, and empirical role data. (2) <strong>You unlock a modular adjacent path:</strong> a project-by-project joint venture or preferred-partner model, co-bidding and splitting revenue per engagement while keeping independent IP and solo optionality. (3) <strong>Success raises stakes under Option 1:</strong> faster success amplifies unspoken disagreements.</p>
+          <p><strong>Friend's likely response:</strong> Pitched as a "trial period," a pilot may trigger defensiveness. Pitched as a <strong>fast, paid launch sprint</strong> ("Let's ship one real thing in 60 days, split the revenue, and use that momentum to structure the studio"), an energetic collaborator will likely welcome the bias to action.</p>
+          <p><strong>Least reversible commitment:</strong> Forming a 50/50 entity and assigning equity upfront (Option 1) is by far the least reversible move.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Response 5 — Executor</summary>
+        <div class="details-body">
+          <p>Option 1 (immediate 50/50 co-founding) is the least reversible commitment on the table. Even with standard vesting, unwinding a deadlocked 50/50 entity, shared IP, and client obligations with a conflict-avoidant partner requires forced confrontation and legal cleanup—nearly guaranteeing the relationship loss you want to avoid. Both Option 2 (a paid 60-day pilot) and Option 3 (building solo) keep your downside bounded to time and a clear contract.</p>
+          <p>From an execution standpoint, Option 1 carries the heaviest upfront dependencies: entity formation, IP assignment, vesting, role splits, and a deadlock-breaking mechanism. Option 3 has zero external dependencies and can start today.</p>
+          <p>Option 2 is practically feasible within 7 to 14 days, provided you resolve two dependencies immediately: (1) <strong>Funding source</strong> (self-funded or existing lead rather than stalling on new client sales) and (2) <strong>A genuine stress condition</strong> (fixed deadline, real deliverable, at least one forced decision, Day 30 check-in).</p>
+          <p><strong>Likely response from your friend:</strong> Watch for quiet deflation or passive agreement—especially if "paid pilot" feels like a demotion. Framing the pilot as a mutual two-way test with a pre-agreed Day 60 decision gate reduces that friction.</p>
+          <p><strong>Practical first step:</strong> This week, propose a single 60-day paid sprint with three written terms: funding/payout, Day 60 asset ownership, and a <strong>no-fault exit default</strong> (continuing requires an active "yes" from both sides). If you cannot agree on those three terms in one conversation—or put a real deliverable on the calendar within two weeks—take Option 3 and build solo.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Round 2 — Peer Review Highlights (Collapsible)</h2>
+      <details>
+        <summary>Reviewer 1 (Order 12534: A=1, B=2, C=5, D=3, E=4)</summary>
+        <div class="details-body">
+          <p><strong>Strongest:</strong> A (Response 1) — exposes 50/50 deadlock + conflict avoidance interaction, 60-day honeymoon risk, and upfront exit-term test.</p>
+          <p><strong>Weakest / Most Consequential:</strong> E (Response 4) assumes a 60-day sprint reveals fit and costs little; its project-by-project JV idea only works for client work, not ongoing internal products.</p>
+          <p><strong>Missed by all five:</strong> The decision maker's own conflict behavior—valuing the friendship creates incentive to dodge hard calls too.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Reviewer 2 (Order 23145: A=2, B=3, C=1, D=4, E=5)</summary>
+        <div class="details-body">
+          <p><strong>Strongest:</strong> E (Response 5) — turns diagnosis into an executable protocol with funding dependency, 3-term agreement, and 2-week fallback.</p>
+          <p><strong>Weakest / Most Consequential:</strong> D (Response 4) assumes upbeat framing wins over a conflict-avoider; C (Response 1) makes the most recommendation-changing claim (upfront exit-term negotiation replaces a 60-day pilot).</p>
+          <p><strong>Missed by all five:</strong> Comparing the fallout of saying "no" after 60 days of shared work against declining upfront under Option 3.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Reviewer 3 (Order 34251: A=3, B=4, C=2, D=5, E=1)</summary>
+        <div class="details-body">
+          <p><strong>Strongest:</strong> E (Response 1) — turns honeymoon false-positive risk into an upfront governance filter and notes Option 3's mild relational cost.</p>
+          <p><strong>Weakest / Most Consequential:</strong> B (Response 4) assumes "fast, paid launch sprint" avoids defensiveness and assumes execution complementarity; E (Response 1) shifts the recommendation to upfront exit-term negotiation.</p>
+          <p><strong>Missed by all five:</strong> Leverage and capability asymmetry—decision maker can build solo, whereas the friend's solo-shipping ability is unknown.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Reviewer 4 (Order 45312: A=4, B=5, C=3, D=1, E=2)</summary>
+        <div class="details-body">
+          <p><strong>Strongest:</strong> B (Response 5) — converts constraints into an executable 14-day protocol with Day 30 check-in and Day 60 active-"yes" gate.</p>
+          <p><strong>Weakest / Most Consequential:</strong> A (Response 4) presumes complementary roles and energetic sprint buy-in; D (Response 1) shifts recommendation to upfront exit-clause negotiation.</p>
+          <p><strong>Missed by all five:</strong> Whether the decision maker would also pull punches on Day 30/60, and whether the friend shares the same priority and runway commitment.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Reviewer 5 (Order 51423: A=5, B=1, C=4, D=2, E=3)</summary>
+        <div class="details-body">
+          <p><strong>Strongest:</strong> E (Response 3) — reframes around empirical testing, identifies co-founder expectation as least reversible, and requires real constraints.</p>
+          <p><strong>Weakest / Most Consequential:</strong> C (Response 4) underweights conflict avoidance in assuming upbeat sprint framing works; B (Response 1) makes the most decision-changing claim (upfront exit-clause negotiation). No calculation errors across A–E.</p>
+          <p><strong>Missed by all five:</strong> Decision maker's own conflict-handling capacity and how to decline gracefully if Option 3 is chosen.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Execution &amp; Isolation Notes</h2>
+      <p class="meta">Model: Gemini 4 Hydrogen (inherit) · 5 Advisors (Round 1) + 5 Blind Reviewers (Round 2) + 1 Chair (Round 3) · Deviations from method: None</p>
+      <p>Custom droids ran with <code>tools: []</code> and <code>mcpServers: []</code> (host ambient <code>TodoWrite</code> and <code>Skill</code> still load by design, though role prompts prohibit loading skills or writing files). Missing operational details were handled via explicit conditional assumptions in the shared brief.</p>
+    </section>
+  </div>
+</body>
+</html>
