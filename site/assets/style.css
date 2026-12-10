@@ -418,10 +418,10 @@ blockquote {
 }
 
 .app-strip-label {
+  flex: 0 0 100%;
   font-size: 13.5px;
   font-weight: 700;
   color: var(--ink);
-  margin-right: 2px;
 }
 
 .app-chip {
