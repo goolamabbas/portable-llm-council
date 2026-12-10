@@ -2,7 +2,7 @@
 name: llm-council
 description: "Run a five-advisor council with blind peer review for consequential decisions. Use when the user asks for a council, wants to pressure-test a decision, weigh major tradeoffs, stress-test a plan, or get a devil's advocate view on a hard-to-reverse choice; skip quick critiques, simple pros/cons, and routine factual or writing tasks."
 metadata:
-  version: "0.11.0"
+  version: "0.11.1"
 ---
 
 # LLM Council
@@ -18,8 +18,8 @@ Help the user examine a consequential decision beyond the framing and assumption
 3. **Verify the minimum harness requirement and role versions.**
    - This council requires **both** this skill and three registered isolated council roles (`council-advisor`, `council-reviewer`, `council-chair`, or `council_advisor`, `council_reviewer`, `council_chair` in Codex).
    - Confirm all three roles are discoverable before starting (reusing checks already established in the current session unless runtime or config changes).
-   - When role files are inspectable on disk, check that their `portable-llm-council-version` marker matches `0.11.0` and warn the user if older role files are still installed.
-   - **Stop cleanly on missing roles or unsupported surfaces:** If any role is missing or unregistered on a supported harness, stop and name what is missing (or tell the user to restart/open a fresh session). On single-chat or unlisted surfaces (such as Claude Web, Claude Desktop Chat, Cowork, or ChatGPT Web/Work), stop and state the supported harness requirement. Never substitute an unrestricted generic subagent or roleplay a council in one chat.
+   - When role files are inspectable on disk, check that their `portable-llm-council-version` marker matches `0.11.1` and warn the user if older role files are still installed.
+   - **Stop cleanly on missing roles or unsupported surfaces:** If any role is missing or unregistered on a supported harness, stop and name what is missing (or tell the user to restart/open a fresh session). On single-chat or unlisted surfaces (such as Claude Web, Claude Desktop Chat, Cowork, ChatGPT Web/Work, or Gemini Web), stop and state the supported harness requirement. Never substitute an unrestricted generic subagent or roleplay a council in one chat.
 4. **Pre-dispatch brief check & duration heads-up.**
    - When the brief includes numbers or dates, deterministically recompute every derived figure (rates, deltas, annualizations, capacity or hours differences) using available tools before spawning any advisor. Never rely on mental arithmetic in the shared brief.
    - In interactive sessions, show the checked brief and expected runtime (roughly 5 to 16 minutes on fast or medium setups; 20+ minutes on high-reasoning models) so the user can confirm or switch models before dispatch.
@@ -57,5 +57,5 @@ Follow the verbatim dispatch packets and wording in [references/subagents.md](re
 2. **Coordinator saves both artifacts** in the requested folder (default: current project) using matching UTC timestamps (for example `council-report-20261201T120000Z.html` and `council-transcript-20261201T120000Z.md`) without overwriting prior runs.
    - **Explicit status label (choose exactly one):** **Complete**, **Complete with qualification — brief defect, not re-run** (required whenever a shared-brief defect was found post-dispatch and not re-run), or **Incomplete** (with collected material and blocker).
    - **HTML report:** self-contained, escaped, readable on desktop and phone widths (wrap long text, wrap or scroll wide tables), with a scannable question and verdict, real agreement and disagreement, revealed lens mapping, and collapsible advisor answers and review highlights. Preview at desktop and phone widths when supported.
-   - **Markdown transcript (Lite default; Forensic opt-in):** original question, checked brief and sources, all complete returned answers and reviews, canonical `1-5` and per-reviewer `A-E` mappings, full chair verdict, compact dispatch summary (models if known, batching, worker IDs, isolation limits), and a required **Deviations from method** block (`None` when clean). Include SHA-256 hashes, component IDs, and capture-level tables only when the user requests forensic audit mode (per `references/subagents.md`). Record returned analyses, not hidden internal reasoning.
+   - **Markdown transcript (Lite default; Forensic opt-in):** original question, checked brief and sources, all complete returned answers and reviews, canonical `1-5` and per-reviewer `A-E` mappings, shuffle seed (and any explicit role-label removals), full chair verdict, a brief **Coordinator verification** note (confirming what was checked or noting `"no decision-critical math to verify"`), compact dispatch summary (models if known, batching, worker IDs, isolation limits), and a required **Deviations from method** block (`None` when clean). Include SHA-256 hashes, component IDs, and capture-level tables only when the user requests forensic audit mode (per `references/subagents.md`). Record returned analyses, not hidden internal reasoning.
 3. **Reply concisely** with the recommendation (or blocker if incomplete), any material qualification from verification, and links or paths to both saved files.

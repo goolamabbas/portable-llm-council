@@ -6,7 +6,7 @@ The GitHub repository is the maintained source. `_site/` is generated, ignored o
 | --- | --- |
 | Home and Get started page layouts | `site/templates/` |
 | Install and discovery prompts | Root `README.md` (parsed by `site/build.mjs`) |
-| 5-app Solo Consultant Retainer comparison & verification | `examples/consultant-retainer/` (rendered to `/sample/retainer/` by `site/build.mjs`, raw files preserved byte-for-byte) |
+| 6-app Solo Consultant Retainer comparison & verification | `examples/consultant-retainer/` (rendered to `/sample/retainer/` by `site/build.mjs`, raw files preserved byte-for-byte) |
 | Rendered subpages (`when-to-use/`, `skill/`, `credits/`, `license/`) | `docs/when-to-use.md`, `llm-council/SKILL.md`, `llm-council/references/*.md`, `docs/attribution.md`, `LICENSE` |
 | Styles and interactions | `site/assets/` |
 

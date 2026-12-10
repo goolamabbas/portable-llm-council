@@ -1,6 +1,6 @@
 # Portable LLM Council
 
-**[Explore the guide](https://goolamabbas.github.io/portable-llm-council/)** · **[See the 5-app Retainer test](https://goolamabbas.github.io/portable-llm-council/sample/retainer/)** · **[Get started](https://goolamabbas.github.io/portable-llm-council/get-started/)**
+**[Explore the guide](https://goolamabbas.github.io/portable-llm-council/)** · **[See the 6-app Retainer test](https://goolamabbas.github.io/portable-llm-council/sample/retainer/)** · **[Get started](https://goolamabbas.github.io/portable-llm-council/get-started/)**
 
 Ask one AI model to analyze your decision through five separate advisor lenses in fresh sessions, put all five answers through five blind peer reviews, and let an anonymized chair synthesize one clear recommendation before your coordinator checks key math and saves an interactive HTML report plus a full Markdown transcript.
 
@@ -22,13 +22,13 @@ True blind peer review requires an AI agent app that can load **both** the share
 
 ## Install in one prompt (once you have a supported app)
 
-Open any of the six supported apps and paste this single line (pinned to release `v0.11.0`):
+Open any of the six supported apps and paste this single line (pinned to release `v0.11.1`):
 
 ```text
-Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v0.11.0/install.md and install llm-council and its three sub-agents for all my projects.
+Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v0.11.1/install.md and install llm-council and its three sub-agents for all my projects.
 ```
 
-**Review before approving:** This asks your assistant to fetch and follow `install.md` from tag `v0.11.0`, download `portable-llm-council-bundle.zip` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.11.0), verify its SHA-256 hash against `SHA256SUMS`, back up any older copy, install the plain-text Markdown/TOML files, and verify discovery. The bundle contains plain-text instructions only (no scripts or executables), and the checksum verifies download integrity against the release asset rather than guarding against a compromised GitHub account — inspect the plain-text files if you want independent trust. Say **"for this project only"** instead of **"for all my projects"** to limit install to one folder. (Tested on macOS; Linux uses the same POSIX paths; Windows is untested.)
+**Review before approving:** This asks your assistant to fetch and follow `install.md` from tag `v0.11.1`, download `portable-llm-council-bundle.zip` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.11.1), verify its SHA-256 hash against `SHA256SUMS`, back up any older copy, install the plain-text Markdown/TOML files, and verify discovery. The bundle contains plain-text instructions only (no scripts or executables), and the checksum verifies download integrity against the release asset rather than guarding against a compromised GitHub account — inspect the plain-text files if you want independent trust. Say **"for this project only"** instead of **"for all my projects"** to limit install to one folder. (Tested on macOS; Linux uses the same POSIX paths; Windows is untested.)
 
 ## How the council works
 
@@ -76,9 +76,9 @@ available. Do not run a council yet.
 <details>
 <summary>Manual folder installation &amp; CLI commands (macOS / Linux + Windows PowerShell)</summary>
 
-Download `portable-llm-council-bundle.zip` and `SHA256SUMS` from [GitHub Release v0.11.0](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.11.0), verify the checksum (`shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux), unzip it, and `cd portable-llm-council`. On upgrades, back up and replace the `llm-council` folder cleanly so removed files do not linger.
+Download `portable-llm-council-bundle.zip` and `SHA256SUMS` from [GitHub Release v0.11.1](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.11.1), verify the checksum (`shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux), unzip it, and `cd portable-llm-council`. On upgrades, back up and replace the `llm-council` folder cleanly so removed files do not linger.
 
-**1. Shared skill (for OpenCode 2.x, Command Code, Codex, and Droid):**
+**1. Shared skill (OpenCode 2.x, Command Code, Codex, and Droid; Claude Code and Google Antigravity install their own skill copies below):**
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
@@ -139,7 +139,7 @@ Copy-Item -Recurse -Force .\llm-council "$env:USERPROFILE\.agents\skills\llm-cou
 - `install.md`: assistant-led verified installation guide.
 - `scripts/package-release.py`: deterministic builder for `dist/portable-llm-council-bundle.zip` and `dist/SHA256SUMS`.
 - `site/`: static GitHub Pages builder (`node site/build.mjs`, zero npm packages required; see [website maintenance](site/README.md)).
-- `examples/`: preserved historical runs (`commercial-laundry`, `consultant-retainer`, and `workshop-or-course`).
+- `examples/`: preserved historical runs (`consultant-retainer`, `cofounding-with-a-friend`, `commercial-laundry`, and `workshop-or-course`).
 
 ## License and credits
 

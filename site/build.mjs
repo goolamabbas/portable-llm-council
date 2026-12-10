@@ -579,7 +579,7 @@ const retainerSummaryHtml = `
 <h2>What actually happened across all six apps</h2>
 <p>We tested that 3-sentence prompt three ways on every supported app (one test per app, 18 saved runs total, each council using one model wearing five lenses):</p>
 <ul>
-  <li><strong>1 prompt (35–81 s):</strong> Four of six apps suggested naming a price in their very first reply, before seeing the contract.</li>
+  <li><strong>1 prompt (35–81 s):</strong> Half of the apps (3 of 6: Command Code, Droid, and Codex) suggested naming a price in their very first reply before reviewing the draft contract; Claude Code, OpenCode, and Google Antigravity led with requesting the draft.</li>
   <li><strong>2-turn pushback (1.3–3.2 min):</strong> Asking the same chat to push back on its own advice fixed that mistake on every model that made it and surfaced shorter trials, fewer hours, and IP traps ($0.008 on OpenCode; $0.022 on Claude Code).</li>
   <li><strong>Full blind council (5–16 min):</strong> Caught advisor errors on Claude Code and OpenCode, surfaced distinct app-specific risks and thresholds (see table below), flipped Command Code’s default verdict to $4,500 once risk gates pass, and returned one clear action plan.</li>
 </ul>
@@ -630,9 +630,9 @@ const retainerSummaryHtml = `
       </tr>
       <tr>
         <td data-label="App &amp; model"><strong>Google Antigravity</strong><br>Gemini 4 Hydrogen (medium)</td>
-        <td data-label="Time &amp; cost">35 s / 1.3 min / <strong>5.0 min</strong> (free or AI Pro plan; ~4% Pro weekly quota for all 3 tiers)</td>
-        <td data-label="Verdict shift">Reversed opening move (get draft contract before price or offboarding)</td>
-        <td data-label="Notable addition">Fastest full council (5.0 min, 0 deviations); all 5 blind reviewers independently flagged jurisdictional non-compete enforceability &amp; misclassification leverage plus upfront billing/net take-home gaps</td>
+        <td data-label="Time &amp; cost">35 s / 1.3 min / <strong>5.0 min</strong> (free or AI Pro plan; about 4% Pro weekly quota for all 3 tiers)</td>
+        <td data-label="Verdict shift">Kept draft-first opening; added post-signature offboarding sequencing &amp; explicit walk-away risk gates</td>
+        <td data-label="Notable addition">Fastest full council (5.0 min); blind review added upfront vs. Net-30/60 payment timing (2/5 reviewers), NDA + non-solicitation substitution (1/5), and unanimous rejection of unsupported Year-2 upside/subcontracting claims (note: Turn 1/2 already flagged non-compete enforceability &amp; misclassification)</td>
       </tr>
       <tr>
         <td data-label="App &amp; model"><strong>Codex</strong><br>GPT-6.2 Sol (medium)</td>
@@ -646,7 +646,7 @@ const retainerSummaryHtml = `
 
 <div class="callout" style="margin-top:24px">
   <h3>Want the faster shortcut first?</h3>
-  <p>The 2-turn pushback took 1.4–3.2 minutes ($0.008 on OpenCode; $0.022 on Claude Code) and fixed the opening mistake on every model that made it. Save the full council for hard-to-reverse choices — or grab the tested <a href="../../when-to-use/#try-a-2-minute-pushback-first">2-minute pushback prompt →</a>.</p>
+  <p>The 2-turn pushback took 1.3–3.2 minutes ($0.008 on OpenCode; $0.022 on Claude Code) and fixed the opening mistake on every model that made it. Save the full council for hard-to-reverse choices — or grab the tested <a href="../../when-to-use/#try-a-2-minute-pushback-first">2-minute pushback prompt →</a>.</p>
 </div>
 
 <h2>Inspect each app’s verbatim files</h2>
@@ -706,7 +706,7 @@ const retainerSummaryHtml = `
       <span class="pill">Claude Code</span>
       <span class="run-card-meta">Haiku 5.5 · 5.9 min · $0.28</span>
     </div>
-    <h3>Fastest full council (under 6 minutes)</h3>
+    <h3>Fastest paid run ($0.28, 5.9 min) &amp; caught baseline-inclusion gap</h3>
     <p>Caught whether the offering client already sits inside $3,800/mo (missed by both Claude baselines), added a 25h option, and caught a $1,700 math slip. Raw report layout is more transcript-style than Command Code’s card layout.</p>
     <div class="run-card-actions">
       <a class="run-report-btn" href="claude-report.html">Open HTML report →</a>
@@ -754,8 +754,8 @@ const retainerSummaryHtml = `
       <span class="pill">Google Antigravity</span>
       <span class="run-card-meta">Gemini 4 Hydrogen (medium) · 5.0 min · free or AI Pro plan</span>
     </div>
-    <h3>Fastest full council (5.0 min) &amp; unanimous blind-review leverage catch</h3>
-    <p>11/11 workers on attempt 1 with <code>0</code> unauthorized tool calls and <code>0</code> deviations. Reversed its Turn-1 price counter to draft-first, with all five blind reviewers independently flagging non-compete enforceability, misclassification leverage, and payment-timing traps.</p>
+    <h3>Fastest full council (5.0 min) &amp; cleanest conditional offboarding plan</h3>
+    <p>Turn 1 already led with requesting the draft; the council added post-signature client-offboarding sequencing, upfront vs. Net-30/60 payment-timing checks (2 of 5 blind reviewers), NDA/non-solicitation substitution, and unanimous rejection of unsupported Year-2 upside claims. (Audit details in the <a href="verification.html">verification record →</a>.)</p>
     <div class="run-card-actions">
       <a class="run-report-btn" href="antigravity-report.html">Open HTML report →</a>
       <span class="run-downloads">
@@ -909,20 +909,20 @@ const cofoundSummaryHtml = `
 <blockquote>A close friend wants to co-found a small product studio with me 50/50. I trust their taste and work ethic, but they avoid hard conflict, we have never shipped a stressful project together, and losing the friendship would hurt more than losing a few months of work. Should I co-found 50/50, propose a paid 60-day pilot project first, or stay friends and build solo?</blockquote>
 
 <h2>What actually happened across both models (6 saved runs)</h2>
-<p>To test a decision with no numbers to calculate, we ran the exact same prompt three ways — 1-turn reply, 2-turn pushback, and full <code>v0.10.2</code> blind council — inside <strong>Droid</strong> on an open-weight model (<strong>GLM-5.3</strong>, <code>0.56×</code>) and a frontier model (<strong>Gemini 4 Hydrogen</strong>, <code>0.6×</code>):</p>
+<p>To test a decision with no numbers to calculate, we ran the exact same prompt three ways — 1-turn reply, 2-turn pushback, and full blind council — inside <strong>Droid</strong> on an open-weight model (<strong>GLM-5.3</strong>) and a frontier model (<strong>Gemini 4 Hydrogen</strong>):</p>
 <ul>
-  <li><strong>Zero fake math:</strong> On both models, the coordinator confirmed no derived figures existed in the brief and audited qualitative cross-references instead of forcing arithmetic. Both councils completed cleanly on attempt 1 with <code>0</code> worker tool calls and <code>0</code> method deviations.</li>
-  <li><strong>The same human blind spot caught independently on both models:</strong> Across all five Round 1 advisors on both GLM-5.3 and Gemini 4 Hydrogen, conflict avoidance was treated solely as the friend’s trait. Blind peer review caught <strong>the owner’s own conflict avoidance</strong> (5 of 5 reviewers on GLM-5.3; 3 of 5 reviewers on Gemini 4 Hydrogen) — warning that valuing the friendship above months of work also tempts you to soften feedback or use a pilot to dodge saying “no.”</li>
-  <li><strong>Different models caught different strategic gates:</strong> <strong>GLM-5.3</strong> made verifying financial runway (whether either person is quitting primary income) the gating first step and proposed a <code>default-to-no</code> decision deadline. <strong>Gemini 4 Hydrogen</strong> replaced “run a 60-day pilot” with a <strong>14-day binary gate</strong> (lock funding, IP, and exit terms in two weeks or build solo), flagged the 60-day “honeymoon false positive,” and caught capability/leverage asymmetry between the two friends.</li>
+  <li><strong>Zero fake math:</strong> On both models, the coordinator confirmed no derived figures existed in the brief and checked qualitative cross-references instead of forcing arithmetic.</li>
+  <li><strong>Blind peer review caught what all five Round 1 advisors missed:</strong> Across all five Round 1 advisors on both models, conflict avoidance was treated solely as the friend’s trait. Blind reviewers flagged <strong>the owner’s own conflict avoidance</strong> (5 of 5 reviewers on GLM-5.3, where the brief also listed it under unknowns; 3 of 5 reviewers on Gemini 4 Hydrogen, where the brief did not mention it) — though note that <strong>both 2-turn pushbacks also caught the owner’s conflict dynamic and the 60-day honeymoon window</strong>.</li>
+  <li><strong>Different models surfaced different strategic gates:</strong> <strong>GLM-5.3</strong> made verifying financial runway (whether either person is quitting primary income) the gating first step and paired it with a Round 1 <code>default-to-no</code> decision deadline. <strong>Gemini 4 Hydrogen</strong> turned upfront exit-clause negotiation into a <strong>14-day binary gate</strong> (lock funding, IP, and exit terms in two weeks or build solo), and its blind reviewers uniquely added capability/leverage asymmetry and post-pilot rejection sting.</li>
   <li><strong>Honest trade-off vs. 2-turn pushback:</strong> Both 2-turn pushbacks (1.3–2.3 min) were genuinely strong — GLM-5.3’s 2-turn critique surfaced studio legal traps (domain decision rights, shotgun-clause wealth asymmetry, mid-engagement client collapse) and a fourth option (build solo first, hire friend as contractor, convert later) that neither council raised, while Gemini’s 2-turn critique pivoted straight to permanent project-by-project collaboration.</li>
 </ul>
 
 <aside class="caveats-box" aria-label="Fair caveats">
   <div class="caveats-title">Fair caveats</div>
   <ul>
-    <li>One test per model on a single prompt inside one app (Droid <code>1.27.0</code>, <code>v0.10.2</code> Lite), graded by the author, with no single “right” answer.</li>
-    <li>Both runs used subscription multipliers (<code>0.56×</code> and <code>0.6×</code>) rather than dollar-billed API invoices.</li>
-    <li>Because both 2-turn pushbacks surfaced useful legal and structural angles the councils did not mention, treat the 2-minute pushback as your fast first check and save the full council for when you want independent blind review across competing viewpoints.</li>
+    <li>One test per model on a single prompt inside Droid (<code>1.27.0</code>, <code>v0.10.2</code> Lite; both runs finished 11/11 on attempt 1 with 0 worker tool calls and 0 deviations), graded by the author, with no single “right” answer.</li>
+    <li>Both runs used Droid subscription multipliers (GLM-5.3 at <code>0.56×</code> high; Gemini 4 Hydrogen at <code>0.6×</code> medium) rather than dollar-billed API invoices.</li>
+    <li>Because both 2-turn pushbacks also caught the owner’s conflict avoidance and 60-day honeymoon window (plus useful legal/structural angles), treat the 2-minute pushback as your fast first check and save the full council for when you want independent blind review across competing viewpoints.</li>
   </ul>
 </aside>
 
@@ -931,24 +931,24 @@ const cofoundSummaryHtml = `
   <table>
     <thead>
       <tr>
-        <th>Model (Droid <code>v0.10.2</code>)</th>
+        <th>Model (Droid)</th>
         <th>1-turn / 2-turn / Council</th>
         <th>Council verdict &amp; first step</th>
-        <th>Notable blind-review additions</th>
+        <th>Round 1 mechanisms &amp; blind-review additions</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td data-label="Model"><strong>GLM-5.3</strong><br>Open-weight (<code>0.56×</code>, high)</td>
+        <td data-label="Model"><strong>GLM-5.3</strong><br>Open-weight (high)</td>
         <td data-label="Timing">51.6 s / 2.34 min / <strong>9.07 min</strong></td>
-        <td data-label="Verdict &amp; first step">Gated 60-day pilot; first step is verifying financial runway (<code>A1</code> — quitting primary income?) before drafting terms</td>
-        <td data-label="Blind-review additions">All 5 reviewers flagged the owner’s own conflict avoidance (and “friendship first” as a possible soft dodge); dismantled “deadlines resolve suppressed resentment”; paired with a <code>default-to-no</code> deadline</td>
+        <td data-label="Verdict &amp; first step">Gated 60-day pilot; first step is verifying whether either person is quitting primary income before drafting terms</td>
+        <td data-label="Council additions"><strong>Round 1:</strong> friendship-preservation reframe + <code>default-to-no</code> deadline. <strong>Blind review:</strong> 5/5 flagged owner’s conflict avoidance (also in brief unknowns &amp; Turn 2) and dismantled “deadlines resolve suppressed resentment”</td>
       </tr>
       <tr>
-        <td data-label="Model"><strong>Gemini 4 Hydrogen</strong><br>Frontier (<code>0.6×</code>, medium)</td>
+        <td data-label="Model"><strong>Gemini 4 Hydrogen</strong><br>Frontier (medium)</td>
         <td data-label="Timing">35.9 s / 1.33 min / <strong>6.76 min</strong></td>
         <td data-label="Verdict &amp; first step">14-day binary gate (lock funding, IP/exit terms, and deliverable in writing within 14 days, or skip the pilot and build solo)</td>
-        <td data-label="Blind-review additions">3 of 5 reviewers flagged the owner’s own conflict avoidance; elevated the 60-day “honeymoon false positive” and upfront breakup-term test; surfaced capability/leverage asymmetry and post-pilot rejection sting</td>
+        <td data-label="Council additions"><strong>Round 1:</strong> 60-day “honeymoon false positive” (also in Turn 2) &amp; upfront breakup-term filter. <strong>Blind review:</strong> 3/5 flagged owner’s conflict avoidance (not in brief), plus net-new capability/leverage asymmetry &amp; post-pilot rejection sting</td>
       </tr>
     </tbody>
   </table>
@@ -961,10 +961,10 @@ const cofoundSummaryHtml = `
   <article class="card">
     <div class="run-card-head">
       <span class="pill">GLM-5.3</span>
-      <span class="run-card-meta">Open-weight · Droid 0.56× (high) · 9.07 min · 0 deviations</span>
+      <span class="run-card-meta">Open-weight · Droid (high) · 9.07 min</span>
     </div>
     <h3>Reframed as friendship-preservation first; gated on financial runway</h3>
-    <p>11/11 workers on attempt 1 with <code>0</code> worker tool calls. Reframed the choice as “a friendship-preservation decision with a business attached,” tested avoidance subtypes (decision paralysis vs. suppressed resentment), and made verifying primary-income risk the #1 gating conversation.</p>
+    <p>Reframed the choice as “a friendship-preservation decision with a business attached,” tested avoidance subtypes (decision paralysis vs. suppressed resentment), added a <code>default-to-no</code> deadline, and made verifying primary-income risk the #1 gating conversation.</p>
     <div class="run-card-actions">
       <a class="run-report-btn" href="glm-report.html">Open HTML report →</a>
       <span class="run-downloads">
@@ -985,10 +985,10 @@ const cofoundSummaryHtml = `
   <article class="card">
     <div class="run-card-head">
       <span class="pill">Gemini 4 Hydrogen</span>
-      <span class="run-card-meta">Frontier · Droid 0.6× (medium) · 6.76 min · 0 deviations</span>
+      <span class="run-card-meta">Frontier · Droid (medium) · 6.76 min</span>
     </div>
     <h3>Replaced the pilot with a 14-day binary gate on exit terms &amp; funding</h3>
-    <p>11/11 workers on attempt 1 with <code>0</code> worker tool calls. Flagged the 60-day “honeymoon false positive,” post-pilot rejection sting, and solo-building leverage asymmetry, turning upfront exit-clause negotiation into the decisive 14-day filter before risking a live pilot.</p>
+    <p>Elevated upfront exit-clause negotiation into a 14-day binary filter before risking a live pilot, with blind reviewers surfacing post-pilot rejection sting and solo-building leverage asymmetry.</p>
     <div class="run-card-actions">
       <a class="run-report-btn" href="gemini-report.html">Open HTML report →</a>
       <span class="run-downloads">
@@ -1008,7 +1008,7 @@ const cofoundSummaryHtml = `
 </div>
 
 <div class="actions" style="margin-top:24px">
-  <a class="button secondary" href="../retainer/">← See the 6-app Retainer benchmark</a>
+  <a class="button secondary" href="../retainer/">← See the 6-app Retainer example</a>
   <a class="button" href="../../get-started/">Get the install prompt →</a>
 </div>
 `;
