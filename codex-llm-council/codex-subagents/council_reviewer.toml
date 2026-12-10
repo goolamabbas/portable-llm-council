@@ -1,4 +1,4 @@
-# portable-llm-council-version: 0.10.2
+# portable-llm-council-version: 0.11.0
 name = "council_reviewer"
 description = "Evaluate anonymized council answers in a fresh context."
 developer_instructions = """

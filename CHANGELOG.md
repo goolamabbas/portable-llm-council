@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0 — 2026-12-10
+
+Adds **Google Antigravity** (App, CLI `agy`, and IDE) as the **6th supported app** (`18` native role files total across 6 apps), backed by a live end-to-end 3-tier Retainer benchmark on `agy 1.5.28` (`gemini-4-hydrogen-medium`):
+
+- **Google Antigravity adapter & isolated role files (`antigravity-llm-council/`, `llm-council/references/antigravity.md`):** Added `council-advisor.md`, `council-reviewer.md`, and `council-chair.md` using Antigravity's documented `tools: []`, `mcpServers: []`, `skills: []`, `subagent: true`, `mainAgent: false`, `model: inherit`, and `commandExecutionPolicy: off` frontmatter. Documented unified personal paths (`~/.gemini/config/skills/llm-council/` or `~/.gemini/config/skills.json`, and `~/.gemini/config/agents/`), workspace paths (`.agents/skills/` and `.agents/agents/`), and exact empirically verified boundaries (`send_message` and `manage_task` remain available; workspace `AGENTS.md` and `GEMINI.md` load under `<user_rules>`).
+- **Live end-to-end 3-tier Retainer verification (`examples/consultant-retainer/antigravity/`):** Verified on `agy 1.5.28` (`gemini-4-hydrogen-medium`): Tier 1 `35.1 s`, Tier 2 `1.27 min` cumulative, and Tier 3 full 11-worker blind council in **`5.01 min`** (fastest full council across all 6 apps; `11/11` attempt 1; `0` deviations; `0` unauthorized worker tool calls verified in all 11 native SQLite conversation DBs; ~4% of Google AI Pro weekly quota across all 3 tiers).
+- **6-app guide, packaging & version sync (`v0.11.0`):** Updated `scripts/package-release.py` (6 harnesses, 18 role files), bumped `SKILL.md` and all 18 role files to `0.11.0`, updated `README.md`, `install.md`, `docs/project-installation.md`, `docs/when-to-use.md`, `AGENTS.md`, `/`, `/get-started/`, `/sample/retainer/` (6 apps, 18 runs, 4 of 6 Turn-1 price counters), and `/skill/antigravity.html`.
+
 ## 0.10.2 — 2026-12-04
 
 Pass 3 Agent-Skill pack audit cleanup, README/installer parity fixes, and live behavioral verification on Claude Code `2.1.334` (`claude-haiku-5-5`):

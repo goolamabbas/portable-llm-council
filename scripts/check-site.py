@@ -25,6 +25,7 @@ SAVED_REPORTS = {
     "sample/retainer/droid-report.html",
     "sample/retainer/codex-report.html",
     "sample/retainer/commandcode-report.html",
+    "sample/retainer/antigravity-report.html",
     "sample/cofounding/glm-report.html",
     "sample/cofounding/gemini-report.html",
 }

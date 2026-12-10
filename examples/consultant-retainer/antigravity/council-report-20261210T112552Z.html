@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Council Report — Retainer Offer vs. $5,500 Counter</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --warn-bg: #fffbeb;
+    --warn-border: #f59e0b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #10b981;
+    --ok-text: #065f46;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    background: var(--ok-bg);
+    color: var(--ok-text);
+    border: 1px solid var(--ok-border);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.45rem;
+    line-height: 1.3;
+  }
+  .question-box {
+    background: var(--bg);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 0.98rem;
+  }
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  h3 {
+    margin: 14px 0 6px;
+    font-size: 1rem;
+  }
+  .verdict-highlight {
+    background: var(--accent-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .first-step {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+  }
+  ul, ol {
+    margin: 8px 0 12px;
+    padding-left: 22px;
+  }
+  li { margin-bottom: 6px; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 520px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--bg);
+    font-weight: 600;
+  }
+  details {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    background: #fcfdff;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--accent);
+    list-style-position: inside;
+  }
+  details[open] summary {
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    margin-left: 6px;
+  }
+  @media (max-width: 640px) {
+    body { padding: 12px 10px 32px; }
+    header, section.card { padding: 14px 14px; }
+    h1 { font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="meta-row">
+      <span class="badge">Complete</span>
+      <span>UTC: 2026-12-10T11:25:52Z</span>
+      <span>5 Advisors · 5 Blind Reviewers · 1 Chair</span>
+      <span>Shuffle Seed: <code>20261210</code></span>
+    </div>
+    <h1>Retainer Offer ($4,500/mo) vs. Counteroffer ($5,500/mo)</h1>
+    <div class="question-box">
+      <strong>Question:</strong> My biggest client just offered me $4,500/month for a 12-month retainer, which would cover all my living expenses, but they want 30 hours a week and a non-compete in fintech. Right now I make about $3,800/month across four smaller clients working about 35 hours, though it's bumpy. Should I take the retainer or ask for $5,500/month?
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>The Recommendation</h2>
+    <div class="verdict-highlight">
+      Do not accept $4,500/month as offered or counter blindly at $5,500/month yet. Request the written draft agreement first, run a conditional, unbundled negotiation anchored on downside protection before price, and do not notify or offboard your four smaller clients until the contract is countersigned.
+    </div>
+    <p><strong>Decisive conditions once you see the draft:</strong></p>
+    <ol>
+      <li><strong>If the draft already includes safe terms</strong> (in-term-only non-compete narrowed to direct competitors, &ge;30–60 days' termination notice or a kill fee, hard 30-hour/week cap, and upfront/timely billing): <strong>counter at $5,500/month</strong> (+22.2%), framing the rate around committing 30 hours/week and restricting fintech work, with room to settle at $4,800–$5,500/month.</li>
+      <li><strong>If the draft has at-will/short-notice exit (&lt;30 days) or a broad/post-term non-compete:</strong> <strong>trade rate for protection.</strong> Price broad exclusivity at $5,500/month, or offer <strong>$4,500–$5,000/month</strong> conditioned on replacing the non-compete with an NDA + non-solicitation (or named direct competitors during the active term only), adding 30–60 days' notice or a minimum guaranteed term/kill fee, and capping hours at 30/week.</li>
+      <li><strong>Walk-away condition:</strong> If the client insists on <em>both</em> easy at-will termination (&lt;30 days' notice, no kill fee) <em>and</em> a broad or post-termination fintech non-compete at $4,500/month, <strong>decline the retainer or propose a smaller non-exclusive scope.</strong></li>
+      <li><strong>Unresolved feasibility checks before signing:</strong> Verify how much of your current $3,800/month comes from this client, whether $4,500/month covers taxes and downtime, and whether contractor non-competes are enforceable in your jurisdiction. Post-signature, keep at least one non-fintech client in your remaining ~5 hours/week if feasible to avoid 100% revenue concentration.</li>
+    </ol>
+    <div class="first-step">
+      <strong>The One Thing to Do First:</strong> Reply to the client today expressing enthusiasm for the 12-month engagement and asking for the written draft agreement or term sheet (showing termination notice, non-compete language, scope/hours cap, and billing schedule) before confirming rate and start date—without countering on price or notifying your four smaller clients yet.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Where the Council Agrees &amp; Clashes</h2>
+    <h3>Where the Council Agrees</h3>
+    <ul>
+      <li><strong>Do not accept $4,500/month as-is or counter blindly on price alone:</strong> Both ignore the decisive unknown—whether the "12-month retainer" is guaranteed or terminable at-will on 14–30 days' notice.</li>
+      <li><strong>Least reversible commitment:</strong> Signing a broad or post-termination fintech non-compete while winding down four smaller clients creates single-point-of-failure ruin (30 hours/week is ~85.7% of your current 35-hour workload). Rates can be renegotiated; burned pipelines and legal lockouts cannot.</li>
+      <li><strong>Mandatory contractual guardrails:</strong> Verify or negotiate (1) termination notice/kill-fee protections, (2) non-compete scope and duration (in-term only, narrowed to direct competitors), and (3) a hard 30-hour/week cap.</li>
+      <li><strong>Verified baseline math:</strong> $4,500/month already lifts your effective rate by ~38.2% ($34.62/hour at 52/12 weeks/month vs. ~$25.05/hour), and $5,500/month is a +22.2% jump ($42.31/hour) that does not by itself insure against sudden cancellation.</li>
+    </ul>
+
+    <h3>Where the Council Clashes</h3>
+    <ul>
+      <li><strong>Defensive risk-management vs. "inside the tent" upside:</strong> Response 4 (Expansionist) argues covering 100% of living expenses on 30 hours/week exits "survival mode," frees 5–10 hours/week for upside, and positions you for a Year-2 strategic retainer, equity, or FTE role—recommending a $5,500/month counter plus delegating/automating routine work. Responses 1, 2, 3, and 5 (backed by all five peer reviews) reject treating the retainer as guaranteed stability, noting at-will termination could drop income to $0 overnight and personal-service clauses often bar subcontracting.</li>
+      <li><strong>How to deploy the $5,500/month counter:</strong> Responses 1 &amp; 2 warn a bare +22.2% counter invites budget pushback or stricter exclusivity; Response 3 unbundles labor ($4,500/month with narrow in-term non-compete + 60-day notice/kill fee) from broad exclusivity ($5,500/month); Response 5 sequences the counter conditionally after inspecting the written draft.</li>
+    </ul>
+
+    <h3>Blind Spots Caught by Peer Review</h3>
+    <ul>
+      <li><strong>Jurisdictional enforceability &amp; misclassification leverage:</strong> All five reviews caught that every advisor treated the non-compete as automatically binding. Contractor non-competes are restricted or void in many jurisdictions, and demanding 30 hours/week plus sector exclusivity creates employee-misclassification risk for the client—strong leverage to replace the non-compete with an NDA + non-solicitation clause (or paid garden-leave).</li>
+      <li><strong>Payment timing &amp; net take-home gaps:</strong> Reviews flagged payment terms (upfront monthly billing vs. Net-30/60, critical with limited savings), whether $4,500/month covers self-employment taxes, insurance, and unpaid time off, and the unknown share of your current $3,800/month already coming from this client.</li>
+      <li><strong>Unconventional claim tested:</strong> Response 4's "core capability" / Year-2 equity-FTE claim would favor collaboration over defense if true, but all five reviews found it unverified against the brief and unsafe to bet on without notice/kill-fee protections.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Revealed Lens Mapping &amp; Pre-Checked Numbers</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Canonical ID</th>
+            <th>Revealed Advisor Lens</th>
+            <th>Core Focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Response 1</td><td>Contrarian</td><td>Asymmetric lock-in &amp; at-will termination risk</td></tr>
+          <tr><td>Response 2</td><td>Outsider</td><td>Industry shorthand, undefined "fintech," tax/downtime gaps</td></tr>
+          <tr><td>Response 3</td><td>First Principles Thinker</td><td>Unbundling labor pricing from market-lockout pricing</td></tr>
+          <tr><td>Response 4</td><td>Expansionist</td><td>Exiting survival mode &amp; Year-2 "inside the tent" upside</td></tr>
+          <tr><td>Response 5</td><td>Executor</td><td>Sequential protocol: draft first, conditional counter, post-sign offboarding</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap" style="margin-top: 14px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Monthly / Annual</th>
+            <th>Hours / Week</th>
+            <th>Effective Rate (52/12 w/mo)</th>
+            <th>Effective Rate (4 w/mo)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Current Baseline</td><td>~$3,800 / $45,600</td><td>~35 hr/wk</td><td>~$25.05/hr</td><td>~$27.14/hr</td></tr>
+          <tr><td>Offer ($4,500)</td><td>$4,500 / $54,000 (+18.4%)</td><td>30 hr/wk (-14.3%)</td><td>$34.62/hr (+38.2%)</td><td>$37.50/hr</td></tr>
+          <tr><td>Counter ($5,500)</td><td>$5,500 / $66,000 (+44.7% vs. base; +22.2% vs. offer)</td><td>30 hr/wk</td><td>$42.31/hr (+68.9% vs. base)</td><td>$45.83/hr</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Round 1: Advisor Answers (Collapsible)</h2>
+    <details>
+      <summary>Response 1 — Contrarian <span class="tag">Asymmetric lock-in</span></summary>
+      <p>The most vulnerable assumption across both accepting $4,500/month (Option 1) and countering at $5,500/month (Option 2) is that a "12-month retainer" equals 12 months of guaranteed income. In fact, termination terms are unknown; standard B2B retainers routinely allow client cancellation on 14–30 days' notice. If this contract is terminable at-will, you are trading a diversified ~$3,800/month across four clients for a single point of failure without actual downside protection.</p>
+      <p>The fatal flaw is <strong>asymmetric lock-in</strong>. Committing 30 hours/week leaves only ~5 hours/week at your current 35-hour pace, forcing you to drop or starve your four smaller clients. If the anchor client cancels in month three—due to budget cuts, leadership turnover, or scope fatigue—your income drops to near zero overnight. Assuming limited savings (consistent with "bumpy" $3,800/month cash flow against living expenses up to $4,500/month), rebuilding a four-client pipeline from scratch could exhaust your runway. Worse, if the fintech non-compete is broadly drafted or includes a post-termination tail (both currently unknown), you could be legally barred from pitching your most lucrative vertical precisely when you need emergency income.</p>
+      <p>The <strong>least reversible commitment</strong> is signing the fintech non-compete while severing your existing client base. A monthly rate can be revisited; burned client relationships and legal restrictions on where you can earn cannot be undone quickly.</p>
+      <p>Countering purely on price at $5,500/month (Option 2) misdiagnoses this risk and invites the wrong client response. Because $4,500/month already represents a 38.2% effective hourly raise ($34.62/hour vs. ~$25.05/hour at 52/12 weeks/month), a flat 22.2% jump to $5,500/month ($66,000/year) without changing terms will likely trigger budget pushback—or cause the client to concede on price only by enforcing strict exclusivity, creeping hours beyond 30/week, or keeping easy termination rights. An extra $1,000/month does not insure you against sudden termination with an empty pipeline.</p>
+      <p>Before agreeing to any rate, verify three unknowns: termination notice/kill-fee protections, whether the non-compete ends the day the contract ends (or can be narrowed to named direct competitors), and a hard 30-hour/week cap. If the client demands at-will exit <em>and</em> broad exclusivity, they want employee-level control without employer commitment—and declining or restructuring (Option 3) is safer than either $4,500 or $5,500.</p>
+    </details>
+
+    <details>
+      <summary>Response 2 — Outsider <span class="tag">Shorthand &amp; missing baselines</span></summary>
+      <p>An outsider reading this offer would immediately question three pieces of industry shorthand that make a risky deal sound safer than it is:</p>
+      <ol>
+        <li><strong>"12-month retainer" without guaranteed pay:</strong> The brief treats the offer as $54,000/year of cash-flow stability, yet admits it is unknown whether the client can cancel on 14–30 days' notice. If the client can walk away at-will while you have already dropped your four smaller clients, "12-month retainer" is not a guarantee—it is a one-sided commitment where you carry all the concentration risk.</li>
+        <li><strong>"Fintech non-compete" for a part-time contractor:</strong> Blocking yourself from an entire sector at $34.62–$37.50/hour (with no stated employee benefits, severance, or guaranteed 12-month payout) looks lopsided. "Fintech" is also undefined—it could mean one narrow product or all financial software—and it is unknown whether the restriction ends with the contract or extends 6–12 months afterward.</li>
+        <li><strong>"Covers all living expenses" and "30 hours/week":</strong> The brief notes living expenses are at or below $4,500/month, but does not state whether that includes self-employment taxes, insurance, or unpaid time off. Likewise, 30 hours/week is 75% of a full-time job; without a hard cap, rollover rules, or clear scope, "retainer" often turns into on-call availability that crowds out the remaining 5 hours/week. Finally, the brief does not state how much of the current $3,800/month already comes from this client, making it impossible to tell how much of a net gain or loss declining actually represents.</li>
+      </ol>
+      <p><strong>Least reversible commitment:</strong> Signing an undefined or post-termination fintech non-compete while dropping your existing client base. Once signed and your other clients are gone, a sudden client cancellation leaves you without income and barred from replacing it in that sector.</p>
+      <p><strong>Likely client response:</strong> A flat 22.2% price jump to $5,500/month risks pushback or a lower counteroffer if the client believes $4,500/month is already a raise over your ~$25–$27/hour baseline. By contrast, asking to define and narrow the non-compete (during the term only), cap hours at 30/week, and add a termination notice or kill fee signals basic professionalism and forces the client to reveal how serious their 12-month commitment actually is.</p>
+      <p><strong>Verify before committing:</strong> (1) cancellation notice and kill-fee terms, (2) exact scope and post-term duration of the non-compete, (3) whether 30 hours/week is a hard cap, (4) whether $4,500/month covers taxes and downtime, and (5) how much of your $3,800/month baseline this client currently provides.</p>
+    </details>
+
+    <details>
+      <summary>Response 3 — First Principles Thinker <span class="tag">Unbundle labor vs. lockout</span></summary>
+      <p>The framing asks whether to accept $4,500/month, counter at $5,500/month, or tweak terms. Rebuilt from first principles, the actual objective is not maximizing the retainer’s sticker price; it is converting volatile, low-margin income (~$3,800/month bumpy at ~$25–$27/hour) into durable financial stability without creating single-point-of-failure ruin or locking yourself out of your best future market.</p>
+      <p>Two structural realities challenge the current framing:</p>
+      <ol>
+        <li><strong>A "12-month retainer" is not automatically security.</strong> Fact: $4,500/month covers all living expenses and lifts your effective rate by ~38% while freeing 5 hours/week relative to your 35-hour baseline. Assumption: like many B2B retainers, the contract may allow the client to terminate on 14–30 days' notice. If so, the commitment is asymmetric—you shed your four smaller clients and accept a 30-hour/week anchor, while the client retains an easy exit. An extra $1,000/month ($5,500) does not fix that fragility; if they cancel in month four, you drop to $0 with no pipeline.</li>
+        <li><strong>The client is buying de facto exclusivity at a contractor rate.</strong> At 30 hours/week plus a fintech non-compete, they are claiming 86% of your current working week and restricting how you monetize the remaining capacity. Treating this purely as a $4,500 vs. $5,500 rate question conflates the price of your labor with the price of market lockout.</li>
+      </ol>
+      <p><strong>Least reversible commitment:</strong> Signing a broad or post-termination fintech non-compete while dismantling your four-client base. A rate can be renegotiated at renewal; rebuilding lost client relationships and sitting out a restricted industry are slow and costly to reverse.</p>
+      <p><strong>Client’s likely response:</strong> Initiating a 12-month, 30-hour offer with a non-compete signals high need for continuity. A bare +22.2% price counter ($5,500) risks triggering budget-cap pushback or a split-the-difference offer around $4,800–$5,000 without improving your downside protection. Conversely, unbundling the trade—offering $4,500/month if the non-compete is narrowed to direct competitors during the active term only and paired with 60-day notice or a kill fee, while pricing broad fintech exclusivity at $5,500/month—forces the client to either drop the dangerous restriction or pay explicitly for the option value they are taking.</p>
+    </details>
+
+    <details>
+      <summary>Response 4 — Expansionist <span class="tag">Strategic upside</span></summary>
+      <p>Treating this retainer purely as a stability-versus-concentration trade-off misses the strategic upside: covering 100% of living expenses on 30 hours/week transforms what your remaining time and this client relationship can become.</p>
+      <p><strong>1. Exiting survival mode creates asymmetric capacity:</strong> Currently, you earn ~$3,800/month (~$25–$27/hour) across four smaller clients at ~35 hours/week with bumpy cash flow. At $4,500/month for 30 hours/week, living expenses are covered while freeing 5 hours/week (or 10 hours/week at a 40-hour pace). Because you no longer need that margin to pay bills, you can reject low-rate filler work and invest those hours in pure upside—landing higher-rate non-fintech clients, building a productized service, or creating a flagship case study. Countering at $5,500/month adds $1,000/month ($12,000/year) of pure surplus above living costs to fund tools, subcontracting, or runway for your next leap.</p>
+      <p><strong>2. The "inside the tent" trajectory:</strong> A 12-month, 30-hour/week offer with a fintech non-compete signals the client views you as core capability, not a commodity vendor. If the work goes better than expected and you become indispensable, the real upside isn't $35–$45/hour—it's a Year-2 jump to a higher-tier strategic retainer, an equity or senior full-time offer, or a marquee fintech case study that resets your market rate.</p>
+      <p><strong>3. Structure the counter for expansion:</strong> Counter at $5,500/month and trade their desire for exclusivity for upside mechanisms: narrow the non-compete to <em>direct competitors during the active paid term only</em>, add a 6-month rate/scope review, and ensure you can delegate or automate routine execution within the retainer so your effective margin scales.</p>
+      <p><strong>Likely response and least reversible commitment:</strong> Assuming the client is not at a hard $4,500/month budget cap, their likely response to a $5,500/month counter is to negotiate—meeting near $5,000/month or conceding non-price terms (like narrowing the non-compete)—because replacing a trusted 30-hour/week operator is expensive. The least reversible commitment is a broad or post-termination fintech non-compete: pricing and hours can be renegotiated, but signing away future access to the fintech market sacrifices the exact ecosystem upside this engagement could unlock.</p>
+    </details>
+
+    <details>
+      <summary>Response 5 — Executor <span class="tag">Sequential action plan</span></summary>
+      <p><strong>Practical First Step (Days 1–2):</strong> Do not accept, counter on price, or notify your four smaller clients yet. Reply to the client expressing enthusiasm for the 12-month engagement and ask for the written draft agreement (or term sheet) so you can review the exact scope before confirming terms. This takes 24–48 hours, costs zero leverage, and resolves the two dependencies that determine whether $4,500/month or $5,500/month is actually viable: the non-compete's scope/duration and the termination clause.</p>
+      <p><strong>Feasibility &amp; Dependencies:</strong> Two facts govern execution: $4,500/month covers all living expenses (versus a bumpy $3,800/month baseline), and 30 hours/week leaves only ~5 hours/week relative to your current 35-hour workload. Moving from four smaller clients to one 30-hour/week anchor is operationally feasible, but only if sequenced after signature. Offboarding smaller clients before the retainer is signed exposes you to an immediate cash-flow gap if the deal stalls, assuming a limited savings buffer.</p>
+      <p><strong>Least Reversible Commitment:</strong> The least reversible commitment is signing a broadly drafted fintech non-compete—especially if it extends post-termination—while simultaneously winding down your four smaller clients. A $4,500/month rate is reversible at renewal; a post-term non-compete combined with an empty pipeline is not, particularly if the client can terminate at will on short notice (assumed typical unless negotiated otherwise).</p>
+      <p><strong>Actionable Sequence (Days 3–7):</strong> Once you have the draft:<br>
+      1. <strong>If the non-compete is in-term only and termination requires 30–60 days' notice (or a kill fee):</strong> Counter at <strong>$5,500/month</strong> (+22.2%), explicitly anchoring the increase to dedicating 30 hours/week and restricting outside fintech work. <em>Likely client response:</em> Unless they face a hard budget cap, they will likely counter around $4,800–$5,000/month or hold at $4,500/month while offering flexibility on scope or hours—rarely walking away from a framed, professional counter.<br>
+      2. <strong>If the non-compete extends post-termination or termination is &lt;30 days' notice:</strong> Make removing the post-term restriction and adding 30–60 days' notice (or a guaranteed minimum term) your primary condition, using $5,500/month as a trade-off lever to land at $4,500–$5,000/month with safe terms.<br>
+      3. <strong>Post-signature (Week 1–2):</strong> Only after countersigning and confirming the first invoice schedule should you wind down the smaller clients—ideally retaining one non-fintech client within your remaining ~5 hours/week to avoid 100% revenue concentration.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Round 2: Blind Peer Review Highlights (Collapsible)</h2>
+    <details>
+      <summary>Reviewer 1 (Order 12534: A=1, B=2, C=5, D=3, E=4) — Strongest: D (Response 3)</summary>
+      <p><strong>Strongest:</strong> D (Response 3), with C (Response 5) close second on execution. D reframes the decision into pricing labor vs. market lockout and unbundles the trade.<br>
+      <strong>Weakest &amp; Unconventional:</strong> E (Response 4) assumes $4,500/month exits survival mode while ignoring at-will termination risk and subcontracting restrictions; Year-2 upside is too risky without notice/kill-fee protections.<br>
+      <strong>Missed by all:</strong> Jurisdictional enforceability of contractor non-competes and substituting NDA + non-solicitation.</p>
+    </details>
+    <details>
+      <summary>Reviewer 2 (Order 23145: A=2, B=3, C=1, D=4, E=5) — Strongest: B (Response 3)</summary>
+      <p><strong>Strongest:</strong> B (Response 3) separates labor pricing from market lockout and notes +22.2% does not fix at-will termination fragility.<br>
+      <strong>Weakest &amp; Unconventional:</strong> D (Response 4) ignores Unknown 3 (14–30 day termination), taxes/downtime, and subcontracting limits; Year-2 equity/FTE upside is unsupported.<br>
+      <strong>Missed by all:</strong> Jurisdictional enforceability, worker-misclassification leverage, and payment timing (upfront vs. Net-30/60).</p>
+    </details>
+    <details>
+      <summary>Reviewer 3 (Order 34251: A=3, B=4, C=2, D=5, E=1) — Strongest: D (Response 5)</summary>
+      <p><strong>Strongest:</strong> D (Response 5) converts gating unknowns into a zero-cost sequential protocol (draft first, conditional branching, post-signature offboarding).<br>
+      <strong>Weakest &amp; Unconventional:</strong> B (Response 4) ignores at-will termination and subcontracting consent; Year-2 upside is unsupported against the brief.<br>
+      <strong>Missed by all:</strong> Legal enforceability of contractor non-competes and payment timing (upfront vs. Net-30/60).</p>
+    </details>
+    <details>
+      <summary>Reviewer 4 (Order 45312: A=4, B=5, C=3, D=1, E=2) — Strongest: C (Response 3)</summary>
+      <p><strong>Strongest:</strong> C (Response 3) for pricing both labor and option value, with B (Response 5) close second for operational sequencing.<br>
+      <strong>Weakest &amp; Unconventional:</strong> A (Response 4) overlooks at-will termination and subcontracting limits; Year-2 upside risks a sudden drop to $0.<br>
+      <strong>Missed by all:</strong> Non-compete enforceability and employee-misclassification leverage to narrow to confidentiality/non-solicitation.</p>
+    </details>
+    <details>
+      <summary>Reviewer 5 (Order 51423: A=5, B=1, C=4, D=2, E=3) — Strongest: E (Response 3)</summary>
+      <p><strong>Strongest:</strong> E (Response 3) for reframing around asymmetric termination risk and unbundling labor from exclusivity.<br>
+      <strong>Weakest &amp; Unconventional:</strong> C (Response 4) treats the retainer as guaranteed stability and overweights unverified Year-2 upside.<br>
+      <strong>Missed by all:</strong> Jurisdictional enforceability of contractor non-competes, misclassification exposure, and paid garden-leave.</p>
+    </details>
+  </section>
+</div>
+</body>
+</html>
