@@ -290,13 +290,13 @@ function pageChrome({ title, description, canonicalPath, depth = 1, activeNav = 
   <meta property="og:title" content="${escapeHtml(title)} · Portable LLM Council">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${siteBase}/assets/social-card-v3.png">
+  <meta property="og:image" content="${siteBase}/assets/social-card-v4.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Portable LLM Council: ask five AI advisors instead of one, and make them check each other blind. One model, five lenses, blind peer review, one verdict. Tested across 6 AI apps.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="${siteBase}/assets/social-card-v3.png">
+  <meta name="twitter:image" content="${siteBase}/assets/social-card-v4.png">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -329,6 +329,7 @@ function pageChrome({ title, description, canonicalPath, depth = 1, activeNav = 
         <a href="${prefix}skill/">Skill &amp; roles</a>
         <a href="${prefix}credits/">Credits</a>
         <a href="${prefix}license/">License</a>
+        ${extLink('https://goolamabbas.substack.com/', 'Substack')}
         ${extLink('https://github.com/goolamabbas/portable-llm-council/releases', 'Releases')}
         ${extLink('https://github.com/goolamabbas/portable-llm-council', 'GitHub')}
       </div>
@@ -800,7 +801,7 @@ const retainerSummaryHtml = `
 
 <div class="callout">
   <h3>Want to see a zero-math qualitative decision too?</h3>
-  <p>The council works just as well when no spreadsheet can settle the choice. Inspect our live 2-model qualitative test — <strong>Co-founding a product studio with a close friend</strong> on open-weight <strong>GLM-5.3</strong> vs. frontier <strong>Gemini 4 Hydrogen</strong> — on the <a href="../cofounding/">qualitative worked example →</a>.</p>
+  <p>The council works just as well when no spreadsheet can settle the choice. Inspect our live 2-model qualitative test — <strong>Co-founding a product studio with a close friend</strong> on open-weight <strong>GLM-5.3</strong> vs. frontier <strong>Gemini 4 Hydrogen</strong> (from a runway-gated deadline to avoiding a “60-day honeymoon false positive”) — on the <a href="../cofounding/">qualitative worked example →</a>.</p>
 </div>
 
 <div class="callout" style="margin-top:18px">
@@ -913,7 +914,7 @@ const cofoundSummaryHtml = `
 <ul>
   <li><strong>Zero fake math:</strong> On both models, the coordinator confirmed no derived figures existed in the brief and checked qualitative cross-references instead of forcing arithmetic.</li>
   <li><strong>Blind peer review caught what all five Round 1 advisors missed:</strong> Across all five Round 1 advisors on both models, conflict avoidance was treated solely as the friend’s trait. Blind reviewers flagged <strong>the owner’s own conflict avoidance</strong> (5 of 5 reviewers on GLM-5.3, where the brief also listed it under unknowns; 3 of 5 reviewers on Gemini 4 Hydrogen, where the brief did not mention it) — though note that <strong>both 2-turn pushbacks also caught the owner’s conflict dynamic and the 60-day honeymoon window</strong>.</li>
-  <li><strong>Different models surfaced different strategic gates:</strong> <strong>GLM-5.3</strong> made verifying financial runway (whether either person is quitting primary income) the gating first step and paired it with a Round 1 <code>default-to-no</code> decision deadline. <strong>Gemini 4 Hydrogen</strong> turned upfront exit-clause negotiation into a <strong>14-day binary gate</strong> (lock funding, IP, and exit terms in two weeks or build solo), and its blind reviewers uniquely added capability/leverage asymmetry and post-pilot rejection sting.</li>
+  <li><strong>Different models surfaced different strategic gates:</strong> <strong>GLM-5.3</strong> made verifying financial runway (whether either person is quitting primary income) the gating first step and paired it with a Round 1 <code>default-to-no</code> decision deadline. <strong>Gemini 4 Hydrogen</strong> warned against a <strong>“60-day honeymoon false positive”</strong> (also caught in Turn 2) — where an easy pilot hides real conflict until equal co-founder expectations harden — and turned upfront exit-clause negotiation into a <strong>14-day binary gate</strong> (lock funding, IP, and exit terms in two weeks or build solo), while its blind reviewers uniquely added capability/leverage asymmetry and post-pilot rejection sting.</li>
   <li><strong>Honest trade-off vs. 2-turn pushback:</strong> Both 2-turn pushbacks (1.3–2.3 min) were genuinely strong — GLM-5.3’s 2-turn critique surfaced studio legal traps (domain decision rights, shotgun-clause wealth asymmetry, mid-engagement client collapse) and a fourth option (build solo first, hire friend as contractor, convert later) that neither council raised, while Gemini’s 2-turn critique pivoted straight to permanent project-by-project collaboration.</li>
 </ul>
 

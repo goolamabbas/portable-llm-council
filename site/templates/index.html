@@ -13,13 +13,13 @@
   <meta property="og:title" content="Portable LLM Council — five AI advisors, blind peer review, one recommendation">
   <meta property="og:description" content="Ask five independent AI advisors instead of one, run five blind peer reviews, and get one grounded recommendation across six desktop and terminal AI agent apps.">
   <meta property="og:url" content="https://goolamabbas.github.io/portable-llm-council/">
-  <meta property="og:image" content="https://goolamabbas.github.io/portable-llm-council/assets/social-card-v3.png">
+  <meta property="og:image" content="https://goolamabbas.github.io/portable-llm-council/assets/social-card-v4.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Portable LLM Council: ask five AI advisors instead of one, and make them check each other blind. One model, five lenses, blind peer review, one verdict. Tested across 6 AI apps.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://goolamabbas.github.io/portable-llm-council/assets/social-card-v3.png">
+  <meta name="twitter:image" content="https://goolamabbas.github.io/portable-llm-council/assets/social-card-v4.png">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,7 @@
         <div>
           <div class="eyebrow">Plain-text skill · Not another app</div>
           <h1>Stop trusting your AI’s first polite answer on big decisions.</h1>
-          <p class="lead">On one freelancer’s question, <strong>half of the first replies (3 of 6 apps)</strong> suggested naming a price before reviewing the draft. Portable LLM Council runs <strong>one model through five separate viewpoints</strong> with blind peer review — inside the AI app you already use.</p>
+          <p class="lead">A single AI chat sounds smooth while locking into its first framing — on one contract test, <strong>3 of 6 apps</strong> suggested naming a price before reading the draft. Portable LLM Council runs <strong>one model through five separate lenses</strong> with blind peer review, inside the AI app you already use.</p>
           <div class="app-strip" aria-label="Supported AI apps">
             <span class="app-strip-label">Works inside:</span>
             <span class="app-chip">Antigravity</span>
@@ -55,7 +55,7 @@
             <a class="button" href="get-started/">Get the install prompt →</a>
             <a class="button secondary" href="#example">See the 6-app test ↓</a>
           </div>
-          <p style="margin-top:14px;margin-bottom:8px"><strong>Use regular AI chat (ChatGPT, Claude, Gemini)?</strong> <a href="#pushback-prompt"><strong>Try the 2-minute pushback prompt right now ↓</strong></a></p>
+          <p style="margin-top:14px;margin-bottom:8px"><strong>Start free in any AI chat:</strong> <a href="#pushback-prompt"><strong>Try the 2-minute pushback prompt ↓</strong></a> — it fixed that opening blunder on every model that made it.</p>
           <p class="caption">No coding or new account required · <a href="#why-not-one-chat">Why not just ask 1 chat to play 5 roles? ↓</a> · <a href="get-started/#requirements">App limits →</a></p>
         </div>
 
@@ -93,7 +93,7 @@
               <a class="button" href="sample/retainer/">See the 6-app comparison →</a>
               <a class="button secondary" href="sample/cofounding/">Qualitative example (zero math) →</a>
             </div>
-            <p class="caption" style="margin-top:10px;margin-bottom:0"><a href="sample/retainer/verification.html">Open the full 6-app verification audit →</a></p>
+            <p class="caption" style="margin-top:10px;margin-bottom:0">Works on zero-math human calls too: our <a href="sample/cofounding/">co-founding with a close friend</a> test compares two models — from a runway-gated deadline to avoiding a “60-day honeymoon false positive.” · <a href="sample/retainer/verification.html">Full 6-app verification audit →</a></p>
           </div>
 
           <div class="card">
@@ -124,8 +124,13 @@
       <section class="section" id="how-it-works">
         <div class="intro" id="why-not-one-chat">
           <div class="eyebrow">Why not just ask 1 chat to play 5 roles?</div>
-          <h2>Who sees the earlier answers?</h2>
-          <p class="lead">In a single chat window, every role shares the same conversation, including earlier replies and role labels. Portable LLM Council sends the same brief to five fresh advisor sessions, then passes all five answers to fresh reviewers with the labels removed.</p>
+          <h2>One chat “playing five experts” breaks down in three predictable ways.</h2>
+          <p class="lead">Asking one chat thread to debate as five personas looks impressive, but every role still shares the same memory window:</p>
+          <ol>
+            <li><strong>Shared-memory anchoring:</strong> Roles 2 through 5 see Role 1’s framing, so they react to or polish the first answer instead of thinking independently.</li>
+            <li><strong>Role-label bias:</strong> When the synthesizer knows an argument came from “The Contrarian” or “The Expansionist,” it weights the stereotype instead of the logic.</li>
+            <li><strong>Reading-order bias:</strong> AI models systematically favor whichever option sits first or last in a long prompt.</li>
+          </ol>
         </div>
 
         <div class="two vs-grid" aria-label="Structural comparison of one chat playing five roles versus Portable LLM Council">
@@ -256,7 +261,7 @@
           </div>
           <div>
             <h3 id="reading-order">Why reading order rotates</h3>
-            <p>AI judges often favor answers that appear first or last. Each blind reviewer reads the five answers in a different shuffled order labeled <code>A–E</code>, balancing both reading position and which answers sit side by side. <a href="https://aclanthology.org/2025.ijcnlp-long.18/" target="_blank" rel="noopener noreferrer">Research on position bias <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></p>
+            <p>AI judges often favor answers that appear first or last. Each blind reviewer reads the five answers in rotated reading orders labeled <code>A–E</code> — so no advisor always sits first, last, or next to the same neighbor. <a href="https://aclanthology.org/2025.ijcnlp-long.18/" target="_blank" rel="noopener noreferrer">Research on position bias <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></p>
           </div>
         </div>
       </section>
@@ -266,6 +271,7 @@
           <div class="eyebrow">When to use it (and when to skip)</div>
           <h2>Worth the wait only when getting it wrong is costly.</h2>
           <p class="lead">Skip it if you need an answer in the next few minutes, or if a small experiment or quick follow-up critique already settles your doubts.</p>
+          <blockquote>Eleven independent AI perspectives debating the same unverified guess still cannot prove it true.</blockquote>
         </div>
 
         <div class="two">
@@ -358,6 +364,7 @@ Based on what I usually ask you in our chats (if you do not have memory of past 
         <a href="skill/">Skill &amp; roles</a>
         <a href="credits/">Credits</a>
         <a href="license/">License</a>
+        <a href="https://goolamabbas.substack.com/" target="_blank" rel="noopener noreferrer">Substack <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
         <a href="https://github.com/goolamabbas/portable-llm-council/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
         <a href="https://github.com/goolamabbas/portable-llm-council" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
       </div>
