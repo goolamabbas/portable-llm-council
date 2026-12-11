@@ -38,7 +38,9 @@ A strong council candidate has three traits:
 - **Genuine tradeoffs:** Two or more plausible paths serve competing goals, or you suspect you might be asking the wrong question.
 - **Concrete facts:** You can describe what you want, what limits you cannot cross, and what you actually know versus what you are guessing.
 
-Skip the council when a quick lookup, a direct edit, or a cheap reversible test will settle the question faster. If missing facts are the real bottleneck, gather those facts first: eleven perspectives on the same guess still cannot prove it true.
+Skip the council when a quick lookup, a direct edit, or a cheap reversible test will settle the question faster. If missing facts are the real bottleneck, gather those facts first:
+
+> Eleven independent AI perspectives debating the same unverified guess still cannot prove it true.
 
 | Decision or task | Better starting point |
 | --- | --- |

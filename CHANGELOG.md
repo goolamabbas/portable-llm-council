@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.2 — 2026-12-12
+
+Docs-only patch release plus website readability, Substack cross-link, and editorial social card refresh (council workflow and isolation rules are unchanged from `v0.11.1`):
+
+- **Plain-English framing & "Polish Trap" upgrades (`README.md`, `/`, `/when-to-use/`, `/sample/`):** Reframed `README.md` and the homepage hero to lead with the single-chat "polish trap" and the 2-minute pushback credibility hook (fixing the Turn-1 blunder on every model that made it); named the three predictable failures of asking one chat to play five personas (`shared-memory anchoring`, `role-label bias`, `reading-order bias`) in `#why-not-one-chat` and `README.md`; replaced raw permutation tuples and audit jargon in `README.md` with plain English while pointing auditors to `SKILL.md` and `examples/consultant-retainer/verification.md`; elevated two core mental models (*"Eleven independent AI perspectives debating the same unverified guess still cannot prove it true"* and the *"60-day honeymoon false positive"* qualitative co-founding insight); and added a `Substack` link to site footers and `README.md`.
+- **Cohesive editorial social preview card (`site/assets/social-card-v4.png`):** Updated `og:image` and `twitter:image` across the site to a `1200×630` warm ink-and-wash editorial card pairing crisp typography with a five-lens illustration matching the Substack visual identity.
+- **Version & bundle sync (`v0.11.2`):** Bumped `metadata.version` in `llm-council/SKILL.md`, `portable-llm-council-version` across all 18 role files, and pinned `v0.11.2` links in `README.md` and `install.md`.
+
 ## 0.11.1 — 2026-12-10
 
 Cold-eyes audit cleanup across the guide, verification audit, and `llm-council` skill pack following a fresh-session audit on Google Antigravity:

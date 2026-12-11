@@ -38,10 +38,10 @@ If a sandbox blocks writes to the chosen directory, request permission for that 
 
 ## 2. Download and verify the matching release
 
-1. Download the exact release tag referenced in the user's install prompt (`v0.11.1`). Do not silently copy an untagged branch, `/releases/latest/`, or a lone `SKILL.md`.
+1. Download the exact release tag referenced in the user's install prompt (`v0.11.2`). Do not silently copy an untagged branch, `/releases/latest/`, or a lone `SKILL.md`.
 2. Download `portable-llm-council-bundle.zip` and `SHA256SUMS` into a temporary directory using `gh release download`, the GitHub Releases API, or HTTPS:
-   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.11.1/portable-llm-council-bundle.zip`
-   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.11.1/SHA256SUMS`
+   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.11.2/portable-llm-council-bundle.zip`
+   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.11.2/SHA256SUMS`
 3. Compute the SHA-256 hash of `portable-llm-council-bundle.zip` and verify it matches `SHA256SUMS` (and the expected checksum on the Get Started page when supplied). Stop and report if an asset is missing, unreachable, or mismatched. Note: because the bundle, `SHA256SUMS`, and the Get Started page live in the same GitHub repository, this checksum verifies download integrity rather than guarding against a compromised repository; all files inside the bundle are plain-text Markdown and TOML instructions that can be inspected directly before approving.
 4. Inspect ZIP entries before extracting: reject absolute paths, `..` traversal, or symlinks. Confirm the archive unpacks under `portable-llm-council/` with `llm-council/SKILL.md`, `LICENSE`, and the matching `*-llm-council/` folder.
 
