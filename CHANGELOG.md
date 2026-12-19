@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.12.0 — 2026-12-19
+
+The coordinator now tracks each advisor’s answer through five shuffled blind reviews and the chair’s synthesis. One model still takes five advisor perspectives in each run.
+
+- **Check attribution.** Compare the actual answer under each label with the saved copy where the app exposes it. Record what could be checked and disclose gaps. Keep reports provisional until the coordinator reconciles the verdict, counts and corrections.
+- **Protect fresh sessions.** Use neutral task labels and wait for results without sending extra messages. Updated guidance covers all six apps. The 18 role files change only their version markers.
+- **Save both files safely.** Use a reliable UTC timestamp or a shared unique label with time unavailable disclosed. Preserve existing files and permissions.
+- **Installation stays text-only.** The bundle includes Markdown instructions, Markdown or TOML roles and YAML metadata. No new runtime or helper is required.
+
+Two pre-release checks, one in OpenCode and one in Droid, each found all 25 reviewer answer placements and the chair inputs matched the intended records. These individual runs do not establish reliability across apps. The timestamp fallback was added afterward and checked statically.
+
+To update, use the [installation instructions](https://github.com/goolamabbas/portable-llm-council/blob/v0.12.0/install.md) and refresh both the skill and the three roles for your app.
+
 ## 0.11.2 — 2026-12-12
 
 Docs-only patch release plus website readability, Substack cross-link, and editorial social card refresh (council workflow and isolation rules are unchanged from `v0.11.1`):

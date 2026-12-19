@@ -27,7 +27,7 @@ Use only in Command Code. This adapter preserves the shared [assignments](subage
 ## Known limits
 
 - Subagents retain deny rules and plan restrictions; this is app-level policy, not an OS sandbox. Do not relax permissions to complete a council.
-- In headless CLI mode (`cmd -p`), writing files and reading `~/.commandcode/agents/` outside the working directory require `--yolo` (or interactive approval).
+- In headless CLI mode (`cmd -p`), check whether existing policy allows the required reads, calculations and artifact writes, especially outside the working directory. Prefer interactive approval if needed. If blocked, explain what remains unavailable. Do not assume unattended access or request unrestricted mode.
 - If a long session drops before artifacts are saved, `cmd -p --resume <session_id>` can finish artifact saving without re-running completed workers.
 - Keep execution on the requested host: remote/SSH IDE sessions do not automatically transfer personal agent files, and local file execution still sends model requests over the network.
 - Reference docs: [Permissions](https://commandcode.ai/docs/permissions), [Headless mode](https://commandcode.ai/docs/headless), [IDE integration](https://commandcode.ai/docs/ide-integration), [network access](https://commandcode.ai/docs/resources/security#network-access).

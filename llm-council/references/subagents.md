@@ -104,7 +104,7 @@ Do not rewrite answers. A replacement reviewer receives the same canonical prese
 
 ### Chair packet
 
-Before sending reviews to the chair, attach each reviewer's local `A-E` to canonical `Response 1-5` lookup (without revealing lens names) so the chair can reconcile references accurately across all five reviews.
+Use canonical order 1, 2, 3, 4, 5 for the chair, never a reviewer’s presentation order. Keep each review verbatim and attach that reviewer’s local `A-E` to canonical `Response 1-5` lookup (without revealing lens names) so the chair can reconcile references accurately across all five reviews.
 
 ```text
 ROLE: council chair
@@ -130,9 +130,21 @@ ASSIGNMENT:
 
 ### Recording dispatches (Lite default vs. Forensic opt-in)
 
-Before each dispatch, check that no placeholder remains, wrappers are complete, and every required input is present in full and in the intended order. Log explicit identity-label removals while preserving original advisor returns. Keep working records outside worker-readable project folders when supported, or disclose the limitation.
+**Keep one coordinator record.** Track each logical slot, attempt, worker ID when exposed and accepted result. Preserve original returns. After shuffling, link each canonical number to its advisor slot and one frozen anonymous copy. Record any explicit identity-label removals. Keep this record outside worker-readable folders where supported and disclose limits. Use references within this record to avoid separate working copies. Always send full text to workers. Never infer identity from completion order or matching prose.
 
-- **Lite record (default for everyday runs):** Include the shuffle seed (and any explicit role-label removals), a brief **Coordinator verification** note (confirming what was checked or noting `"no decision-critical math to verify"`), one compact dispatch summary table listing round, slot, attempt, worker ID (or `"not exposed"`), reviewer presentation order and local `A-E` lookup, model/effort (if known), isolation limits, and a required **Deviations from method** block (`None` when clean, or every shortcut, paraphrase, or defect disclosed plainly).
+**Before sending**
+
+- Use neutral titles and descriptions such as `Reviewer 2`. Keep lens names and permutations out of metadata. Check the full assignment, identical checked brief, wrappers and required inputs. Leave no unfilled template fields.
+- Derive each reviewer’s A–E lookup directly from its prescribed order. For example, `12534` puts answer 5 at C. Use those five frozen copies in that order. Keep the lookup out of the reviewer’s packet.
+- Compare each labeled block against the corresponding frozen copy, including in the chair packet. Check each canonical number occurs once per set, even if two answers have identical wording. Pair each accepted review with its own lookup. A correct list of labels alone cannot establish correct content.
+
+**After sending**
+
+- Wait for final text using the app’s completion events or read-only status and result controls. Never send a message or launch a worker to poll. Track extra calls and follow-ups, including those affecting replacements. Record which result was used and any interference. If a follow-up compromised the input, apply the same replacement rule even if a full answer came back.
+- Where the app exposes submitted arguments, compare them with the record before relying on the result. Check the brief, assignments, actual labeled contents and any attached lookups. If evidence arrives later, reconcile it before finalizing. If the comparison exposes a material defect, follow the recovery rules below. Never fix a wrong presentation order by relabeling the review afterward.
+- Trace each reported choice through that reviewer’s local letter to the canonical answer. Recheck counts against accepted reviews. Flag unclear references without guessing. Distinguish a chair’s miscount from a defective input. Preserve the verdict and put corrections beside it.
+
+- **Lite record (default for everyday runs):** Include the shuffle seed (and any explicit role-label removals) and a brief **Coordinator verification** note covering math and dispatch checks. Specify which rounds or exceptions had only prepared packets checked, submitted arguments compared, or received inputs independently compared. State any gaps. Submission alone cannot prove receipt or isolation. Include one compact dispatch summary table listing round, slot, attempt, worker ID (or `"not exposed"`), reviewer presentation order and local `A-E` lookup, model/effort (if known), isolation limits, and a required **Deviations from method** block (`None` when clean, or every shortcut, paraphrase, or defect disclosed plainly).
 - **Forensic record (opt-in when the user asks for forensic audit mode):** In addition to the Lite record, compute SHA-256 hashes of retained brief/advisor/reviewer/chair files, verify embedded bytes match before downstream dispatch, and label each dispatch record by evidence level:
   - **Verified capture:** mechanically captured from or compared against the actual dispatch (identify the method; use `"exact"` only for this level).
   - **Coordinator copy:** retained by the coordinator without mechanical verification against dispatch.
@@ -142,7 +154,7 @@ Before each dispatch, check that no placeholder remains, wrappers are complete, 
 ### Correcting a material input defect
 
 - **Single-slot packet defect:**
-  1. Preserve the defective attempt and note the missing or wrong input.
+  1. Fix preparation errors before launch. For a dispatched defect, preserve the defective attempt and note the missing or wrong input.
   2. Send a corrected complete packet to a fresh replacement for the same logical slot (keeping that slot's canonical order and local `A-E` mapping), mark the superseded attempt, and identify the result used.
   3. Replace any downstream attempts that already consumed a superseded result before claiming a complete corrected run.
   4. Allow at most one corrective replacement per affected slot; if it still fails, report the unresolved defect and an **Incomplete** run. Do not retry merely for a modest length overrun or an unwelcome conclusion.
