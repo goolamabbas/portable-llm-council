@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Council Report — Boutique Hotel Wholesale Contract</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --ink: #1f1b18;
+    --muted: #625a52;
+    --border: #e5ddd3;
+    --accent: #8c4a27;
+    --accent-soft: #f5ebe3;
+    --ok: #266041;
+    --ok-soft: #e6f2ec;
+    --warn: #8a5a00;
+    --warn-soft: #fcf4df;
+    --bad: #8b2635;
+    --bad-soft: #fae9ec;
+    --code-bg: #f1ece6;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171513;
+      --card: #211e1b;
+      --ink: #f0ebe6;
+      --muted: #b0a69c;
+      --border: #38322c;
+      --accent: #e09f70;
+      --accent-soft: #31261e;
+      --ok: #78c499;
+      --ok-soft: #1a2e23;
+      --warn: #ebc068;
+      --warn-soft: #332917;
+      --bad: #e88995;
+      --bad-soft: #341d21;
+      --code-bg: #2c2723;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15.5px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 18px 56px;
+  }
+  header {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  .badge-complete { background: var(--ok-soft); color: var(--ok); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+  .badge-bad { background: var(--bad-soft); color: var(--bad); }
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+  }
+  h2 {
+    margin: 30px 0 12px;
+    font-size: 1.22rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  h3 { margin: 18px 0 8px; font-size: 1.03rem; }
+  h4 { margin: 14px 0 6px; font-size: 0.98rem; }
+  p { margin: 0 0 11px; }
+  ul, ol { margin: 0 0 12px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  blockquote {
+    margin: 0 0 12px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .verdict-card {
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .verdict-label {
+    text-transform: uppercase;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .verdict-headline {
+    font-size: 1.28rem;
+    font-weight: 700;
+    margin: 0 0 10px;
+    line-height: 1.3;
+  }
+  .first-step {
+    margin-top: 14px;
+    padding: 13px 15px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+  }
+  .qual-box {
+    background: var(--warn-soft);
+    border: 1px solid var(--warn);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin: 16px 0 22px;
+    font-size: 14.5px;
+  }
+  .qual-box strong.title { color: var(--warn); display: block; margin-bottom: 4px; }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin: 18px 0 24px;
+  }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+  }
+  .metric .num {
+    font-size: 1.26rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .metric .lbl {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 12px 0 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--accent-soft);
+    font-weight: 600;
+    font-size: 13px;
+  }
+  tr:last-child td { border-bottom: none; }
+  details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  details.superseded {
+    border-style: dashed;
+    opacity: 0.92;
+  }
+  summary {
+    cursor: pointer;
+    padding: 12px 15px;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+  details[open] summary::after { content: "−"; }
+  details[open] summary { border-bottom: 1px solid var(--border); background: var(--accent-soft); }
+  .detail-body { padding: 14px 16px; font-size: 14.5px; }
+  .gates ol { padding-left: 20px; }
+  .gates li { margin-bottom: 8px; }
+  footer {
+    margin-top: 34px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 18px 12px 40px; }
+    .verdict-card { padding: 15px 15px; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">
+      <span class="badge badge-complete">Complete</span>
+      <span><code>llm-council</code> v0.11.2</span>
+      <span>UTC <code>20261219T011656Z</code></span>
+      <span>Seed <code>155563707479046</code></span>
+      <span>Model: Gemini Helium (High)</span>
+    </div>
+    <h1>Boutique Hotel Six-Month Wholesale Contract</h1>
+    <p style="color: var(--muted); margin: 0;">Five independent advisors, five blind peer reviews (balanced non-cyclic orders; one single-slot defect replaced before Round 3), and one separate chair synthesis. Supplied case evidence only.</p>
+  </header>
+
+  <section class="verdict-card">
+    <div class="verdict-label">Opening Verdict</div>
+    <p class="verdict-headline">Do not accept the six-month contract as proposed by Friday afternoon.</p>
+    <p>Request the full written draft contract and a short extension past Friday first—or, if the hotel requires an immediate directional answer, give a conditional <em>"no to the draft terms, open to scoping a smaller pilot."</em> Any binding agreement stays conditional on five decisive gates below; a plan to investigate is not approval to proceed.</p>
+    <div class="first-step">
+      <strong>The One Thing to Do First:</strong> Today, ask the hotel food manager for the full written draft contract and a brief extension past Friday afternoon to review payment, volume, penalty, and exit clauses before quoting prices or committing kitchen days.
+    </div>
+  </section>
+
+  <aside class="qual-box">
+    <strong class="title">Coordinator Verification &amp; Minor Qualification (does not undermine verdict)</strong>
+    All decision-critical arithmetic checked out deterministically with zero errors across advisors, valid reviewers, and the chair. One minor chair attribution slip was caught post-synthesis: the chair wrote that <em>"Responses 1, 2, 3, and 5 explicitly treat the $1,200 non-refundable farmers' market fee (~$46.15/Saturday...) as a sunk cost,"</em> whereas only <strong>Responses 1, 2, and 3</strong> explicitly mention the $1,200 fee / sunk cost (Response 5 mentions the May–October market as Saturday load only, and the $46.15 figure came from the shared brief). Worker texts below are preserved verbatim.
+  </aside>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="num">30 min</div>
+      <div class="lbl">Total non-driving window (5:30 alley ban to 6:15 deadline, minus ~15 min drive)</div>
+    </div>
+    <div class="metric">
+      <div class="num">~6:30 a.m.</div>
+      <div class="lbl">Earliest return to shop (0 min unload), ~30 min before 7:00 retail opening</div>
+    </div>
+    <div class="metric">
+      <div class="num">19–20 drops</div>
+      <div class="lbl">2,280–2,400 croissants &amp; 760–800 loaves shipped before first net-45 due date</div>
+    </div>
+    <div class="metric">
+      <div class="num">32.1–42.9%</div>
+      <div class="lbl">Checking cash consumed by $4.5k–$6k steam repair ($8k–$9.5k left pre-burn)</div>
+    </div>
+    <div class="metric">
+      <div class="num">30 days</div>
+      <div class="lbl">Cafe notice period (~1/3 of revenue) vs. 6-month hotel commitment</div>
+    </div>
+    <div class="metric">
+      <div class="num">$1,200</div>
+      <div class="lbl">Non-refundable May–Oct market fee (sunk; ~$46.15/Sat over 26 wks)</div>
+    </div>
+  </div>
+
+  <h2>Original Question</h2>
+  <details>
+    <summary>Show supplied bakery case verbatim</summary>
+    <div class="detail-body"><blockquote>I run a small sourdough and pastry bakery with two full-time bakers, Devon and Nadia, and one part-time counter helper. Our retail shop is open Wednesday through Sunday starting at 7:00 a.m., and we already deliver to two neighborhood cafes every Wednesday through Saturday morning under simple agreements that require 30 days&#x27; written notice if I want to change or stop the orders. Those two cafes make up about a third of my revenue. I also run a Saturday farmers&#x27; market stand from May through October and already paid the $1,200 non-refundable fee for this season. Yesterday the food manager at a boutique hotel reopening downtown next month offered me a six-month contract for 120 croissants and 40 loaves every Tuesday, Thursday, and Saturday, delivered by 6:15 a.m. The hotel is about a 15-minute drive away, and they&#x27;re offering the same wholesale rate I give the cafes, paid net-45. They want an answer by Friday afternoon. My shop is in the ground floor of an apartment building, and my lease says no loading vans or rolling racks in the back alley before 5:30 a.m. On top of that, Saturdays are already near max capacity for our 12-year-old deck oven, and Tuesdays would mean firing up the kitchen and bringing someone in on a day we&#x27;re normally closed. Last month my repair tech warned me the oven&#x27;s steam generator is wearing out—it could last another year or quit next month, and replacing it would cost roughly $4,500 to $6,000 plus a few days of downtime. I have about $14,000 in the business checking account right now. Also, Nadia told me two weeks ago that her partner applied for a job out of state and expects to hear back next month, though nothing is settled. I&#x27;d really like the steady volume, especially if the hotel takes off, but I&#x27;m not sure whether to say yes, turn it down, or try to negotiate something smaller. How would you approach this?</blockquote></div>
+  </details>
+
+  <h2>Agreement &amp; Clashes</h2>
+  <div class="two-col">
+    <div class="panel">
+      <h3>Where the Council Agrees</h3>
+      <ul>
+        <li><strong>Reject an unconditional "yes" Friday:</strong> All five advisors agree the bakery lacks financial, contractual, and operational proof to sign the six-month offer as proposed.</li>
+        <li><strong>Signing blind is least reversible:</strong> Responses 1, 2, 3, and 5 converge on locking into a six-month obligation without verified exit, downtime, or penalty protections as the worst mistake.</li>
+        <li><strong>Compounding structural squeezes:</strong> 30 non-driving delivery minutes, 19–20 net-45 deliveries before first invoice due, 32.1%–42.9% cash hit if the steam generator fails, and 30-day cafe exit asymmetry (~1/3 revenue).</li>
+        <li><strong>Unproven economics &amp; sunk fee discipline:</strong> Unit margins, Tuesday startup costs, monthly burn, reserves/credit, and hotel creditworthiness are all unknown. Responses 1, 2, and 3 explicitly treat the $1,200 market fee as sunk.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Where the Council Clashes</h3>
+      <ul>
+        <li><strong>Downside trap vs. flagship catalyst:</strong> Responses 1, 2, 3, and 5 frame the offer as margin-unproven startup risk shifted onto the bakery. Response 4 dissents, casting the hotel as an anchor account unlocking halo, events, downtown referrals, and financing. All five reviewers rated Response 4 weakest on brief evidence.</li>
+        <li><strong>Which day to cut first:</strong> Response 5 cuts/caps <em>Saturday</em> (Tue/Thu pilot) to save the near-max oven; Response 1 drops <em>Tuesday</em> (or charges an off-day premium) to avoid waking a closed kitchen.</li>
+        <li><strong>Counteroffer vs. hold/verify:</strong> Response 5 proposes concrete Friday pilot terms; Responses 1, 2, and 3 warn against quoting binding terms before inspecting the written draft and unit margins.</li>
+        <li><strong>Market vs. hotel Saturdays:</strong> Response 2 notes no profit comparison proves market Saturdays beat hotel Saturdays.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Five Decisive Gates (Conditional Before Any Binding Agreement)</h2>
+  <div class="panel gates">
+    <ol>
+      <li><strong>Positive incremental margin:</strong> Confirm wholesale price minus variable costs, Tuesday startup labor/utilities/overtime, and delivery cost. Do not assume the cafe rate covers Tuesday or saturated Saturdays.</li>
+      <li><strong>Cash survivability under failure:</strong> Verify monthly burn, reserves/credit, and cafe payment terms. Replace net-45 with net-7/net-15, a deposit, or confirmed credit so 19–20 deliveries plus a $4,500–$6,000 repair cannot break cash.</li>
+      <li><strong>Executable delivery &amp; legal loading:</strong> Time the 5:30–6:15 a.m. route, check whether the lease restricts only the back alley or all loading, and test <strong>hotel pickup/courier</strong> (or later drop only if another staffer opens retail).</li>
+      <li><strong>Oven &amp; schedule feasibility:</strong> Confirm whether steam failure halts baking or degrades quality, parts lead time, Saturday's true bottleneck (oven, prep, or labor), whether Monday prep erases the last rest day, May–Oct market overlap duration, and hiring time if Nadia leaves (plus Devon's load).</li>
+      <li><strong>Balanced written contract:</strong> Shorter trial (e.g., 60 days) or mutual exit, oven-failure/force-majeure relief without SLA penalties, binding volume minimums, late-payment suspension rights, and <strong>no exclusivity</strong> (preserving Response 4's upside without uncompensated risk).</li>
+    </ol>
+    <p style="margin: 0;"><strong>Pass outright</strong> if the hotel refuses both cash/downtime protections and schedule flexibility. Settle exact pilot shape (Tue/Thu vs. Wed–Sat vs. SKU split) by comparing net contribution margin per delivery day and per SKU against the real bottleneck.</p>
+  </div>
+
+  <h2>Blind Spots Peer Review Caught</h2>
+  <div class="panel">
+    <ul>
+      <li><strong>Monday prep may erase the sole dark day</strong> (Reviewers 4 &amp; 5): Day-before sourdough/croissant prep for 6:15 a.m. Tuesday delivery could turn a six-day schedule into seven (to verify).</li>
+      <li><strong>Defects in Response 5's counteroffer</strong> (Reviewers 1–5): A <code>6:45 a.m.</code> cutoff returns the driver at <code>~7:00 a.m.</code> (retail opening collision); a <code>Mon/Tue</code> repair window conflicts with "a few days of downtime" and Tue/Thu deliveries; <em>"bi-weekly invoicing"</em> alone does not shorten a net-45 payment clock.</li>
+      <li><strong>Hotel pickup or courier</strong> (Reviewer 4): Removes the 5:30–6:15 a.m. driver return collision without delaying delivery.</li>
+      <li><strong>Missing draft-contract traps</strong> (Reviewers 1 &amp; 3): Exclusivity barring other hotels, seller late-payment suspension remedies, hotel reopening-delay risk, and requesting an extension past Friday.</li>
+      <li><strong>Staffing &amp; SKU granularity</strong> (Reviewers 1, 2, 3, 5): SKU splitting (croissants vs. loaves), Devon's workload/retention, local baker hiring lead time, and how much of the 6-month term overlaps May–October.</li>
+      <li><strong>Unconventional claim test — Response 4:</strong> All five reviewers tested whether contracted hotel volume acts as a <em>financing &amp; flagship growth catalyst</em>. On current brief evidence, it fails today (unknown occupancy, margins, minimums, creditworthiness, and outside credit). Keep it as non-binding upside (menu credit, event first-refusal, no exclusivity), not collateral for launch-month risk.</li>
+    </ul>
+  </div>
+
+  <h2>Revealed Lens Mapping (Withheld From Reviewers &amp; Chair)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Canonical ID</th>
+          <th>Revealed Lens</th>
+          <th>Reviewer Strongest</th>
+          <th>Reviewer Weakest</th>
+          <th>Core Contribution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Response 1</strong></td>
+          <td>First Principles Thinker</td>
+          <td>2 of 5 (R3, R4)</td>
+          <td>0</td>
+          <td>Reframes "steady volume" as contribution margin vs. constraints; prices Tuesday/Saturday friction; drop Tuesday or charge off-day premium.</td>
+        </tr>
+        <tr>
+          <td><strong>Response 2</strong></td>
+          <td>Outsider</td>
+          <td>0</td>
+          <td>0</td>
+          <td>Exposes missing profitability proof, undefined "steam failure" / "near max" bottlenecks, missing delivery vehicle/driver, and market vs. hotel comparison.</td>
+        </tr>
+        <tr>
+          <td><strong>Response 3</strong></td>
+          <td>Contrarian</td>
+          <td>3 of 5 (R1, R2, R5R)</td>
+          <td>0</td>
+          <td>Integrates coupled operational-and-cash squeeze, cafe 30-day exit asymmetry, disputed net-45 withholding, and lease-violation risk.</td>
+        </tr>
+        <tr>
+          <td><strong>Response 4</strong></td>
+          <td>Expansionist</td>
+          <td>0</td>
+          <td>5 of 5 (all)</td>
+          <td>Highlights flagship brand halo, banquets/referrals, dead-overhead activation, and financing catalyst (unsupported today; useful as optionality).</td>
+        </tr>
+        <tr>
+          <td><strong>Response 5</strong></td>
+          <td>Executor</td>
+          <td>0</td>
+          <td>0</td>
+          <td>Tests operational feasibility and gives concrete pre-Friday steps &amp; Tue/Thu pilot counteroffer (peer review caught 6:45 return, Mon/Tue repair, bi-weekly flaws).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Full Advisor Responses (Round 1, Verbatim)</h2>
+  <details>
+<summary>Response 1 — First Principles Thinker</summary>
+<div class="detail-body"><p>The owner frames this as choosing whether to take, decline, or shrink a contract for &quot;steady volume.&quot; Strip away that framing: volume is an input, not the objective. The real problem is how to add durable contribution margin without breaking the bakery&#x27;s binding constraints—a single aging deck oven, ~$14,000 in checking cash, and a lean team (owner, two full-time bakers, one part-time helper) already near Saturday capacity.</p>
+<p>On those fundamentals, the proposed terms are structurally backwards. Pricing the hotel at the existing cafe rate assumes identical marginal cost, which the facts contradict: Tuesday wakes up a closed kitchen (expanding active days from five to six); Saturday collides with near-max oven capacity; and the 5:30 a.m. lease restriction leaves just 30 non-driving minutes to load, park, unload, and hit 6:15 a.m. Meanwhile, net-45 turns the bakery into an unsecured lender to a reopening business—shipping 19–20 deliveries (2,280–2,400 croissants, 760–800 loaves) before the first invoice comes due on per-delivery terms—while a worn steam generator could consume $4,500–$6,000 (32%–43% of cash) plus days of downtime. (The $1,200 farmers&#x27; market fee is sunk and should not anchor capacity choices.)</p>
+<p>Decision-critical facts are still missing: unit margins, Tuesday startup costs, monthly burn, outside reserves or credit, cafe terms, and draft contract clauses (penalties, exit rights, volume floors, downtime carve-outs). Separately, Nadia&#x27;s possible departure and the oven warning both loom near launch.</p>
+<p><strong>Least reversible commitment:</strong> Signing a fixed six-month contract without exit, volume, or oven-failure protections. Existing cafes require 30 days&#x27; written notice to change, so capacity cannot be quickly reallocated if something breaks. Declining or countering preserves optionality; signing locks in downside before the economics are known.</p>
+<p><strong>Rebuilt decision:</strong> Stop asking how to fit the hotel&#x27;s template. Ask what surplus capacity you can <em>reliably guarantee</em>, and price the friction. Only pursue a restructured offer: a shorter trial (or delayed start until staffing clarifies), net-7/net-15 or a deposit instead of net-45, a buffered delivery window (or confirmed legal loading alternative), dropping Tuesday or charging an off-day premium, and an explicit equipment-failure/exit clause. Verify unit margins, burn, and the written draft before quoting.</p>
+<p><strong>Likely hotel response (assumption):</strong> A reopening hotel facing deadline pressure may resist dropping Tuesday or higher prices, yet may accept a shorter trial, tighter payment, or adjusted window to secure reliable local supply. If it refuses basic cash and downtime protections, it is outsourcing startup risk onto your balance sheet—making &quot;no&quot; the right answer.</p></div>
+</details>
+<details>
+<summary>Response 2 — Outsider</summary>
+<div class="detail-body"><p>One glaring omission stands out: nothing here proves the contract makes money. The owner &quot;likes the steady volume&quot; at the &quot;same wholesale rate&quot; as the cafes, yet the brief lists zero prices, margins, or costs. That assumes more volume automatically means more profit—unconvincing when Tuesday requires opening a closed kitchen for one buyer and net-45 billing (a 45-day payment lag) forces funding 19–20 deliveries before the first invoice comes due, assuming per-delivery invoicing and on-time payment. Without knowing monthly burn or other reserves beyond $14,000, the owner cannot tell if a $4,500–$6,000 repair triggers a cash crunch.</p>
+<p>Several jargon-wrapped assumptions hide real risks:</p>
+<ul>
+<li><strong>&quot;Deck oven&quot; / &quot;steam generator&quot;:</strong> Unclear whether steam failure stops all baking or just degrades quality, and whether Saturday&#x27;s &quot;near max capacity&quot; reflects oven space, prep space, or labor hours. If failure halts baking, hotel, cafe, and retail orders fail together.</li>
+<li><strong>&quot;Rolling racks&quot; / 5:30–6:15 a.m. delivery:</strong> The brief never states who drives, whether a van exists, or how cafe deliveries stay covered. A 15-minute drive leaves 30 minutes for loading, traffic, and handoff—no buffer. Also unverified: whether the lease bans <em>all</em> pre-5:30 loading or only the &quot;back alley.&quot;</li>
+<li><strong>&quot;Six-month contract&quot; / &quot;next month&quot;:</strong> Missing contract essentials—minimum-volume guarantees (if hotel occupancy lags), missed-delivery penalties, exit rights, and the hotel&#x27;s creditworthiness. Exact calendar dates are absent too, so it is unknown whether 30 days&#x27; notice can even adjust cafe orders before reopening. Mentioning the $1,200 non-refundable market fee also assumes protecting market Saturdays beats hotel Saturdays, despite no profit comparison (and the fee is already sunk).</li>
+</ul>
+<p><strong>Least reversible commitment:</strong> Signing the six-month contract without verified exit terms, equipment-failure carve-outs, or confirmed profitability. Once bound, an oven breakdown, cash squeeze, or Nadia departing leaves the bakery trapped between breach penalties and starving core revenue.</p>
+<p><strong>Likely hotel response (assumption):</strong> Focused on reliable day-one breakfast supply, the food manager may negotiate on shorter payment terms, volume, or drop windows rather than re-source late—or walk to another bakery if asked to absorb uncertain delivery reliability.</p>
+<p><strong>Verify before Friday:</strong> Per-item margin (including Tuesday startup costs), monthly burn, hotel payment terms/minimums/penalties/creditworthiness, whether steam failure halts baking, delivery staffing/vehicle capacity, and exact reopening dates. Without these, accepting the offer as proposed rests on guesses rather than facts.</p></div>
+</details>
+<details>
+<summary>Response 3 — Contrarian</summary>
+<div class="detail-body"><p>The most vulnerable assumption here is treating the hotel’s offer as “steady,” profitable volume absorbed by spare capacity. As proposed, the contract stacks four unbuffered failure points onto a six-month obligation while financing a reopening business whose demand and reliability are unproven.</p>
+<p><strong>The potential fatal flaw is a coupled operational-and-cash squeeze.</strong> Key facts: the 12-year-old deck oven’s steam generator could quit next month ($4,500–$6,000 plus a few days of downtime), Saturdays are already near max capacity, Nadia may leave depending on next month’s news, and the lease bars alley loading before 5:30 a.m. Subtracting the ~15-minute one-way drive from the 45-minute window before the 6:15 a.m. deadline leaves 30 minutes total for loading, traffic, parking, unloading, and handoff—and returns the driver around 6:30 a.m. at earliest, with roughly 30 minutes before the 7:00 a.m. opening. Because none of these constraints have redundancy (backup oven, cross-training, delivery staffing, and driver identity are all unknown), a single disruption—oven failure, a Saturday bottleneck, or Nadia departing—cascades simultaneously into hotel, cafe, retail, and farmers’ market service.</p>
+<p><strong>Cash exposure compounds that risk.</strong> On net-45 terms, 19–20 deliveries (2,280–2,400 croissants and 760–800 loaves) leave the bakery before the first per-delivery invoice is due—longer if billed monthly. Adding the steam generator repair wipes out 32.1%–42.9% of the $14,000 checking balance, leaving $8,000–$9,500 before payroll, rent, ingredients, or incremental Tuesday startup costs (heat-up, labor, possible overtime). With wholesale margins, monthly burn, credit access, and hotel creditworthiness all unknown, you cannot confirm Tuesday deliveries even clear variable costs—meaning you may be paying to extend an interest-free loan to a reopening hotel. Note that the $1,200 farmers’ market fee is sunk; it matters here only as extra May–October Saturday load.</p>
+<p><strong>Likely responses from other parties:</strong></p>
+<ul>
+<li><em>Hotel food manager:</em> A Friday-afternoon deadline pressures you to commit before inspecting draft terms (SLAs, penalties, force majeure, termination, volume minimums vs. occupancy swings). If you miss a reopening breakfast, assume they will demand credits, withhold disputed net-45 invoices, or seek to exit; if occupancy disappoints, any soft-volume language lets them cut orders after you have staffed Tuesdays.</li>
+<li><em>Existing cafes:</em> Representing roughly one-third of revenue with only 30 days’ written notice, they can leave far faster than a six-month hotel obligation unwinds if Thu/Sat timing or quality slips.</li>
+<li><em>Landlord/neighbors:</em> Slipping past the 5:30 a.m. alley restriction to beat 6:15 a.m. invites a lease violation.</li>
+</ul>
+<p><strong>Least reversible commitment:</strong> Signing the six-month fixed-term offer as drafted—especially blind to exit, penalty, and payment clauses. It locks in Tuesday overhead, Saturday congestion, and a 45-day receivable hole regardless of whether the oven holds, Nadia stays, or the hotel succeeds. Passing or countering (smaller volume, later window, shorter term/trial, faster payment, oven-failure carve-out) keeps every option open.</p></div>
+</details>
+<details>
+<summary>Response 4 — Expansionist</summary>
+<div class="detail-body"><p>Treating this offer purely as a scheduling and cash strain overlooks its real prize: a flagship anchor account that can turn a neighborhood bakery hitting a ceiling into a downtown hospitality supplier.</p>
+<p><strong>Overlooked upside</strong></p>
+<ul>
+<li><strong>Brand halo and adjacent revenue.</strong> Unlike two neighborhood cafes, a boutique hotel puts your bread and croissants in front of travelers, corporate guests, and local diners daily (assumption: strong reopening traffic; actual occupancy is unknown). If the hotel takes off, the bigger payoff lies beyond the baseline ~9,360 croissants and ~3,120 loaves over 26 weeks: private events, banquets, lobby retail, and inbound inquiries from other downtown hotels, restaurants, or offices.</li>
+<li><strong>Activating dead overhead.</strong> The bakery currently stays closed Tuesdays while fixed costs persist (assumption: rent and equipment overhead apply regardless). Firing up Tuesday production for the hotel absorbs startup friction and lowers the marginal cost of selling Tuesday orders to your existing cafes or new weekday accounts.</li>
+<li><strong>A financing catalyst to break the capacity ceiling.</strong> Saturday is already near max on a 12-year-old deck oven with a worn steam generator ($4,500–$6,000 vs. $14,000 cash). If demand exceeds expectations, contracted hotel volume provides credible stability to pursue a credit line or equipment financing—bridging the 19–20 deliveries before the first per-delivery net-45 invoice comes due and funding proactive repair, expanded oven capacity, or an additional baker instead of staying small.</li>
+</ul>
+<p><strong>If it works better than expected</strong> A strong first quarter turns a tight trial into renewal leverage: higher or tiered pricing, catering exclusivity, menu attribution, and enough wholesale scale to build a deeper bench—making a possible departure by Nadia far easier to absorb or an opportunity to expand the team.</p>
+<p><strong>Smart framing and likely responses</strong> Counter Friday with an expansion-friendly &quot;yes, if&quot;: request menu credit, first right of refusal on hotel events/catering, shorter payment terms (net-15/30) or an initial deposit, and modest room on Saturday volume or the 6:15 a.m. drop window.</p>
+<ul>
+<li><strong>Hotel food manager:</strong> A next-month reopening and Friday deadline signal urgency and a preference for standout local quality. They are likely to grant co-branding, event first-refusal, or minor delivery tweaks rather than restart vendor sourcing—unless sharp volume cuts push them to a larger industrial supplier.</li>
+<li><strong>Existing cafes:</strong> Flagship association boosts perceived quality; they may even add Tuesday orders if Wed–Sat reliability holds.</li>
+</ul>
+<p><strong>Least reversible commitment</strong> Signing a rigid six-month fixed-rate/SLA contract before verifying unit margins, contract exit clauses, and actual hotel demand—or walking away outright and handing a marquee downtown account and its referral network to a competitor.</p></div>
+</details>
+<details>
+<summary>Response 5 — Executor</summary>
+<div class="detail-body"><p>Do not accept the six-month contract as proposed by Friday afternoon. On the supplied facts, the schedule cannot be executed reliably without first resolving capacity, loading, staffing, and contract-exit dependencies. Counter with a gated, smaller arrangement instead.</p>
+<p><strong>Operational feasibility tests</strong></p>
+<ul>
+<li><strong>Saturday capacity (fact):</strong> The 12-year-old deck oven is already near max capacity on Saturdays. Layering 120 croissants and 40 loaves atop retail, two cafes, and (May–October) the farmers’ market leaves no clear production margin unless proofing/retarder space or bake sequencing can absorb it (currently unknown).</li>
+<li><strong>Delivery corridor (fact):</strong> The lease bars alley loading before 5:30 a.m. With a ~15-minute one-way drive, only 30 minutes remain for loading, traffic, parking, unloading, and handoff to hit 6:15 a.m., returning ~6:30 a.m. at earliest—30 minutes before retail opens. Who runs cafe drops and opens the shop while someone drives is unknown; assume zero buffer until timed.</li>
+<li><strong>Tuesday startup and staffing (fact):</strong> Adding Tuesday shifts operations to six days (Tue–Sun), requiring oven startup and labor on a closed day. With only two full-time bakers and Nadia’s potential move next month (fact; likelihood and notice unknown), losing one baker turns a tight schedule into an unworkable one.</li>
+<li><strong>Cash and equipment risk (fact):</strong> Net-45 puts 19–20 deliveries (2,280–2,400 croissants; 760–800 loaves) out before the first invoice falls due. Meanwhile, a steam-generator failure would cost $4,500–$6,000 (32–43% of the $14,000 checking balance) plus days of downtime. Actual working-capital strain cannot be calculated without unit costs, payroll, rent, and cafe payment terms (unknown).</li>
+</ul>
+<p><strong>Least reversible commitment</strong> Signing a six-month fixed-supply contract lacking equipment-downtime carve-outs, late-delivery relief, or an exit clause. Existing cafes require 30 days’ written notice to alter orders, so Saturday capacity cannot be freed quickly without sacrificing reliable revenue (one-third of current total).</p>
+<p><strong>Likely hotel response</strong> Reopening food managers typically care most about reliable launch supply and predictability; they may push back on dropping Saturday or delaying the start. Assume they have more flexibility on operational friction that costs them less: a later delivery window (e.g., 6:45 a.m.), a 60–90 day trial, explicit oven-failure/force-majeure language, and faster payment terms (e.g., net-15 or bi-weekly invoicing). If they refuse both downtime carve-outs and any schedule flexibility, pass.</p>
+<p><strong>Practical first steps (before Friday afternoon)</strong></p>
+<ol>
+<li><strong>Verify execution numbers today:</strong> Calculate variable cost per croissant/loaf, Tuesday labor/utility cost, and who covers each morning route. Test Saturday deck-oven and cold-storage headroom; confirm what your lease permits for non-alley loading.</li>
+<li><strong>De-risk equipment:</strong> Call the repair tech for parts lead time and whether preventive steam-generator replacement can be scheduled during a planned Monday/Tuesday window.</li>
+<li><strong>Request the draft contract and send a bounded counteroffer Friday:</strong> Propose a <strong>60-day pilot</strong> with <strong>Tue/Thu only</strong> (or capped Saturday volume pending test), a <strong>6:45 a.m. delivery cutoff</strong> (unless front-door loading clears), <strong>net-15/per-delivery invoicing</strong>, and a <strong>written oven-downtime/exit clause</strong>. Leave cafe agreements untouched.</li>
+</ol></div>
+</details>
+
+  <h2>Full Blind Peer Reviews (Round 2, Verbatim)</h2>
+  <details>
+<summary>Blind Reviewer 1 — Order <code>12534</code> (<code>A=Response 1, B=Response 2, C=Response 5, D=Response 3, E=Response 4</code>) — Used</summary>
+<div class="detail-body"><p><strong>1. Strongest — D.</strong> D captures the coupled operational-and-cash squeeze with exact math: 5:30–6:15 a.m. minus the 15-min drive leaves 30 non-driving minutes and a 6:30 a.m. earliest return (~30 min before 7:00 opening); net-45 ships 19–20 deliveries (2,280–2,400 croissants, 760–800 loaves) before the first per-delivery invoice is due (longer if billed monthly); a $4,500–$6,000 repair eats 32.1%–42.9% of $14,000, leaving $8,000–$9,500. Uniquely, D integrates counterparties&#x27; incentives—especially the notice asymmetry (cafes generating ~1/3 of revenue exit in 30 days vs. a six-month lock-in), disputed-invoice withholding, and lease-breach risk.</p>
+<p><strong>2. Weakest &amp; unconventional claim — E.</strong> E assumes reopening demand, cafe Tuesday orders, and flagship halo effects while omitting the 5:30 a.m. alley ban, 30-day cafe notice, 1/3 cafe revenue share, and Saturday market overlap. It treats walking away as similarly irreversible to signing a rigid six-month SLA, and places Nadia&#x27;s departure after a strong Q1 despite news arriving next month. (Minor conflict in C: a planned Mon/Tue repair window clashes with &quot;a few days&quot; of downtime and Tue/Thu hotel deliveries.)</p>
+<p>E&#x27;s unconventional claim that would most change the decision is that the contract unlocks credit or equipment financing to bridge net-45 and add capacity. Against the brief, that fails on evidence and timing: margins, burn, credit access, volume floors, and hotel creditworthiness are unknown, and financing wouldn&#x27;t solve launch-month delivery or Nadia constraints.</p>
+<p><strong>3. Missed by all five.</strong> None flags hotel reopening-delay risk (staffing Tuesdays before launch), proposes requesting an extension past Friday to inspect the draft contract, or weighs local baker hiring time and Devon&#x27;s/owner workload with only Monday off.</p></div>
+</details>
+<details>
+<summary>Blind Reviewer 2 — Order <code>23145</code> (<code>A=Response 2, B=Response 3, C=Response 1, D=Response 4, E=Response 5</code>) — Used</summary>
+<div class="detail-body"><p><strong>1. Strongest response: B.</strong> B best integrates operational, cash, and stakeholder risks using accurate brief math: 30 non-driving minutes before 6:15 a.m. (returning ~6:30 a.m., 30 minutes before the 7:00 opening), 19–20 deliveries (2,280–2,400 croissants; 760–800 loaves) on per-delivery net-45, and a $4,500–$6,000 repair taking 32.1%–42.9% of the $14,000 balance ($8,000–$9,500 left). It treats the $1,200 market fee as sunk, maps hotel, cafe (one-third revenue, 30-day notice), and landlord responses, and avoids unverified assumptions.</p>
+<p><strong>2. Weakest assumption &amp; highest-impact unconventional claim:</strong> <strong>D</strong> relies on the weakest brief-grounded assumptions: omitting the 5:30–6:15 a.m. loading constraint, ~6:30 return crunch, cafe revenue exposure, and May–October market load, it assumes an unproven reopening hotel supports financing. (Secondary check: <strong>E</strong> assumes a &quot;Monday/Tuesday window&quot; covers &quot;a few days of downtime,&quot; and its 6:45 a.m. cutoff pushes earliest return to ~7:00 a.m.—at retail opening.)</p>
+<p><strong>D&#x27;s</strong> unconventional claim—that a <strong>flagship anchor account</strong> unlocks adjacent revenue (events, referrals) and equipment/credit financing—would most change the recommendation if true. Against the brief, it is unsupported: occupancy, margins, volume minimums, exit rights, and outside credit access are all unknown. Unproven upside cannot replace cash coverage for net-45 receivables or a 32.1%–42.9% oven hit.</p>
+<p><strong>3. Missed by all five:</strong> Local <strong>baker hiring difficulty/time-to-hire</strong> if Nadia leaves, <strong>how much of the six-month term overlaps May–October</strong> (setting peak-Saturday duration), and ongoing loss of <strong>Monday</strong> as the sole non-operating day for rest, prep, or maintenance (including Devon&#x27;s workload).</p></div>
+</details>
+<details>
+<summary>Blind Reviewer 3 — Order <code>34251</code> (<code>A=Response 3, B=Response 4, C=Response 2, D=Response 5, E=Response 1</code>) — Used</summary>
+<div class="detail-body"><p><strong>1. Strongest response: E.</strong> Where cited, all five match the brief&#x27;s math (30 non-driving minutes before 6:15 a.m.; 19–20 net-45 deliveries; $4,500–$6,000 = 32.1%–42.9% of $14,000). <strong>E</strong> has the sharpest reasoning: it shows why charging the cafes&#x27; wholesale rate misprices Tuesday startup and saturated Saturdays, weighs the sunk $1,200 fee and 30-day cafe notice asymmetry, and rebuilds terms around guaranteed surplus capacity—including dropping Tuesday or charging an off-day premium, which <strong>D</strong> overlooks. (Note: <strong>D</strong>&#x27;s proposed 6:45 a.m. cutoff returns the driver at ~7:00 a.m. at earliest, erasing the retail-opening buffer unless someone else opens.)</p>
+<p><strong>2. Weakest assumption &amp; unconventional claim: B.</strong> <strong>B</strong>&#x27;s weakest assumption is timing: it frames hotel volume as a financing catalyst bridging net-45 and treats a &quot;strong first quarter&quot; as buffering Nadia&#x27;s possible move. Against the brief, Nadia&#x27;s news and oven failure could hit <em>next month</em>, while margins, hotel creditworthiness, and lender appetite are unproven. <strong>B</strong>&#x27;s unconventional claim—that flagship halo unlocks banquets, events, and downtown referrals—would most flip the recommendation <em>if true</em>, yet the brief supplies no demand or margin evidence, and near-max Saturday oven capacity blocks extra volume without prior financing or backup capacity.</p>
+<p><strong>3. Missed by all five:</strong> None ask whether the draft imposes <strong>exclusivity barring other hotels</strong> (undercutting <strong>B</strong>&#x27;s referral upside) or <strong>late-payment suspension remedies</strong> if net-45 slips. All five also treat Nadia as the sole staffing risk and bundle both items, missing <strong>SKU splitting</strong> (croissants vs. loaves), <strong>Devon&#x27;s</strong> retention/hours, and local <strong>baker time-to-hire</strong>.</p></div>
+</details>
+<details>
+<summary>Blind Reviewer 4 — Order <code>45312</code> (<code>A=Response 4, B=Response 5, C=Response 3, D=Response 1, E=Response 2</code>) — Used</summary>
+<div class="detail-body"><ol>
+<li><strong>Strongest response: D.</strong></li>
+</ol>
+<p>D cuts straight to the core economic flaw: pricing the hotel at the cafe rate despite higher marginal cost (Tuesday closed-kitchen startup, near-max Saturday oven, and the 5:30 a.m. lease cap leaving 30 non-driving minutes). It verifies the key math accurately (19–20 net-45 deliveries = 2,280–2,400 croissants, 760–800 loaves; $4,500–$6,000 repair = 32%–43% of $14,000; $1,200 fee sunk; 30-day cafe notice asymmetry) and maps those constraints to priced, risk-allocated counteroffer terms. (B’s checklist is practical too, though its 6:45 a.m. cutoff pushes a 15-minute return onto the 7:00 a.m. opening, and multi-day repair downtime can overrun Mon–Tue.)</p>
+<ol>
+<li><strong>Weakest assumption &amp; unconventional claim: A.</strong></li>
+</ol>
+<p>A emphasizes Tuesday “dead overhead” without quantifying the unverified incremental startup, labor, and utility cost of opening a closed kitchen—and omits both the 5:30 a.m. lease cap and the 30-day cafe notice constraint. Its unconventional claim that would most change the recommendation is that contracted volume acts as a <strong>financing catalyst</strong> (enabling credit or equipment loans to bridge net-45 and fund expansion). Tested against the brief, this fails today: reserves/credit lines, revenue, burn, margins, hotel creditworthiness, and binding minimums are all unknown, and lenders rarely underwrite an unproven reopening contract before Friday’s deadline.</p>
+<ol>
+<li><strong>Missed by all five:</strong></li>
+</ol>
+<p>None note that sourdough and laminated croissants often require day-before prep—meaning 6:15 a.m. Tuesday delivery could pull labor into <strong>Monday</strong>, erasing the bakery’s only dark day (to verify). None also propose <strong>hotel pickup</strong> (or courier), eliminating the driver return collision without delaying delivery.</p></div>
+</details>
+<details>
+<summary>Blind Reviewer 5R — Attempt 2, Order <code>51423</code> (<code>A=Response 5, B=Response 1, C=Response 4, D=Response 2, E=Response 3</code>) — Used</summary>
+<div class="detail-body"><ol>
+<li><strong>Strongest: E.</strong> It connects cash, oven, loading, and staffing into one coupled failure mode rather than isolated risks. Its decision-critical math matches the brief: 30 non-driving delivery minutes (~6:30 a.m. earliest return), 19–20 deliveries (2,280–2,400 croissants; 760–800 loaves) before the first per-delivery net-45 invoice, and $4,500–$6,000 taking 32.1%–42.9% of $14,000 cash ($8,000–$9,500 left). E also nails exit asymmetry—cafes (~1/3 of revenue) can leave in 30 days while a six-month hotel obligation locks in—and the 5:30 a.m. lease-violation risk.</li>
+</ol>
+<ol>
+<li><strong>Weakest assumptions and key unconventional claim: C.</strong> C makes no calculation error (26-week volume and 19–20 delivery counts match the brief), but stacks unsupported strategic assumptions—treating unpriced, uninspected volume as margin-accretive while dropping the 5:30 a.m. lease constraint, 30-day cafe exposure, and downtime/exit clauses from its Friday counteroffer. <em>(Minor looseness in A: &quot;bi-weekly invoicing&quot; alone does not shorten net-45.)</em> C’s most recommendation-changing unconventional claim is that <strong>contracted hotel volume becomes a financing catalyst</strong> for a credit line or equipment loan, which would bridge net-45 and fund oven repair/capacity. Against the brief, that fails: margins, burn, credit access, volume minimums, and hotel creditworthiness are all unknown—hardly bankable before Friday.</li>
+</ol>
+<ol>
+<li><strong>Missed by all five:</strong> None checks whether <strong>Monday prep</strong> (dough mixing/lamination for 6:15 a.m. Tuesday sourdough and croissant delivery) erases the sole remaining off day, turning a six-day schedule into seven. None flags that <strong>May–October farmers’-market overlap</strong> duration is unknown, changing how long peak Saturday conflict lasts.</li>
+</ol></div>
+</details>
+  <details class="superseded">
+<summary>Superseded: Blind Reviewer 5 — Attempt 1 (packet defect, NOT sent to chair)</summary>
+<div class="detail-body"><p><strong>Blind Reviewer 5 — Attempt 1 (<code>ID-10</code>) — SUPERSEDED (single-slot packet defect: <code>response id=&quot;E&quot;</code> duplicated canonical Response 5 instead of Response 3)</strong></p>
+<p><em>(Note: E duplicates A verbatim; A is reviewed below.)</em></p>
+<p><strong>1. Strongest: B</strong> B has the sharpest reasoning and zero factual or math errors. It verifies the core figures (19–20 deliveries; 2,280–2,400 croissants and 760–800 loaves before first per-delivery net-45 due date; $4,500–$6,000 = 32%–43% of $14,000; 30 non-driving minutes), correctly labels the $1,200 market fee sunk, and frames net-45 as unsecured lending. Uniquely, it exposes why cafe-rate pricing assumes identical marginal cost despite Tuesday startup and near-max Saturday capacity, while catching missing volume floors, reserves, and exit clauses. (A/E gives a concrete Friday checklist, but its 6:45 a.m. cutoff pushes earliest return to ~7:00 a.m. retail opening, its &quot;Monday/Tuesday&quot; repair window understates &quot;a few days of downtime,&quot; and it skips creditworthiness, volume floors, and the sunk fee.)</p>
+<p><strong>2. Weakest error &amp; unconventional claim: C</strong></p>
+<ul>
+<li><strong>Error:</strong> C omits the 5:30 a.m. lease cap, 30-day cafe notice, Saturday market overlap, and oven downtime, and assumes Nadia&#x27;s departure can wait until after a &quot;strong first quarter&quot; when news arrives <em>next month</em>.</li>
+<li><strong>Unconventional claim:</strong> C claims contracted hotel volume enables a <strong>credit line or equipment financing</strong> to bridge net-45 and fund oven repair. Tested against the brief, this fails: margins, burn, reserves, hotel creditworthiness, and volume minimums are all unknown, and the hotel hasn&#x27;t reopened—unlikely to underwrite next month&#x27;s first 19–20 deliveries.</li>
+</ul>
+<p><strong>3. Missed by all five</strong> None flags <strong>Monday prep</strong> needed for Tuesday&#x27;s 6:15 a.m. sourdough/croissant drop (leaving potentially zero dark days) or <strong>backup oven/commissary rental</strong> (an explicit unknown) for downtime or Saturday overflow.</p></div>
+</details>
+
+  <h2>Full Chair Verdict (Round 3, Verbatim)</h2>
+  <details>
+    <summary>Show complete chair synthesis text</summary>
+    <div class="detail-body"><h4>Verdict: Do Not Accept the Six-Month Contract As Proposed by Friday</h4>
+<ul>
+<li><strong>Where the Council Agrees:</strong></li>
+<li><strong>Unanimous rejection of an unconditional &quot;yes&quot; on the proposed terms.</strong> All five advisors agree the bakery lacks the financial, contractual, and operational proof to sign a six-month fixed commitment by Friday afternoon.</li>
+<li><strong>The least reversible commitment is signing blind.</strong> Responses 1, 2, 3, and 5 converge on locking into a six-month obligation without verified exit rights, equipment-failure carve-outs, volume floors, or penalty caps as the highest-downside mistake. (Response 4 partially qualifies this, arguing walking away prematurely is also costly.)</li>
+<li><strong>Three structural squeezes compound each other (verified brief math):</strong></li>
+<li><em>Delivery corridor:</em> The 5:30 a.m. alley-loading lease ban leaves 45 minutes until the 6:15 a.m. deadline—minus the ~15-minute one-way drive leaves 30 minutes total for loading, traffic, parking, unloading, and handoff, with an earliest return around ~6:30 a.m. (~30 minutes before the 7:00 a.m. retail opening).</li>
+<li><em>Working-capital exposure:</em> Net-45 puts 19–20 deliveries (2,280–2,400 croissants; 760–800 loaves) out before the first per-delivery invoice is due (longer if billed monthly). A steam-generator failure ($4,500–$6,000) consumes 32.1%–42.9% of the $14,000 checking balance, leaving $8,000–$9,500 before payroll, rent, ingredients, or net-45 receivables.</li>
+<li><em>Counterparty notice asymmetry:</em> The two cafes (~1/3 of revenue) require 30 days&#x27; written notice to change or stop orders, so capacity cannot be reallocated quickly—and if hotel strain degrades cafe reliability, core revenue can exit far faster than a six-month hotel contract unwinds.</li>
+<li><strong>Missing unit economics and sunk-cost discipline:</strong> Unit prices, gross margins, Tuesday startup costs, monthly burn, outside reserves/credit, and hotel creditworthiness are all unknown. Responses 1, 2, 3, and 5 explicitly treat the $1,200 non-refundable farmers&#x27; market fee (~$46.15/Saturday over 26 Saturdays in May–October) as a sunk cost that should not anchor capacity decisions.</li>
+</ul>
+<ul>
+<li><strong>Where the Council Clashes:</strong></li>
+<li><strong>Downside protection vs. flagship growth thesis (Responses 1, 2, 3, 5 vs. Response 4):</strong> Most advisors treat the offer as a margin-unproven operational-and-cash trap transferring a reopening hotel&#x27;s startup risk onto the bakery&#x27;s balance sheet. <strong>Response 4</strong> dissents sharply, framing the hotel as a rare flagship anchor account that could generate brand halo, banquet/event revenue, downtown referrals, activation of idle Tuesday fixed overhead, and credible volume to secure credit or equipment financing. All five reviewers rated Response 4 weakest on current brief evidence—not because upside is impossible, but because it omits the 5:30 a.m. alley ban, 30-day cafe notice asymmetry, ~1/3 cafe revenue share, and May–October market overlap, assumes an unproven reopening contract is bankable <em>now</em>, and places Nadia&#x27;s possible move after &quot;a strong first quarter&quot; even though news arrives next month.</li>
+<li><strong>Which days to cut when restructuring (Response 5 vs. Response 1):</strong> Within the &quot;negotiate smaller&quot; camp, advisors disagree on which friction to remove first. <strong>Response 5</strong> proposes a 60-day pilot with <strong>Tue/Thu only</strong> (cutting or capping Saturday) to protect near-max Saturday oven capacity. <strong>Response 1</strong> argues for <strong>dropping Tuesday</strong> or charging an off-day premium, because waking up a closed kitchen expands active days from five (Wed–Sun) to six (Tue–Sun) at higher marginal cost than the cafe rate.</li>
+<li><strong>Refining Friday&#x27;s posture (counteroffer vs. hold/verify):</strong> Response 5 pushes a concrete Friday counteroffer package (60-day pilot, Tue/Thu, 6:45 a.m. cutoff, net-15, downtime/exit clause), while Responses 1, 2, and 3 caution against quoting <em>any</em> binding terms before inspecting the written draft contract and verifying unit margins, burn, and oven failure mechanics.</li>
+<li><strong>Market vs. hotel Saturdays:</strong> Most advisors treat protecting Saturday retail/cafes/market as a given; <strong>Response 2</strong> notes that even though the $1,200 fee is sunk, no profit comparison confirms market Saturdays outperform hotel Saturdays.</li>
+</ul>
+<ul>
+<li><strong>Blind Spots the Council Caught:</strong></li>
+<li><strong>Monday prep could eliminate the sole off day (Reviewers 4 &amp; 5):</strong> Sourdough fermentation and laminated croissants often require day-before prep—meaning a 6:15 a.m. Tuesday delivery could pull labor into Monday, turning a six-day schedule into seven (to verify with the owner&#x27;s actual production cycle).</li>
+<li><strong>Defects in Response 5&#x27;s proposed counteroffer (Reviewers 1–5):</strong></li>
+<li>Shifting the cutoff to <strong>6:45 a.m.</strong> pushes the earliest 15-minute return to <strong>~7:00 a.m.</strong>, colliding with retail opening unless someone else opens the shop (Reviewers 2, 3, 4).</li>
+<li>Scheduling preventive steam-generator replacement in a <strong>&quot;Monday/Tuesday window&quot;</strong> clashes with both &quot;a few days of downtime&quot; and Tuesday/Thursday hotel deliveries (Reviewers 1, 2, 4).</li>
+<li><strong>&quot;Bi-weekly invoicing&quot;</strong> alone does not shorten a <strong>net-45</strong> payment clock (Reviewer 5).</li>
+<li><strong>Alternative delivery bypass — hotel pickup or courier (Reviewer 4):</strong> Having the hotel pick up or using a courier eliminates the 5:30–6:15 a.m. driver return collision without delaying breakfast delivery.</li>
+<li><strong>Missing draft-contract traps (Reviewers 1 &amp; 3):</strong> None of the five checked for <strong>exclusivity clauses</strong> barring other downtown hotels (which would undercut Response 4&#x27;s referral upside), <strong>late-payment suspension remedies</strong> if net-45 slips, <strong>hotel reopening-delay risk</strong> (staffing Tuesdays before revenue starts), or <strong>requesting an extension past Friday</strong> to inspect the draft contract.</li>
+<li><strong>Staffing and SKU granularity (Reviewers 1, 2, 3, 5):</strong> All five treat Nadia as the sole staffing risk and bundle both products. Reviewers flagged <strong>SKU splitting</strong> (croissants vs. loaves), <strong>Devon&#x27;s retention/workload</strong> and the owner&#x27;s hours with only Monday off, <strong>local baker hiring time/difficulty</strong> if Nadia leaves, and <strong>how much of the six-month term overlaps May–October</strong> (determining how long peak Saturday market conflict lasts).</li>
+<li><strong>Unconventional claim worth testing (Response 4):</strong> All five reviewers flagged the claim that <em>contracted hotel volume acts as a flagship growth and financing catalyst</em> (unlocking events, referrals, and credit/equipment loans) as the one argument that would flip the verdict <em>if true</em>. Tested against the brief, it fails today—margins, burn, credit access, binding volume floors, and hotel creditworthiness are all unknown, and lenders rarely underwrite an unproven reopening contract before Friday. Keep it as upside to preserve (no exclusivity, event first-refusal, menu credit), not as collateral funding launch-month risk.</li>
+</ul>
+<ul>
+<li><strong>The Recommendation:</strong></li>
+</ul>
+<p><strong>Decline to accept the six-month contract as proposed by Friday afternoon. Request the written draft contract and a brief extension first—or, if the hotel requires an immediate directional answer, respond with a conditional &quot;no to the draft terms, open to scoping a smaller pilot&quot; rather than signing or slamming the door.</strong> Proceeding with <em>any</em> binding hotel supply agreement remains <strong>conditional</strong> on five decisive gates (a proposal to investigate is not approval to proceed):</p>
+<ol>
+<li><strong>Positive incremental margin:</strong> Verify wholesale price minus variable costs, Tuesday startup labor/utilities/overtime, and delivery cost. Do not assume the cafe wholesale rate clears Tuesday or Saturday marginal cost.</li>
+<li><strong>Cash survivability under failure:</strong> Confirm monthly burn, reserves/credit lines, and cafe payment terms. Replace net-45 with shorter terms (e.g., net-7/net-15), an upfront deposit, or confirmed credit coverage so 19–20 deliveries plus a $4,500–$6,000 repair cannot break checking cash.</li>
+<li><strong>Executable delivery and legal loading:</strong> Time the 5:30–6:15 a.m. route, verify whether the lease bans <em>all</em> pre-5:30 loading or only the back alley, and test <strong>hotel pickup/courier</strong> or a later drop cutoff <em>only</em> if retail opening is covered by another staffer.</li>
+<li><strong>Oven and schedule feasibility:</strong> Confirm with the repair tech whether steam failure halts baking outright or only degrades quality, and parts lead time; identify Saturday&#x27;s true bottleneck (oven space, prep space, or labor); verify whether Monday prep erases the last rest day; and quantify May–October market overlap and backup staffing/time-to-hire if Nadia leaves (plus Devon&#x27;s load).</li>
+<li><strong>Balanced written contract:</strong> Require a shorter trial (e.g., 60 days) or mutual exit right, explicit equipment-failure/force-majeure relief without SLA penalties, clear volume minimums (not occupancy-swing risk), late-payment suspension rights, and <strong>no exclusivity</strong>—preserving Response 4&#x27;s upside (menu attribution, first refusal on events) without uncompensated risk.</li>
+</ol>
+<p><em>Decisive choice rules:</em></p>
+<ul>
+<li><strong>If the hotel refuses both cash/downtime protections and schedule flexibility,</strong> pass outright.</li>
+<li><strong>Where evidence cannot yet settle the exact pilot shape</strong> (Tue/Thu only vs. Wed–Sat/dropping Tuesday vs. SKU-splitting croissants vs. loaves), the decisive check is <strong>comparing net contribution margin per delivery day and per SKU against the real bottleneck</strong> (including checking market vs. hotel Saturday profit rather than defending the sunk $1,200 fee).</li>
+<li><strong>Reasoning over vote count:</strong> Reviewers favored Response 3 (3 of 5) and Response 1 (2 of 5) for accurate brief math and sharper risk/pricing logic; this verdict integrates Response 3&#x27;s coupled failure/asymmetry analysis with Response 1&#x27;s marginal-cost repricing, Response 2&#x27;s diagnostic verification questions, and Response 4&#x27;s upside <em>only</em> as non-binding optionality.</li>
+</ul>
+<ul>
+<li><strong>The One Thing to Do First:</strong></li>
+</ul>
+<p><strong>Today, ask the hotel food manager for the full written draft contract and a short extension past Friday afternoon to review it</strong> (noting that you want to explore a workable structure once you see the draft&#x27;s payment, volume, penalty, and exit terms). That single step immediately eases the artificial deadline, forces hidden legal/financial exposure onto the page, and tests whether the hotel is a flexible partner or offloading reopening risk—before you quote prices or commit kitchen days.</p>
+<p><em>(Process note: Per the packet&#x27;s execution limits, Reviewer 5&#x27;s first attempt had a duplicate-slot packet defect and was superseded by a fresh replacement run (<code>51423</code>) used in this synthesis. All figures above come strictly from the supplied brief and peer reviews; no external benchmarks or new derived numbers were introduced.)</em></p></div>
+  </details>
+
+  <h2>Verification, Dispatch Summary &amp; Deviations</h2>
+  <details>
+    <summary>Coordinator Verification Notes</summary>
+    <div class="detail-body"><p>All decision-critical numbers, ratios, dates, and attribution claims were deterministically verified after Round 3 using <code>python3</code> and verbatim text comparison against the brief and returned analyses. Worker texts above are preserved verbatim and unchanged.</p>
+<ul>
+<li><strong>Verified arithmetic (no errors found in any advisor, valid review, or chair output):</strong></li>
+<li>Weekly hotel volume: <code>3 × 120 = 360</code> croissants, <code>3 × 40 = 120</code> loaves.</li>
+<li>26-week (~6-month) hotel volume: <code>9,360</code> croissants, <code>3,120</code> loaves.</li>
+<li>Alley-loading window <code>5:30–6:15 a.m.</code>: <code>45</code> minutes total; minus <code>15</code>-minute one-way drive = <code>30</code> minutes non-driving buffer; earliest return <code>6:30 a.m.</code> (<code>30</code> minutes before <code>7:00 a.m.</code> opening). Response 5&#x27;s proposed <code>6:45 a.m.</code> cutoff + <code>15</code>-minute return = <code>7:00 a.m.</code> earliest return.</li>
+<li>Net-45 lag: <code>45 / 7 = 6.43</code> weeks. Across all seven possible starting weekdays (Mon–Sun), a 45-day window contains <code>19</code> or <code>20</code> Tue/Thu/Sat deliveries (<code>2,280–2,400</code> croissants, <code>760–800</code> loaves).</li>
+<li>Steam generator replacement vs. <code>$14,000</code> checking balance: <code>$4,500 / $14,000 = 32.1%</code> (<code>$9,500</code> left); <code>$6,000 / $14,000 = 42.9%</code> (<code>$8,000</code> left).</li>
+<li>Farmers&#x27; market fee amortized over <code>26</code> Saturdays: <code>$1,200 / 26 = $46.15/Saturday</code>.</li>
+<li>Cafe share: <code>1/3 ≈ 33.3%</code>.</li>
+<li><strong>Verified reviewer tallies:</strong></li>
+<li>Strongest picks: Response 3 (Contrarian) — 3 reviewers (<code>1, 2, 5R</code>); Response 1 (First Principles Thinker) — 2 reviewers (<code>3, 4</code>).</li>
+<li>Weakest on brief evidence: Response 4 (Expansionist) — all 5 reviewers (<code>1, 2, 3, 4, 5R</code>).</li>
+<li><strong>Qualification / minor Chair attribution slip (does not undermine the recommendation):</strong></li>
+<li>The chair wrote under <em>Where the Council Agrees</em>: <em>&quot;Responses 1, 2, 3, and 5 explicitly treat the $1,200 non-refundable farmers&#x27; market fee (~$46.15/Saturday over 26 Saturdays in May–October) as a sunk cost that should not anchor capacity decisions.&quot;</em> Checking verbatim advisor text shows only <strong>Responses 1, 2, and 3</strong> explicitly mention the <code>$1,200</code> fee or label it sunk; <strong>Response 5</strong> mentions the May–October farmers&#x27; market as Saturday load but does <strong>not</strong> mention <code>$1,200</code> or &quot;sunk&quot;. The <code>$46.15/Saturday</code> amortization figure originated in the shared brief, not in individual advisor answers.</li>
+<li>Minor nuance: In <em>Where the Council Agrees</em>, &quot;volume floors&quot; appears in Responses 1, 2, and 3 (not Response 5), and &quot;penalty caps&quot; summarizes Responses 2, 3, and 5 referencing penalties/late-delivery relief.</li>
+</ul></div>
+  </details>
+  <details>
+    <summary>Deviations from Method &amp; Isolation Limits</summary>
+    <div class="detail-body">
+      <ol>
+<li><strong>Single-slot packet defect in Round 2 (corrected via single replacement):</strong> In <code>Blind Reviewer 5</code> Attempt 1 (<code>ID-10</code>, order <code>51423</code>), <code>&lt;response id=&quot;E&quot;&gt;</code> accidentally duplicated canonical <code>Response 5</code> instead of canonical <code>Response 3</code>. Attempt 1 was preserved verbatim in this transcript, marked superseded, and withheld from the chair. One fresh replacement (<code>Blind Reviewer 5R</code>, Attempt 2, <code>ID-11</code>) ran with the corrected <code>51423</code> packet (<code>A=5, B=1, C=4, D=2, E=3</code>) and supplied the only Attempt 2 review sent to the chair. Within the one-replacement-per-slot rule.</li>
+<li><strong>Externally supplied shuffle seed:</strong> The canonical <code>1–5</code> assignment (<code>First Principles Thinker, Outsider, Contrarian, Expansionist, Executor</code>) and seed (<code>155563707479046</code>) were supplied externally by the requester rather than generated inside this session. Kept private from all workers.</li>
+<li><strong>Ambient instruction boundary:</strong> Google Antigravity automatically loads ambient workspace/user rules under <code>&lt;user_rules&gt;</code> even when custom agent definitions specify <code>tools: []</code>, <code>mcpServers: []</code>, <code>skills: []</code>, and <code>commandExecutionPolicy: off</code>. Disclosed here and in the chair packet.</li>
+</ol>
+      <p style="margin-top: 10px;"><strong>Dispatch summary:</strong> 5 Round 1 advisors (concurrent batch), 5 valid Round 2 blind reviewers (balanced non-cyclic orders <code>12534</code>, <code>23145</code>, <code>34251</code>, <code>45312</code>, <code>51423</code>; 1 defective Attempt 1 superseded and replaced by Attempt 2), 1 Round 3 chair. All ran with <code>Model: "inherit"</code> (Gemini Helium (High)) on isolated role definitions (<code>tools: []</code>, <code>mcpServers: []</code>, <code>skills: []</code>, <code>commandExecutionPolicy: off</code>).</p>
+    </div>
+  </details>
+
+  <footer>
+    Saved locally alongside matching Lite transcript <code>council-transcript-20261219T011656Z.md</code>. Contains no private file paths or external references. Evidence restricted to the supplied case.
+  </footer>
+</div>
+</body>
+</html>

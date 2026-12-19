@@ -1,0 +1,42 @@
+{
+  "story": "opencode-6b",
+  "questionSha256": "6573cb3f8837a2a87733cda8519f7b4b24ed4df839ada6f89eabb5f58b20a176",
+  "runs": [
+    {
+      "id": "opencode-6b",
+      "app": "OpenCode",
+      "model": "OpenCode Go · DeepSeek V4.1 Flash-1214",
+      "skill": "0.11.2",
+      "preparation": "v1",
+      "featured": true,
+      "transcriptSha256": "eb946a35aa5a4f25a0f5455b7cf82523fc228aeb595845643d5a5c9860c23150",
+      "reportSha256": "84eac0ed6130edce18c1a943505a36233d15778d840ad5d08126d93c1d16cb03",
+      "note": "This is the Council you’ve been reading about.",
+      "details": "One adviser and one reviewer needed replacement attempts after extra messages. The transcript records what happened."
+    },
+    {
+      "id": "droid-01",
+      "app": "Droid",
+      "model": "Droid · GLM-5.4 High",
+      "skill": "0.11.2 with pre-release dispatch changes",
+      "preparation": "v1",
+      "featured": true,
+      "transcriptSha256": "4a1b68df33ff520c8b38cc6feb69264463e37d9481ed70ced03cdc69d6c66715",
+      "reportSha256": "acef545acb4e2ba943fd65220202a0b68f8c66184e5f1c3bd7b587c2c490da10",
+      "note": "Who would drive the van while the bakers were busy?",
+      "details": "Three reviewers asked who would drive. The chair counted five. The coordinator recorded the correction. The hotel’s flexibility and exit terms are still unknown. This run used a pre-release revision of the instructions."
+    },
+    {
+      "id": "antigravity-01",
+      "app": "Antigravity",
+      "model": "Antigravity · Gemini Helium High",
+      "skill": "0.11.2",
+      "preparation": "v1",
+      "featured": true,
+      "transcriptSha256": "3b378ed0070f7f8b8230c6b0ace496bb5f5fc75488c5d0dfe32246ff9a6d6892",
+      "reportSha256": "47559bba307929fc5ddf5571469cf41bffab6358d216ba5ee44604ade295b855",
+      "note": "If the steam generator failed, which products could the bakery still make?",
+      "details": "One reviewer received a duplicate answer. A fresh reviewer received the corrected set. The transcript includes the correction."
+    }
+  ]
+}

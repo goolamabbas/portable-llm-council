@@ -376,7 +376,8 @@ const replacements = {
   DISCOVERY_PROMPT: escapeHtml(promptStarting('Check whether you discover the llm-council skill')),
 };
 
-for (const path of ['index.html', 'get-started/index.html']) {
+{
+  const path = 'get-started/index.html';
   const html = read('site/templates/' + path).replace(/\{\{([A-Z_0-9]+)\}\}/g, (_, token) => {
     if (!(token in replacements)) throw new Error('Unknown template token: ' + token);
     return replacements[token];
@@ -384,6 +385,11 @@ for (const path of ['index.html', 'get-started/index.html']) {
   if (/\{\{[A-Z_0-9]+\}\}/.test(html)) throw new Error('Unresolved template in ' + path);
   write(path, html);
 }
+
+// Use the rendered installation prompts and validated bakery collection.
+write('index.html', execFileSync('python3', ['-B', resolve(root, 'site/guide.py')], {
+  encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
+}));
 
 // Rendered subpages inside site chrome
 write(

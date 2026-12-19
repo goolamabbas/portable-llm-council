@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Council Report — Hotel Wholesale Contract</title>
+<style>
+  :root {
+    --ink: #17211c;
+    --muted: #56635b;
+    --paper: #f5f1e8;
+    --card: #fffdf8;
+    --line: #d8d0bf;
+    --accent: #24563f;
+    --accent-soft: #e3efe7;
+    --warn: #8a4b0f;
+    --warn-soft: #fff1dd;
+    --shadow: 0 10px 30px rgba(23, 33, 28, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  .wrap { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+  .hero {
+    background: linear-gradient(135deg, #173b2c, #285b43 58%, #3c6f51);
+    color: #fffdf6;
+    padding: 42px 0 34px;
+  }
+  .eyebrow { margin: 0 0 8px; text-transform: uppercase; letter-spacing: .14em; font-size: .76rem; font-weight: 700; opacity: .86; }
+  h1 { margin: 0; font-size: clamp(1.7rem, 4.6vw, 3rem); line-height: 1.12; max-width: 850px; letter-spacing: -.02em; }
+  .lede { max-width: 780px; margin: 14px 0 0; font-size: 1.02rem; opacity: .94; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .badge { display: inline-block; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); font-size: .8rem; }
+  .badge.ok { background: #e5f4e9; color: #183f2b; border-color: transparent; font-weight: 700; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0 2px; }
+  nav.toc a { color: var(--accent); text-decoration: none; font-size: .88rem; font-weight: 650; border-bottom: 1px solid transparent; }
+  nav.toc a:hover { border-color: currentColor; }
+  main { padding: 22px 0 60px; }
+  section { margin-top: 24px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: clamp(18px, 3vw, 30px);
+    box-shadow: var(--shadow);
+  }
+  .verdict { border-left: 7px solid var(--accent); }
+  .kicker { margin: 0 0 6px; color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  h2 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.8vw, 2rem); line-height: 1.2; letter-spacing: -.01em; }
+  h3 { margin: 24px 0 8px; font-size: 1.1rem; line-height: 1.25; }
+  h4 { margin: 18px 0 6px; font-size: .98rem; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 8px 0 14px; padding-left: 1.25rem; }
+  li { margin: 5px 0; }
+  .decision-line { font-size: clamp(1.08rem, 2.2vw, 1.3rem); line-height: 1.45; font-weight: 750; color: #123d2b; margin: 10px 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  .mini { background: var(--accent-soft); border-radius: 12px; padding: 13px 15px; }
+  .mini strong { display: block; color: #153c2b; }
+  .warnbox { background: var(--warn-soft); border: 1px solid #e9c899; border-radius: 12px; padding: 13px 15px; margin-top: 16px; }
+  .warnbox strong { color: var(--warn); }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; background: #fffefa; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #e8e0d2; }
+  th { background: #eef3ee; color: #1e4634; font-size: .8rem; letter-spacing: .03em; text-transform: uppercase; }
+  tr:last-child td { border-bottom: 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background: #f0ece2; border-radius: 5px; padding: 1px 5px; white-space: normal; overflow-wrap: anywhere; }
+  details { border: 1px solid var(--line); border-radius: 12px; background: #fffefa; margin: 10px 0; overflow: hidden; }
+  details[open] { box-shadow: 0 5px 16px rgba(23,33,28,.05); }
+  summary { cursor: pointer; padding: 13px 16px; font-weight: 750; color: #173b2c; background: #f2f6f1; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; font-size: 1.2rem; line-height: 1; color: var(--accent); }
+  details[open] > summary::after { content: "–"; }
+  .detail-body { padding: 15px 16px 18px; }
+  .answer p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: #e6eee8; color: #234b36; font-size: .72rem; font-weight: 700; vertical-align: 1px; }
+  .tag.warn { background: #fff0d8; color: #7a4207; }
+  .small { color: var(--muted); font-size: .88rem; }
+  .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: start; }
+  .callout { border-left: 4px solid #c28b3e; padding: 2px 0 2px 14px; margin: 12px 0; }
+  .bottom { margin-top: 28px; }
+  footer { padding: 20px 0 40px; color: var(--muted); font-size: .82rem; }
+  a { color: var(--accent); }
+  @media (max-width: 760px) {
+    .wrap { width: min(100% - 22px, 1120px); }
+    .grid, .split { grid-template-columns: 1fr; }
+    .hero { padding-top: 30px; }
+    .card { border-radius: 14px; padding: 16px; }
+    table { font-size: .84rem; }
+    th, td { padding: 8px 9px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .hero { background: #173b2c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card { box-shadow: none; break-inside: avoid; }
+    details { break-inside: avoid; }
+    nav.toc { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">LLM Council · Decision report</p>
+    <h1>Hotel wholesale contract: accept, decline, or counter?</h1>
+    <p class="lede">Five independent advisor perspectives, five blind peer reviews, and one separate chair synthesized the bakery’s capacity, cash, equipment, staffing, and existing commitments.</p>
+    <div class="badges">
+      <span class="badge ok">Status: Complete</span>
+      <span class="badge">Run: 2026-12-19T00:00:00Z</span>
+      <span class="badge">Lite record</span>
+      <span class="badge">Seed 155563707479046</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Report sections">
+    <a href="#verdict">Verdict</a>
+    <a href="#question">Question</a>
+    <a href="#math">Numbers</a>
+    <a href="#agreement">Agreement</a>
+    <a href="#clashes">Clashes</a>
+    <a href="#blindspots">Blind spots</a>
+    <a href="#recommendation">Recommendation</a>
+    <a href="#first">First step</a>
+    <a href="#mapping">Lens map</a>
+    <a href="#advisors">Advisor answers</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#verification">Verification</a>
+    <a href="#method">Method</a>
+  </nav>
+</div>
+
+<main class="wrap">
+  <section id="verdict" class="card verdict">
+    <p class="kicker">Decision at a glance</p>
+    <h2>Counter with a short paid trial — and be ready to decline</h2>
+    <p class="decision-line">Do not sign the full six-month, three-delivery contract as offered. Do not decline the relationship outright. Propose a written, capacity-backed paid trial of one or two non-Saturday deliveries for four to eight weeks, with any six-month commitment contingent on validation. If the hotel insists on the full commitment before those checks are complete, decline.</p>
+    <div class="grid">
+      <div class="mini"><strong>Why not accept now?</strong>Saturday is already near oven capacity; Tuesday adds a new operating day; Nadia may leave; the oven may fail; and net-45 requires financing deliveries before payment. Price, margin, and capacity data are missing.</div>
+      <div class="mini"><strong>Why not decline now?</strong>A capped trial is reversible and preserves the relationship if the hotel will accept one. The extra volume could matter if the hotel succeeds.</div>
+      <div class="mini"><strong>Hard boundary</strong>No binding six-month volume, permanent hire, oven purchase, or cafe notice until contribution, cash cycle, peak capacity, staffing without Nadia, and contract terms are validated.</div>
+      <div class="mini"><strong>What would change the answer</strong>Verified positive contribution after incremental cost, a fundable net-45 cash cycle, demonstrated Saturday headroom, and a workable staffing and oven-contingency plan.</div>
+    </div>
+    <div class="warnbox"><strong>Coordinator qualification:</strong> The returned analyses contain a few overstatements and one window-arithmetic slip, preserved in the transcript. The verified window is 45 minutes total from 5:30 to 6:15, leaving 30 minutes after the 15-minute drive. Market-season overlap is not established. Tuesday is not “free” capacity. These do not change the recommendation.</div>
+  </section>
+
+  <section id="question" class="card">
+    <p class="kicker">The decision</p>
+    <h2>What the owner asked</h2>
+    <p>The bakery has two full-time bakers, a part-time counter helper, a Wednesday–Sunday retail shop opening at 7:00 a.m., two cafe delivery accounts representing about one-third of revenue, and a May–October Saturday farmers’ market whose $1,200 fee is already sunk. A hotel offers a six-month order—<strong>120 croissants and 40 loaves on Tuesday, Thursday, and Saturday, delivered by 6:15 a.m., at the cafes’ wholesale rate, net-45</strong>—and wants an answer Friday afternoon.</p>
+    <details>
+      <summary>Original question, verbatim</summary>
+      <div class="detail-body">
+        <p>I run a small sourdough and pastry bakery with two full-time bakers, Devon and Nadia, and one part-time counter helper. Our retail shop is open Wednesday through Sunday starting at 7:00 a.m., and we already deliver to two neighborhood cafes every Wednesday through Saturday morning under simple agreements that require 30 days' written notice if I want to change or stop the orders. Those two cafes make up about a third of my revenue. I also run a Saturday farmers' market stand from May through October and already paid the $1,200 non-refundable fee for this season. Yesterday the food manager at a boutique hotel reopening downtown next month offered me a six-month contract for 120 croissants and 40 loaves every Tuesday, Thursday, and Saturday, delivered by 6:15 a.m. The hotel is about a 15-minute drive away, and they're offering the same wholesale rate I give the cafes, paid net-45. They want an answer by Friday afternoon. My shop is in the ground floor of an apartment building, and my lease says no loading vans or rolling racks in the back alley before 5:30 a.m. On top of that, Saturdays are already near max capacity for our 12-year-old deck oven, and Tuesdays would mean firing up the kitchen and bringing someone in on a day we're normally closed. Last month my repair tech warned me the oven's steam generator is wearing out—it could last another year or quit next month, and replacing it would cost roughly $4,500 to $6,000 plus a few days of downtime. I have about $14,000 in the business checking account right now. Also, Nadia told me two weeks ago that her partner applied for a job out of state and expects to hear back next month, though nothing is settled. I'd really like the steady volume, especially if the hotel takes off, but I'm not sure whether to say yes, turn it down, or try to negotiate something smaller. How would you approach this?</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="math" class="card">
+    <p class="kicker">Checked arithmetic</p>
+    <h2>The numbers that frame the choice</h2>
+    <p class="small">All derived figures were computed before dispatch and written to <code>math.txt</code>; the command run was exactly <code>/usr/bin/bc &lt; math.txt</code>. The 26-week illustration is not a stated contract duration; the brief gives only “six months.”</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Measure</th><th>Calculation</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Items per delivery</td><td>120 croissants + 40 loaves</td><td>160 items</td></tr>
+          <tr><td>Weekly croissants</td><td>120 × 3 days</td><td>360</td></tr>
+          <tr><td>Weekly loaves</td><td>40 × 3 days</td><td>120</td></tr>
+          <tr><td>Weekly items</td><td>160 × 3 days</td><td>480</td></tr>
+          <tr><td>Illustrative six-month delivery runs</td><td>3 per week × 26 weeks</td><td>78 runs</td></tr>
+          <tr><td>Illustrative six-month volume</td><td>480 items × 26 weeks</td><td>12,480 items (9,360 croissants + 3,120 loaves)</td></tr>
+          <tr><td>Oven replacement share of cash</td><td>$4,500–$6,000 ÷ $14,000</td><td>32.1428%–42.8571%; leaves $9,500–$8,000</td></tr>
+          <tr><td>Market fee share of cash</td><td>$1,200 ÷ $14,000</td><td>8.5714%; sunk</td></tr>
+          <tr><td>Delivery window</td><td>5:30 a.m. to 6:15 a.m. = 45 min; less 15-min drive</td><td>30 minutes for loading, unloading/handoff, and buffer</td></tr>
+          <tr><td>Latest departure for exact 6:15 arrival</td><td>6:15 a.m. minus 15 minutes</td><td>6:00 a.m.</td></tr>
+          <tr><td>Net-45 timing</td><td>Invoice date + 45 days</td><td>No dollar amount computable without price and invoice cadence</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><strong>Key gap:</strong> the brief supplies no unit prices, margins, production capacity, loading times, contract terms, or exact contract dates. Those are decision-critical unknowns, not assumptions the council could fill in.</div>
+  </section>
+
+  <section id="agreement" class="card">
+    <p class="kicker">Chair synthesis · 1 of 5</p>
+    <h2>Where the Council Agrees</h2>
+    <ul>
+      <li><strong>Do not accept the six-month, three-delivery contract as offered on Friday, and do not decline the relationship outright.</strong> The defensible course is a written, capacity-backed counteroffer for a short paid trial, with full commitment contingent on demonstrated performance.</li>
+      <li><strong>Signing the full contract is the least reversible step.</strong> It could later force a permanent hire, an oven purchase, or a 30-day written notice to one of the cafes that together provide about a third of revenue. The $1,200 farmers’ market fee is sunk and should not influence the reply.</li>
+      <li><strong>Unverified economics and capacity must be settled before commitment:</strong> item-level contribution after extra labor and delivery; weekly and Saturday batch headroom; who prepares, loads, drives, unloads, and still opens retail or runs the market; a plan that survives Nadia’s possible departure; and a cash schedule covering outlays until net-45 collections arrive.</li>
+      <li><strong>Replacement of the steam generator would use roughly 32%–43% of cash</strong> before downtime losses. The delivery window is workable but tight: 45 minutes from the earliest permitted 5:30 a.m. loading to the 6:15 deadline, leaving 30 minutes after the 15-minute drive for loading, unloading, handoff, and delay. A first net-45 receipt comes roughly six to seven weeks after first delivery.</li>
+      <li><strong>Propose a paid four-to-eight-week trial limited initially to one or two non-Saturday deliveries,</strong> with a volume cap, acceptance standards, delivery tolerance, termination rights for convenience or equipment failure, and no exclusivity or auto-renewal. Add Saturday or scale only after a timed peak-capacity run shows headroom without displacing retail, cafe, or market sales.</li>
+      <li><strong>If the hotel demands the full six-month, three-day commitment before those checks are complete, decline.</strong> Do not give cafe notice, make a permanent hire, or order a replacement oven to create room for the contract.</li>
+    </ul>
+  </section>
+
+  <section id="clashes" class="card">
+    <p class="kicker">Chair synthesis · 2 of 5</p>
+    <h2>Where the Council Clashes</h2>
+    <ul>
+      <li><strong>Is Tuesday cheap capacity or a costly added operating day?</strong> One strand treated Tuesday as low-cost because the bakery is normally closed. The brief instead says serving Tuesday requires firing the kitchen and bringing someone in. Its incremental cost is unknown and may be material, so Tuesday should not be presumed either free or the best pilot day.</li>
+      <li><strong>Is the hotel a platform for wider wholesale growth?</strong> It could become a reference account for banquets, event orders, or additional lodging customers, and one answer treated that as a low-cost option. That upside is plausible but unevidenced: no adjacent demand, route compatibility, or referral value is supplied. It justifies preserving expansion rights in a pilot, not assuming six months now.</li>
+      <li><strong>How hard should the bakery bargain on price and payment?</strong> Some would seek higher prices, a deposit, or faster payment; others would retain the offered rate and net-45 if the numbers support it. Negotiating payment terms is reasonable, but the decisive test is positive contribution plus a fundable cash cycle. If those fail at the offered rate, better terms need to be material enough to change the result.</li>
+      <li><strong>Should the pilot begin Tuesday/Thursday, or simply on whichever non-Saturday day has headroom?</strong> Tuesday creates a new operating day; Thursday may be less disruptive because the bakery already operates and delivers then. Neither is established as feasible without a production and delivery check.</li>
+    </ul>
+  </section>
+
+  <section id="blindspots" class="card">
+    <p class="kicker">Chair synthesis · 3 of 5</p>
+    <h2>Blind Spots the Council Caught</h2>
+    <ul>
+      <li><strong>The actual contract calendar was never mapped.</strong> The exact six-month start and end dates must be requested because they determine whether, and for how many Saturdays, the hotel term overlaps the May–October market.</li>
+      <li><strong>The 5:30 restriction governs back-alley loading, not necessarily every loading method.</strong> Front-street loading, staging a vehicle elsewhere, or lawful preloading were not tested. The constraint should be verified rather than assumed.</li>
+      <li><strong>Capacity needs an opportunity-cost test.</strong> Hotel contribution per scarce oven-hour or batch should be compared with the contribution displaced from retail, market, or cafe production, especially on Saturdays. “Near maximum” is not a headroom number.</li>
+      <li><strong>The staffing plan must be integrated across every obligation:</strong> overnight or early prep, hotel run, existing cafe deliveries, retail opening, and market setup, including a scenario without Nadia.</li>
+      <li><strong>Some analyses misplaced the drive time or assumed market overlap.</strong> The corrected window leaves 30 minutes after the drive. Market overlap must be established from contract dates.</li>
+      <li><strong>The adjacent-channel upside is worth testing only as an option.</strong> If the hotel succeeds, expansion or referral demand could change the investment case, but no evidence currently supports paying for that capacity in advance.</li>
+    </ul>
+  </section>
+
+  <section id="recommendation" class="card verdict">
+    <p class="kicker">Chair synthesis · 4 of 5</p>
+    <h2>The Recommendation</h2>
+    <p class="decision-line">Do not accept the contract as offered, and do not decline outright. Submit a written counteroffer for a short paid trial—initially one or two non-Saturday deliveries over four to eight weeks—with the six-month contract contingent on validation of margin, cash, capacity, staffing, and contract terms. Decline if the hotel requires the full six-month, three-delivery commitment before those validations.</p>
+    <p>The brief establishes increased workload and risk, not positive contribution or feasible capacity. Saturday is already near the limit of an aging oven; Tuesday adds operating cost; Nadia’s availability is uncertain; oven replacement would consume roughly a third to nearly half of cash; and net-45 requires funding deliveries well before payment. A capped trial is the only commitment proportionate to those uncertainties.</p>
+    <h3>Before any expansion to full volume, require</h3>
+    <ol>
+      <li>Item-level contribution analysis after ingredients, incremental labor, delivery, spoilage, and oven risk.</li>
+      <li>A cash schedule covering all outlays until hotel receipts arrive, including an oven-failure scenario.</li>
+      <li>A timed production and delivery run covering a Saturday-level peak, plus a staffing plan that works without Nadia.</li>
+      <li>Written oven inspection, replacement quote, and a pause or contingency plan for downtime.</li>
+      <li>Full contract terms covering dates, volume commitment, delivery tolerance, acceptance standards, remedies, exclusivity, termination, insurance, and renewal.</li>
+      <li>A comparison of hotel contribution against the market and retail contribution displaced on Saturdays.</li>
+    </ol>
+    <div class="warnbox"><strong>Scope of authorization:</strong> This authorizes negotiation and a conditional trial proposal only—not signing the contract, buying an oven, making a permanent hire, or changing cafe orders.</div>
+  </section>
+
+  <section id="first" class="card">
+    <p class="kicker">Chair synthesis · 5 of 5</p>
+    <h2>The One Thing to Do First</h2>
+    <p class="decision-line">Before Friday afternoon, send the hotel food manager one written message requesting the complete proposed contract and exact term dates, stating that the bakery cannot sign the six-month, three-day commitment by Friday and asking whether the hotel will consider a paid four-to-eight-week trial of one or two non-Saturday deliveries. Do not accept, decline, purchase equipment, hire, or give the cafes notice in that message.</p>
+  </section>
+
+  <section id="mapping" class="card">
+    <p class="kicker">Identities revealed after the chair finished</p>
+    <h2>Canonical mapping and review pattern</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Canonical response</th><th>Revealed lens</th><th>What the five reviews did with it</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Response 1</strong></td><td>First Principles Thinker</td><td>Contribution-and-resilience framing; no reviewer selected it as strongest or weakest.</td></tr>
+          <tr><td><strong>Response 2</strong></td><td>Outsider</td><td>Strong on missing prices, margins, and contract terms; one reviewer noted its window arithmetic slip (“30 minutes” before subtracting the drive).</td></tr>
+          <tr><td><strong>Response 3</strong></td><td>Contrarian</td><td>Sharp on capacity and staffing fragility; one reviewer flagged that it treated market-season overlap as a fact rather than an unknown.</td></tr>
+          <tr><td><strong>Response 4</strong></td><td>Expansionist</td><td>Unconventional upside claim about Tuesday as a platform; four reviewers selected its Tuesday-premise reasoning as weakest/erroneous. Its expansion idea was still judged worth testing only through a capped pilot.</td></tr>
+          <tr><td><strong>Response 5</strong></td><td>Executor</td><td><strong>Selected as strongest by all five reviewers:</strong> sequenced, reversible pre-Friday steps and a concrete paid-trial counteroffer.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Reviewer</th><th>Reading order</th><th>Local A–E → canonical</th><th>Strongest</th><th>Weakest / error flagged</th></tr></thead>
+        <tbody>
+          <tr><td>1 (replacement)</td><td><code>12534</code></td><td>A→1, B→2, C→5, D→3, E→4</td><td>C → Response 5</td><td>E → Response 4</td></tr>
+          <tr><td>2</td><td><code>23145</code></td><td>A→2, B→3, C→1, D→4, E→5</td><td>E → Response 5</td><td>D → Response 4</td></tr>
+          <tr><td>3</td><td><code>34251</code></td><td>A→3, B→4, C→2, D→5, E→1</td><td>D → Response 5</td><td>B → Response 4; also noted C–Response 2 window slip</td></tr>
+          <tr><td>4</td><td><code>45312</code></td><td>A→4, B→5, C→3, D→1, E→2</td><td>B → Response 5</td><td>A → Response 4</td></tr>
+          <tr><td>5</td><td><code>51423</code></td><td>A→5, B→1, C→4, D→2, E→3</td><td>A → Response 5</td><td>E → Response 3; C–Response 4 unconventional claim</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">The reviews were blind to identities and lenses. Each reading order is a balanced non-cyclic presentation of the five canonical answers.</p>
+  </section>
+
+  <section id="advisors" class="card">
+    <p class="kicker">Round 1 · Complete returns</p>
+    <h2>Advisor answers <span class="tag">lenses revealed</span></h2>
+    <p class="small">These are the final usable responses. Wording is preserved; no role headers needed removal. Expand each response to read it in full.</p>
+
+    <details>
+      <summary>Response 1 — First Principles Thinker (replacement, used)</summary>
+      <div class="detail-body answer">
+        <p>The real question is not accept, decline, or counter. It is whether the bakery can add a wholesale channel that earns positive contribution after incremental labor, delivery, spoilage, oven risk, and working-capital drag—while leaving retail, cafes, market sales, cash, staff, and oven capacity more resilient, not less. “Steady volume” is a means, not the objective; volume that consumes cash before it returns is not stability.</p>
+        <p>Known facts: the hotel asks 480 items weekly, or 78 runs over an illustrative 26 weeks; Saturday capacity is already near the oven limit; Tuesday is normally closed; the 5:30–6:15 a.m. window leaves 45 minutes before drive time and retail opening; the steam generator may fail unpredictably; replacement equals roughly a third to nearly half of cash; Nadia may leave; payment is net-45. Unknowns include prices, margins, batch capacity, delivery labor, contract terms, and whether the hotel will negotiate. Matching the cafes’ wholesale rate does not establish matching margin: hotel runs may add early labor and lower drop density. The $1,200 market fee is sunk and irrelevant.</p>
+        <p>The least reversible commitment is a six-month, three-delivery volume obligation taken before validating contribution, capacity, staffing, and cash trough—especially if it lacks termination-for-convenience or equipment-failure rights. A Friday reply is reversible; that contract may not be.</p>
+        <p>The hotel likely wants dependable guest supply and will resist volume caps, a short trial, higher pricing, deposits, or broad exit rights; it may decline and use another bakery. A credible counteroffer should therefore be small and conditional, not a disguised full commitment.</p>
+        <p>Approach: by Friday, propose only a capped, paid pilot with fewer delivery days and a short term, expressly subject to capacity validation. Conditions: positive contribution after all incremental costs; price or payment terms—deposit or faster payment—that fit the cash cycle; no exclusivity or auto-renewal; written acceptance standards and delivery tolerance; a staffing plan independent of Nadia; an oven repair or pause plan; and preservation of the cafes’ 30-day notice rights and all existing service. If the hotel requires the full six-month, three-day obligation before those answers exist, decline.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Response 2 — Outsider <span class="tag warn">one window slip noted</span></summary>
+      <div class="detail-body answer">
+        <p>An outsider cannot tell whether this offer is a lifeline or a trap from the brief alone. Two terms carry most of the argument but are undefined. “Same wholesale rate paid by the cafes” is not a price: without dollar rates, item mix, ingredient and labor costs, or contribution margin, the 480 items per week (160 per delivery) cannot be judged profitable. “Net-45” means the bakery delivers first and is paid 45 days later; that gap could consume cash even on a profitable contract. Verify the actual unit economics before treating the hotel’s steady volume as desirable.</p>
+        <p>Capacity is similarly asserted, not demonstrated. “Near maximum” on Saturday gives no headroom number; missing are oven batch limits, proofing and packing space, and who can load, drive 15 minutes, unload, and hand off within the 30 minutes left between permitted 5:30 a.m. loading and the 6:15 deadline. Retail opens at 7:00, and Tuesday is normally closed, so the plan may require opening Tuesday and adding labor. Confirm a written production and staffing schedule, including if Nadia leaves.</p>
+        <p>The riskiest gap is the contract itself. Volume commitment, delivery tolerance, acceptance standards, exclusivity, termination, service credits, insurance, and auto-renewal are all unknown. The hotel’s likely response to a smaller or staged counter is also unknown; it may insist on reliable full volume or accept a trial, but that must be tested before Friday, not assumed.</p>
+        <p>The least reversible move is signing a binding six-month volume commitment before these points are settled—or issuing the 30 days’ written notice to a cafe to free capacity. The oven warning compounds that exposure: replacement at $4,500–$6,000 is 32–43% of current cash, plus downtime, and the hotel may penalize missed deliveries. Verify oven condition and downtime contingency first.</p>
+        <p>Before committing, obtain: item-level prices and margins; cash projection through first hotel payment; feasible weekly and Saturday capacity; delivery staffing; contract review; and the hotel’s explicit answer to a trial or reduced volume. Decline, or counter with a defined trial, rather than let the Friday deadline stand in for these facts.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Response 3 — Contrarian <span class="tag warn">overlap treated as fact</span></summary>
+      <div class="detail-body answer">
+        <p>The vulnerable point is not demand; it is the assumption that a fixed six-month load can be layered onto current production without displacing existing sales or depending on fragile resources. The facts—Saturday oven near maximum, market season overlapping the term, two bakers, Nadia’s uncertain future, an aging steam generator, and a 5:30 a.m. loading restriction—make that assumption unverified. Capacity on Tuesday and Thursday is unknown; Saturday headroom is affirmatively doubtful. A before-7:00 delivery also competes with retail setup: after the 5:30 loading start and 15-minute drive, only 30 minutes remain for loading, handoff, and delay. One late Saturday delivery could collide with market and retail peaks.</p>
+        <p>Cash is a secondary vulnerability whose size is unknown. Net-45 requires funding ingredients and labor before collection; without prices or margins, profitability cannot be tested. An oven replacement would consume roughly 32%–43% of $14,000 cash and cause downtime. The $1,200 market fee is sunk and should not influence the decision.</p>
+        <p>The most vulnerable assumption is that spare oven time, Saturday capacity, and reliable delivery staffing exist. A binding six-month commitment would be least reversible; a trial bake or contract review is not. The hotel’s likely response to a smaller or staged counteroffer is to insist on full volume and consistent weekly supply, or to reject the counter; it may accept a trial only with stricter price or service terms. That is a possibility, not a fact.</p>
+        <p>Do not accept as offered by Friday. Counter with a staged arrangement—Tuesday/Thursday first, adding Saturday only after demonstrated capacity—with a short termination right and explicit delivery tolerance and liability terms. Before signing, require a timed production trial covering a Saturday peak, a written oven inspection and replacement quote, a named delivery plan that survives Nadia’s absence, and a cash-flow model showing the 45-day float. Protect cafe and market volumes. If the hotel demands the full commitment before those conditions are met, decline.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Response 4 — Expansionist <span class="tag warn">Tuesday premise and cafe-share overstatement</span></summary>
+      <div class="detail-body answer">
+        <p>The hotel offer is not just a 480-item weekly order; it is a low-cost option on a wholesale channel that uses Tuesday, a day the bakery already pays to keep closed. If the pilot works, Tuesday production can become a platform for banquet pastry, hotel-event orders, a second lodging account, or a denser delivery route that also serves the two cafes. A delighted hotel can also become a reference account and send guests to the retail shop. That is the upside worth testing, but it is an assumption until margins and delivery labor are known.</p>
+        <p>The most likely hotel response depends on how the counteroffer is framed. If presented as a reliability-driven pilot—smaller Tuesday/Thursday volume, Saturday added only when capacity is proven, explicit expansion rights—the hotel may accept a trial because it gets supply sooner; it may instead insist on the full six-month commitment because it needs certainty. If service exceeds expectations, expect the hotel to ask for additional days, banquet volume, or a lower price.</p>
+        <p>Propose a staged counteroffer rather than accepting or declining outright: start Tuesday/Thursday, hold Saturday unless the oven and staffing plan are settled, and set 30/60-day review points with a defined path to full volume. Keep the cafes and market intact; any cafe reduction triggers 30 days’ written notice and cuts about one-third of revenue.</p>
+        <p>Three constraints cap the upside. Saturday is already near oven capacity, the steam generator could fail immediately, and replacement would consume roughly 32%–43% of cash before lost sales. Net-45 also means the first hotel receipts may lag the first deliveries by well over a month. Nadia’s possible departure makes any added shift fragile; a success that requires replacing her and the oven simultaneously could convert growth into a cash squeeze.</p>
+        <p>The least reversible commitment is signing the fixed six-month volume contract—and any oven replacement or hire it forces. Do not make that commitment before securing oven contingency, delivery staffing, and termination/volume terms.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Response 5 — Executor <span class="tag">selected strongest by all five reviewers</span></summary>
+      <div class="detail-body answer">
+        <p>Accepting as offered cannot be justified on this record; declining is premature. The executable move is a capacity-backed counteroffer: a short paid trial, with the six-month contract contingent on its results.</p>
+        <p>The binding constraints are Saturday oven capacity, the 5:30 a.m. loading restriction, staffing, and cash. Saturday is already near maximum and the hotel wants Saturday delivery. Loading cannot begin before 5:30, leaving 30 minutes after the 15-minute drive for loading, handoff, and buffer. Tuesday requires opening a closed day. Nadia’s possible departure is unresolved, so her labor cannot be assumed. The oven may fail at any time, and replacement would consume 32%–43% of cash. Net-45 means the first receipt may not arrive until roughly six to seven weeks after first delivery, assuming prompt invoicing; the hotel order must therefore be funded from existing cash. The $1,200 market fee is sunk and should not influence the reply. Without item prices, batch yields, and labor costs—none supplied here—profitability cannot be confirmed.</p>
+        <p>First step, before Friday: contact the hotel buyer to say the owner is interested but cannot commit to 480 items a week across three days without validation, and request the full contract terms. In parallel, count actual oven batches and run a mock production and delivery cycle with Devon; ask Nadia directly about her plans. Build a simple cash schedule covering ingredients and labor until hotel collections begin. Do not give the cafes notice, hire permanently, or order a replacement oven yet.</p>
+        <p>Counteroffer: a paid four-to-eight-week pilot of one or two deliveries weekly, starting on whichever day the capacity test shows headroom and excluding Saturday initially. Specify volume, delivery window, acceptance standards, 14–30 day termination, no exclusivity or auto-renewal, and the same wholesale rate and net-45 if necessary. If the hotel insists on full three-day volume and a six-month commitment before a trial, decline.</p>
+        <p>Likely hotel response: the buyer may accept a smaller trial to test quality and reliability, but will probably resist changing price or net-45 and may insist on guaranteed volume. Whether it would accept any variation is unknown.</p>
+        <p>The least reversible commitment is signing the six-month volume contract, followed by hiring or buying an oven. A trial is reversible; cafe notice and permanent hires are not.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="reviews" class="card">
+    <p class="kicker">Round 2 · Blind peer review</p>
+    <h2>Reviewer reports</h2>
+    <p class="small">Reviewers saw only the brief and five anonymized answers in their local reading order. All five reviews are included; labels and mappings are shown for auditing.</p>
+
+    <details>
+      <summary>Reviewer 1 — replacement, used · order 12534 · A→1, B→2, C→5, D→3, E→4</summary>
+      <div class="detail-body answer">
+        <p>1. <strong>C is strongest.</strong> It converts the analysis into a sequenced action: validate capacity and cash before Friday, ask the hotel for full terms, propose a short paid trial excluding Saturday initially, and decline if full commitment is demanded. Its math is sound: replacement consumes 32%–43% of cash; net-45 delays first receipts roughly six to seven weeks after first delivery; and the delivery window leaves only 30 minutes for loading, handoff, and buffer after the 15-minute drive.</p>
+        <p>2. <strong>E has the weakest assumption and a factual error.</strong> It treats Tuesday as a “low-cost option” and a platform for banquets, events, and a second account, although the brief shows only a closed day, two bakers, uncertain Nadia, one aging oven, and limited cash—not spare capacity. E also says any cafe reduction cuts “about one-third of revenue”; the two cafes together are one-third. Tested against the brief, E’s platform claim would strengthen the case for staged entry, but only as a small pilot, since staffing, oven, and cash constraints bind before upside.</p>
+        <p>3. <strong>All five largely accept 5:30 a.m. as the only loading start</strong>, though the lease bars back-alley loading before then, not necessarily front-street loading, staging vans elsewhere, or preloading. They also do not map hotel runs against existing cafe deliveries and the 7:00 retail opening. The council should test alternative loading and integrated routing before treating the 30-minute buffer as fixed.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Reviewer 2 · order 23145 · A→2, B→3, C→1, D→4, E→5</summary>
+      <div class="detail-body answer">
+        <p><strong>1. Strongest response: E.</strong> It turns the brief into a sequenced, reversible path: request full contract terms and contact the buyer before Friday, measure actual oven batches, mock a delivery cycle with Devon, ask Nadia directly, and build a cash schedule—while avoiding cafe notice, permanent hires, or oven purchase. Its counteroffer is concrete: a short paid one- or two-day pilot initially excluding Saturday, with termination, acceptance/tolerance, and no exclusivity or auto-renewal. C’s contribution framing is strong but less executable; E also correctly treats the $1,200 fee as sunk and recognizes the tight 30 minutes remaining after the drive.</p>
+        <p><strong>2. Weakest assumption/error: D.</strong> D calls Tuesday low-cost and a day the bakery “already pays to keep closed,” but the brief says serving Tuesday requires firing the kitchen and bringing someone in. That is a factual error, not a disputed assumption. D’s claim that the hotel could become a low-cost platform for banquet orders, a second lodging account, or a denser cafe route is the unconventional upside most capable of changing the recommendation if true. Tested against the brief, it fails: no expansion or referral demand is evidenced, and the actual offer is 480 items weekly including constrained Saturday. Opening Tuesday, uncertain Nadia, oven risk, and net-45 drag remain unchanged, so this does not justify full acceptance; a staged pilot remains appropriate.</p>
+        <p><strong>3. All five miss operationalizing the Saturday market tradeoff.</strong> B flags a possible collision, while others say protect the market or exclude Saturday, but none requests market margin/contribution, exact season overlap, or maps who preps/stocks the market, makes the 6:15 hotel drop, and opens retail at 7:00. The council should require that staffing/vehicle plan and a market-versus-hotel Saturday margin comparison before any Saturday commitment.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Reviewer 3 · order 34251 · A→3, B→4, C→2, D→5, E→1</summary>
+      <div class="detail-body answer">
+        <p>1. <strong>D is strongest.</strong> It converts analysis into reversible pre-Friday steps—request full terms, count batches/mock run with Devon, ask Nadia, build a cash schedule—then proposes a four-to-eight-week paid pilot excluding Saturday. Its 45-minute/30-minute delivery arithmetic and roughly six-to-seven-week net-45 runway are sound; it avoids cafe notice, permanent hire, or oven purchase and sets a clear decline trigger. C is rigorous on contract unknowns but misstates the window arithmetic.</p>
+        <p>2. <strong>B has the weakest assumption:</strong> calling Tuesday a “low-cost option” and a platform for banquets, referrals, or a denser route. The brief says Tuesday is closed and would require firing the kitchen and bringing someone in; it supplies no banquet demand, guest referrals, or route compatibility. C also says 30 minutes remain between 5:30 and 6:15, misplacing the drive—45 minutes total, 30 after subtracting 15—but that only makes the constraint look tighter. B’s channel-platform claim has the greatest potential to change the recommendation; tested against the brief, it does not: Saturday oven saturation, Nadia/oven risk, and net-45 cash drag remain, so a capped trial is still warranted.</p>
+        <p>3. <strong>All five miss an opportunity-cost test.</strong> They treat protecting existing sales as a volume constraint, not a margin-per-oven-batch comparison. The council should require hotel contribution per scarce oven-hour to exceed the forgone contribution from displaced retail/market sales, especially Saturday.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Reviewer 4 · order 45312 · A→4, B→5, C→3, D→1, E→2</summary>
+      <div class="detail-body answer">
+        <p>1. <strong>B is strongest.</strong> It converts the brief’s constraints into gated actions: get full terms, run an oven/delivery mock, ask Nadia, build a pre-collection cash schedule, then counter with a paid 4–8-week trial, not Saturday initially, with exit and no exclusivity/auto-renewal. It correctly subtracts the 15-minute drive from the 45-minute window (30 minutes left), treats $1,200 as sunk, and keeps cafes, hiring, and the oven reversible. D is close on contribution discipline but less concrete.</p>
+        <p>2. <strong>A has the weakest premise:</strong> it calls Tuesday “a day the bakery already pays to keep closed” and the hotel a “low-cost option.” The brief says Tuesday is normally closed and serving it requires firing the kitchen and bringing someone in; cost is unknown. (D also slips by implying 45 minutes remain before the drive; C assumes market overlap the brief calls unknown.) A’s unconventional claim that the hotel is a platform for banquets, a second lodging account, and denser routes would most shift the recommendation toward investing in capacity. Tested against the brief, no adjacent demand, route overlap, referral value, or margin is supplied; it supports only a capped option test, not full acceptance.</p>
+        <p>3. <strong>All five miss the contract-calendar check:</strong> none asks the hotel’s exact six-month start/end dates and whether they overlap May–October market Saturdays. C assumes overlap; E ignores the market. That overlap determines Saturday feasibility and market staffing.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Reviewer 5 · order 51423 · A→5, B→1, C→4, D→2, E→3</summary>
+      <div class="detail-body answer">
+        <p>1. <strong>A is strongest.</strong> It converts constraints into a sequenced, reversible counteroffer: validate capacity, contract terms, Nadia’s plans, and cash before signing; propose a paid four–eight-week pilot, initially excluding Saturday; and specify termination and delivery terms. Its checks are sound: 30 minutes from 5:30 loading to 6:00 departure, 32–43% of cash for oven replacement, and a first net-45 receipt roughly six–seven weeks after first delivery. B’s contribution framing is excellent, but A is more executable.</p>
+        <p>2. <strong>E has the clearest error:</strong> it lists “market season overlapping the term” as a fact, although the brief expressly says overlap is unknown. <strong>C’s unconventional claim</strong> is that the offer is a low-cost option on a scalable wholesale channel, with Tuesday becoming a platform. Tested against the brief, Tuesday is closed and requires firing the kitchen and added labor; Saturday is saturated; margins and hotel acceptance are unknown. If true, it supports a staged counter with defined expansion rights—not accepting six months now. C’s “already pays to keep closed” also understates Tuesday’s incremental cost.</p>
+        <p>3. <strong>All five miss the actual calendar:</strong> none maps the six-month term’s start/end against the May–October market or counts affected Saturdays. E assumes overlap; the others ignore it. Council should establish term dates and peak-week capacity before fixing the counteroffer.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="verification" class="card">
+    <p class="kicker">Coordinator check</p>
+    <h2>Verification and material qualifications</h2>
+    <ul>
+      <li><strong>Arithmetic:</strong> <code>math.txt</code> was evaluated with exactly <code>/usr/bin/bc &lt; math.txt</code>. Outputs: 360 croissants/week; 120 loaves/week; 480 items/week; 12,480 items over an illustrative 26 weeks; 9,360 croissants; 3,120 loaves; 78 runs; replacement consuming 32.1428%–42.8571% of cash; $9,500–$8,000 remaining; 30 minutes left after the drive; market fee 8.5714% of cash; 45 minutes total; 45 days for net-45.</li>
+      <li><strong>Error preserved in Response 2:</strong> it calls the period “the 30 minutes left between permitted 5:30 a.m. loading and the 6:15 deadline.” The verified total is 45 minutes before subtracting the 15-minute drive; 30 minutes remain after the drive.</li>
+      <li><strong>Overstatement preserved in Response 3:</strong> it lists “market season overlapping the term” as a fact. The exact six-month dates and overlap are unknown.</li>
+      <li><strong>Overstatements preserved in Response 4:</strong> Tuesday is called a “low-cost option” and a day the bakery “already pays to keep closed,” although serving Tuesday requires firing the kitchen and bringing someone in. Its statement that any cafe reduction cuts “about one-third of revenue” is too broad: the two cafes together are about one-third; a partial reduction need not remove the full third.</li>
+      <li><strong>Cash-timing qualification:</strong> “roughly six to seven weeks after first delivery” assumes prompt invoicing at or near first delivery. Monthly invoicing could make the first receipt later. This strengthens the cash-cycle condition.</li>
+      <li><strong>Agreement check:</strong> all five reviewers selected Response 5 (Executor) as strongest. Four identified Response 4’s Tuesday premise as the weakest assumption; the fifth flagged Response 3’s unestablished overlap and Response 4’s unconventional upside claim. The chair’s recommendation rests on reasons and conditions, not vote count.</li>
+      <li><strong>Shared-brief status:</strong> no material shared-brief defect was found. No re-run was needed. The final recommendation remains conditional on the unresolved feasibility checks stated above.</li>
+    </ul>
+  </section>
+
+  <section id="method" class="card bottom">
+    <p class="kicker">Audit trail</p>
+    <h2>Method, dispatch, and deviations</h2>
+    <p class="small">OpenCode 2.6.1 (as supplied). Registered role files at <code>.opencode/agents/</code> were inspected and carry <code>portable-llm-council-version: 0.11.2</code>. Child roles inherit the coordinator model (<code>opencode-go/deepseek-v4.1-flash</code>, DeepSeek V4.1 Flash 1214); per-child effort was not exposed.</p>
+    <div class="split">
+      <div>
+        <h3>Dispatch</h3>
+        <ul>
+          <li><strong>Round 1:</strong> five fresh native advisor subagents in parallel, then all answers collected.</li>
+          <li><strong>Round 2:</strong> five fresh native reviewer subagents in parallel, with balanced orders <code>12534</code>, <code>23145</code>, <code>34251</code>, <code>45312</code>, <code>51423</code>.</li>
+          <li><strong>Round 3:</strong> one separate chair after both rounds; lens names withheld; full verdict returned.</li>
+          <li><strong>Isolation:</strong> role files declare wildcard-deny permissions; no worker received peer answers, identity mappings, or external sources. No MCP or browsing was used. Ambient project instructions could still reach workers, but no worker was asked to read files or external materials.</li>
+          <li><strong>Shuffle:</strong> seed <code>155563707479046</code>, externally randomized canonical assignment supplied by the user and kept from workers.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Deviations from method</h3>
+        <ul>
+          <li><strong>Advisor slot 1, attempt 1:</strong> stray coordinator placeholder follow-ups corrupted the return; preserved and superseded by one permitted replacement using the same lens and complete packet. Only the replacement was used; it returned a full answer.</li>
+          <li><strong>Reviewer slot 1, attempt 1:</strong> a stray placeholder follow-up corrupted the return; preserved and superseded by one permitted replacement with the identical order <code>12534</code> and local A–E mapping. Only the replacement review was used.</li>
+          <li><strong>Other stray follow-ups:</strong> some other workers received accidental placeholder messages during their runs. Each returned a complete substantive answer/review; no placeholder text was used as evidence. No replacement was used for those slots.</li>
+          <li><strong>No other deviations:</strong> no shared-brief defect, no rewritten worker text, no external facts, and no more than one replacement for any defective slot.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">Full worker texts, worker IDs, all mappings, the complete checked brief, and the full deviations record are in the companion transcript: <code>council-transcript-20261219T000000Z.md</code>.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Generated as a Lite council record. Status: <strong>Complete</strong>. Report timestamp: 2026-12-19T00:00:00Z. This report is a decision aid, not a substitute for the missing unit-economics, capacity, staffing, cash-flow, and contract information.</p>
+</footer>
+</body>
+</html>
