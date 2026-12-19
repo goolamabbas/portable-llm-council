@@ -4,7 +4,7 @@
 
 - Use Claude Code, including local **Code** sessions in Claude Desktop.
 - Personal locations: `~/.claude/skills/llm-council/` and `~/.claude/agents/`. Project locations: `.claude/skills/llm-council/` and `.claude/agents/`.
-- A skill-directory symlink can expose `~/.agents/skills/llm-council/`. Personal skills take priority over same-named project skills; project agents override personal agents.
+- A skill-directory symlink can expose `~/.agents/skills/llm-council/`. When both personal and project copies exist, check the effective skill and each effective agent separately. Do not assume the same precedence for both.
 - Verify effective discovery of `llm-council` and all three roles (`council-advisor`, `council-reviewer`, `council-chair`); files on disk alone are insufficient.
 
 ## Dispatch

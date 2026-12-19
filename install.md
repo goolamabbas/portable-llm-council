@@ -2,7 +2,7 @@
 
 Instructions for an AI harness receiving an installation request for `llm-council` and its three required sub-agent roles from `https://github.com/goolamabbas/portable-llm-council`.
 
-This package installs plain Markdown and TOML instruction files only. It does not install runtime packages, create accounts, store credentials, or run paid API calls.
+The Council installs readable text files only. These include Markdown instructions, Markdown or TOML role definitions and YAML metadata. Your app may use commands you permit to install and check files, verify calculations, shuffle answers and save reports. The package adds no software helper or runtime dependency, creates no accounts, stores no credentials and makes no paid API calls during installation.
 
 ## 1. Check the minimum harness requirement and scope
 
@@ -38,11 +38,11 @@ If a sandbox blocks writes to the chosen directory, request permission for that 
 
 ## 2. Download and verify the matching release
 
-1. Download the exact release tag referenced in the user's install prompt (`v0.11.2`). Do not silently copy an untagged branch, `/releases/latest/`, or a lone `SKILL.md`.
+1. Download the exact release tag referenced in the user's install prompt (`v0.12.0`). Do not silently copy an untagged branch, `/releases/latest/`, or a lone `SKILL.md`.
 2. Download `portable-llm-council-bundle.zip` and `SHA256SUMS` into a temporary directory using `gh release download`, the GitHub Releases API, or HTTPS:
-   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.11.2/portable-llm-council-bundle.zip`
-   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.11.2/SHA256SUMS`
-3. Compute the SHA-256 hash of `portable-llm-council-bundle.zip` and verify it matches `SHA256SUMS` (and the expected checksum on the Get Started page when supplied). Stop and report if an asset is missing, unreachable, or mismatched. Note: because the bundle, `SHA256SUMS`, and the Get Started page live in the same GitHub repository, this checksum verifies download integrity rather than guarding against a compromised repository; all files inside the bundle are plain-text Markdown and TOML instructions that can be inspected directly before approving.
+   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.12.0/portable-llm-council-bundle.zip`
+   - `https://github.com/goolamabbas/portable-llm-council/releases/download/v0.12.0/SHA256SUMS`
+3. Compute the SHA-256 hash of `portable-llm-council-bundle.zip` and verify it matches `SHA256SUMS` (and the expected checksum on the Get Started page when supplied). Stop and report if an asset is missing, unreachable, or mismatched. The checksum verifies download integrity. It cannot protect against compromise of the repository hosting the bundle, checksums and Get Started page. You can inspect the plain-text instructions, role definitions, YAML metadata, documentation and license before approving installation.
 4. Inspect ZIP entries before extracting: reject absolute paths, `..` traversal, or symlinks. Confirm the archive unpacks under `portable-llm-council/` with `llm-council/SKILL.md`, `LICENSE`, and the matching `*-llm-council/` folder.
 
 ## 3. Install safely with backups and version matching

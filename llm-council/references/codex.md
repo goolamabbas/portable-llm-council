@@ -5,13 +5,13 @@ Use native subagent tools and inspect their live schema. Do not create separate 
 ## Dispatch & fresh context
 
 - Require registered `council_advisor`, `council_reviewer`, and `council_chair` (files on disk alone do not establish registration; follow the stop rule in `SKILL.md` if any role is missing).
-- Prefer fresh inputs: when the active subagent tool exposes a history-fork control (such as `fork_turns`), set `fork_turns: "none"` and supply the complete [dispatch packet](subagents.md#dispatch-templates-and-records) explicitly.
-- If parent history is necessarily inherited, disclose the reduced isolation, especially for review.
+- Require a fresh context: when the active subagent tool exposes a history-fork control (such as `fork_turns`), set `fork_turns: "none"` and supply the complete [dispatch packet](subagents.md#dispatch-templates-and-records) explicitly.
+- If parent history would expose material excluded under **Operating boundaries** in `SKILL.md`, stop. Disclose ambient context and any limits on checking it.
 
 ## Capacity & batching
 
 - Keep five advisors and five fresh reviewers, respecting round barriers even when batching is required.
-- Codex CLI enforces a **four-thread session cap** (coordinator plus up to **three concurrent workers**) and reclaims slots automatically as completed workers finish (no explicit close call is exposed in the spawn schema).
+- Check available worker capacity when exposed. Limits and slot release vary by runtime and configuration. If uncertain, start with a small batch and wait for capacity before continuing.
 - Idle or interrupted agents can continue occupying capacity (`agents.max_concurrent_threads_per_session`). Reclaim slots only through supported lifecycle operations; if fresh workers cannot be created, report an incomplete round rather than recycling contaminated contexts.
 
 ## Capability restrictions & MCP inheritance

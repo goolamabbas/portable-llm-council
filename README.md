@@ -24,13 +24,13 @@ True blind peer review requires an AI agent app that can load **both** the share
 
 ## Install in one prompt (once you have a supported app)
 
-Open any of the six supported apps and paste this single line (pinned to release `v0.11.2`):
+Open any of the six supported apps and paste this single line (pinned to release `v0.12.0`):
 
 ```text
-Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v0.11.2/install.md and install llm-council and its three sub-agents for all my projects.
+Read https://raw.githubusercontent.com/goolamabbas/portable-llm-council/v0.12.0/install.md and install llm-council and its three sub-agents for all my projects.
 ```
 
-**Review before approving:** This asks your assistant to fetch and follow `install.md` from tag `v0.11.2`, download `portable-llm-council-bundle.zip` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.11.2), verify its SHA-256 hash against `SHA256SUMS`, back up any older copy, install the plain-text Markdown/TOML files, and verify discovery. The bundle contains plain-text instructions only (no scripts or executables), and the checksum verifies download integrity against the release asset rather than guarding against a compromised GitHub account — inspect the plain-text files if you want independent trust. Say **"for this project only"** instead of **"for all my projects"** to limit install to one folder. (Tested on macOS; Linux uses the same POSIX paths; Windows is untested.)
+**Review before approving:** This asks your assistant to fetch and follow `install.md` from tag `v0.12.0`, download `portable-llm-council-bundle.zip` from [GitHub Releases](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.12.0), verify its SHA-256 hash against `SHA256SUMS`, back up any older copy, install the text files, and verify discovery. The Council uses Markdown instructions, Markdown or TOML role definitions, and YAML metadata. The bundle contains no scripts or executables. The checksum verifies download integrity but cannot protect against a compromised GitHub account. You can inspect the files before approving installation. Say **"for this project only"** instead of **"for all my projects"** to limit install to one folder. (Tested on macOS; Linux uses the same POSIX paths; Windows is untested.)
 
 ## How the council works
 
@@ -82,7 +82,7 @@ available. Do not run a council yet.
 <details>
 <summary>Manual folder installation &amp; CLI commands (macOS / Linux + Windows PowerShell)</summary>
 
-Download `portable-llm-council-bundle.zip` and `SHA256SUMS` from [GitHub Release v0.11.2](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.11.2), verify the checksum (`shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux), unzip it, and `cd portable-llm-council`. On upgrades, back up and replace the `llm-council` folder cleanly so removed files do not linger.
+Download `portable-llm-council-bundle.zip` and `SHA256SUMS` from [GitHub Release v0.12.0](https://github.com/goolamabbas/portable-llm-council/releases/tag/v0.12.0), verify the checksum (`shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux), unzip it, and `cd portable-llm-council`. On upgrades, back up and replace the `llm-council` folder cleanly so removed files do not linger.
 
 **1. Shared skill (OpenCode 2.x, Command Code, Codex, and Droid; Claude Code and Google Antigravity install their own skill copies below):**
 

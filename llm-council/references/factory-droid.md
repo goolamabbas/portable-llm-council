@@ -4,6 +4,7 @@ This adapter maps the shared council assignments to Droid across desktop and CLI
 
 ## Dispatch & fresh context
 
+- Before dispatch, check that the active model and mode expose `Task` with all three registered role choices. A generic `SpawnAgent`, installed files or a successful CLI exit cannot establish this. If unavailable, stop and identify the missing capability. Do not broaden the tool list.
 - Select registered `council-advisor`, `council-reviewer`, and `council-chair` through `Task`, supplying `subagent_type`, `description`, and a self-contained `prompt`.
 - Check the active tool schema for supported parameters and result delivery. Start a fresh task for each worker and omit `resume` (which preserves history).
 - Dispatch independent tasks in the same round concurrently where supported. [Subagents](https://docs.factory.ai/harness/subagents)
@@ -11,7 +12,7 @@ This adapter maps the shared council assignments to Droid across desktop and CLI
 ## Completion
 
 - Send the complete relevant [assignment](subagents.md#dispatch-templates-and-records) and required inputs every time: five advisors, five fresh reviewers, then one chair, respecting round barriers.
-- Retain each task ID the host exposes and collect the final text for every slot before starting the next round (wait for automatic delivery when backgrounded, or use direct returns / host retrieval tools).
+- Retain each task ID the host exposes and collect the final text for every slot before starting the next round (wait for automatic delivery when backgrounded, or use direct returns or `TaskOutput` where exposed).
 - An ID, progress notice, or timeout alone leaves the slot outstanding. Batch when capacity requires it; never resume an advisor into review.
 
 ## Model settings
