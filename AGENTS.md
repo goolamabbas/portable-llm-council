@@ -2,6 +2,8 @@
 
 Standing editorial, skill, and release rules for this repository and its GitHub Pages site.
 
+For the fictional bakery example, including new apps, reader copies and local previews, start with [examples/bakery/README.md](examples/bakery/README.md). Get Yusuf’s approval before any new Council and separately before publishing. The site builds the Living Guide from the curated index. Keep local preview output outside the repository.
+
 ## Audience, Honesty & Voice
 - **Everyday audience & plain English:** Write for everyday AI users, including non-programmers. Say "app" (not "harness"), never label supported apps "coding-agent apps" in reader-facing copy, avoid insider slang like "receipts" (use *evidence*, *test runs*, *real results*), and reserve "interactive" for features where reader input meaningfully changes what they see. Always clarify that one run uses **one AI model wearing five advisor lenses** (with model comparisons across runs), and avoid hard-coding vendor lab lists on evergreen homepage copy.
 - **Keep top-level overviews jargon-free:** Keep audit telemetry, raw permutation tuples, and internal method jargon off `README.md` overviews, `/`, and `/sample/retainer/` summaries (keep those in `/sample/retainer/verification.html`, expandable technical drawers, and `llm-council/`).
