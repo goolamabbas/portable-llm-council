@@ -124,14 +124,16 @@ If a missing fact could change your advice, ask me about it first. What option o
 <p>Imagine an AI gives extra weight to the first answer it reads. If all five reviewers see the same list, one answer gets that advantage five times.</p>
 <p><a target="_blank" rel="noopener noreferrer" href="https://aclanthology.org/2025.ijcnlp-long.18/">Researchers who studied AI reviewers ↗</a> found that where an answer appeared could affect the judgement. How much it mattered varied across models and tasks.</p>
 <p>Portable LLM Council shuffles the answers once, then gives each reviewer a different reading order. <b>Every answer gets a turn in every position.</b> That balances where the answers appear. We haven’t tested whether it improves the final advice.</p>
-<div class="panel" id="shuffle"><h3>Follow one answer</h3>
-<p>Each row shows one reviewer’s reading order. The reviewers see letters. The numbers let you track the same answer across all five rows.</p>
-<p>Start with the highlighted Expansionist answer. Choose “Rotate the answers” and watch where it goes.</p>
-<label for="track">Track one lens</label> <select id="track"></select>
+<div class="panel" id="shuffle"><h3>Where did the banquet idea appear?</h3>
+<p>The Expansionist saw a possibility. Could supplying breakfast to the hotel lead to banquet orders?</p>
+<p><b>What stays the same?</b> All five reviewers receive the same five anonymous answers and the same <a href="#review">three questions</a>.</p>
+<p><b>What changes?</b> Each reviewer gets a different order, labelled A to E from first to last. When an answer moves, its letter changes.</p>
+<label for="track">Highlight</label> <select id="track"></select>
 <div id="grid"></div><p id="trace" aria-live="polite"></p>
-<div class="controls"><button class="outline" id="same" aria-pressed="false">Show everyone the same order</button><button id="mix">Shuffle again</button><button id="reset" class="outline">Reset</button></div></div>
+<div class="controls"><button class="outline" id="same" aria-pressed="false">Same order for all</button><button id="mix">Try a shuffle</button><button id="reset" class="outline">Reset to bakery order</button></div></div>
 <h3>What did the reviewers catch at the bakery?</h3>
-<p>The Expansionist saw a chance to win banquet orders and called the hotel deal a “low-cost option”. In the bakery discussion, Reviewer 1 read that answer last, as E. Reviewer 4 read it first, as A. Both questioned the cost of opening on Tuesday.</p>
+<p>Could breakfast orders lead to banquet orders? Possibly. But the Expansionist also called the deal a “low-cost option”. The bakery normally closes on Tuesdays. What would it cost to open?</p>
+<p>All five reviewers questioned the assumption that opening on Tuesday would be cheap. Four picked it as the weakest assumption in the five answers.</p>
 <p>Here’s how Reviewer 4 put it.</p>
 <blockquote>“The brief says Tuesday is normally closed and serving it requires firing the kitchen and bringing someone in; cost is unknown.”</blockquote>
 <p>And the third question brought out something else. The bakery runs a Saturday market stall from May to October. Would the hotel’s six months overlap with market season? Reviewer 4 suggested asking for the exact dates.</p></section>
