@@ -21,16 +21,25 @@ buttons('cards',lenses.map((v,i)=>'<span>0'+(i+1)+'</span>'+v[0]+'<small>'+v[1]+
 const [n,h,q,ex,p,line]=lenses[i];
 const name=n+(i===1?' Thinker':'');
 $('lens').innerHTML='<div class="lensIntro"><h3>The '+name+'</h3><p>'+lensDescriptions[i]+'</p></div><div class="snippet"><small>From the bakery question</small><p>“…'+line.replace('[','<mark>').replace(']','</mark>')+'…”</p></div><div class="angle"><h3>'+q+'</h3><p>'+ex+'</p><small>Try this viewpoint</small><div class="prompt"><div class="copytext">'+p+'</div><button class="copy">Copy this lens</button></div></div>'},2)
-const base=[1,3,0,2,4], orders=['12534','23145','34251','45312','51423'];let slots=base,same=true;
+const base=[1,3,0,2,4], orders=['12534','23145','34251','45312','51423'];let slots=base,same=false;
 lenses.forEach((v,i)=>$('track').add(new Option(v[0],i)));$('track').value='2';
 function show(){
 let rows=same?orders.map(()=>orders[0]):orders;
-$('same').textContent=same?'Rotate the answers':'Same order for everyone';$('same').setAttribute('aria-pressed',same);
-let pick=slots.indexOf(+$('track').value)+1;
-$('grid').innerHTML='<table><caption>First to last</caption><thead><tr><th>Reader</th>'+[...'ABCDE'].map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map((s,i)=>'<tr><th scope="row">Review '+(i+1)+'</th>'+[...s].map(n=>'<td class="'+(+n===pick?'hit':'')+'" aria-label="Answer '+n+' '+lenses[slots[n-1]][0]+'">'+n+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-$('trace').textContent=(same?'Same order. ':slots===base?'Bakery order. ':'Practice shuffle. ')+lenses[+$('track').value][0]+' · '+pick+' → '+rows.map(s=>'ABCDE'[s.indexOf(pick)]).join(', ')+(same?'. Every reviewer reads it in the same position.':'. Each position comes up once.')
+const selected=+$('track').value, pick=slots.indexOf(selected)+1;
+const positions=rows.map(row=>row.indexOf(String(pick)));
+const mode=same?'What if everyone saw the same order?':slots===base?'The bakery discussion':'Practice shuffle';
+$('same').textContent=same?'Show different orders':'Same order for all';
+$('same').setAttribute('aria-pressed',same);
+$('grid').innerHTML='<table><caption>'+mode+'</caption><thead><tr><th scope="col">Reviewer</th>'+
+  ['First','2nd','3rd','4th','Last'].map(pos=>'<th scope="col">'+pos+'</th>').join('')+
+  '</tr></thead><tbody>'+rows.map((row,i)=>'<tr><th scope="row">Reviewer '+(i+1)+'</th>'+
+    [...row].map((n,j)=>'<td'+(j===positions[i]?' class="hit"':'')+' aria-label="'+'ABCDE'[j]+', '+lenses[slots[n-1]][0]+'">'+'ABCDE'[j]+'</td>').join('')+
+  '</tr>').join('')+'</tbody></table>';
+const answer=selected===2?'the banquet idea':'the '+lenses[selected][0]+' answer';
+$('trace').textContent=same?'Everyone would read '+answer+' as '+'ABCDE'[positions[0]]+'.':
+  'Reviewer '+(positions.indexOf(4)+1)+(slots===base?' read ':' would read ')+answer+' last (E). Reviewer '+(positions.indexOf(0)+1)+(slots===base?' read it':' would read it')+' first (A).';
 }
-$('same').onclick=()=>{same=!same;show()};$('track').onchange=show;$('mix').onclick=()=>{same=false;let a;do{a=base.slice();for(let i=4;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a.indexOf(+$('track').value)===slots.indexOf(+$('track').value));slots=a;show()};$('reset').onclick=()=>{same=false;slots=base;show()};show();
+$('same').onclick=()=>{same=!same;show()};$('track').onchange=show;$('mix').onclick=()=>{same=false;let a;do{a=base.slice();for(let i=4;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a.indexOf(+$('track').value)===slots.indexOf(+$('track').value));slots=a;show()};$('reset').onclick=()=>{same=false;slots=base;$('track').value='2';show()};show();
 const topics=[
 ['Delivery','Test the route. Ask for 6:30–6:45 if necessary.','Could the counter helper or a courier deliver? Check idling and noise restrictions.','The lease names the alley. Investigate front-street loading or preparing the van elsewhere.'],
 ['Nadia','Have backup staffing in case she leaves.','A job application is no resignation. Plan for both outcomes and keep the details private.','Map all the shifts, deliveries and market duties with and without Nadia. The chair didn’t explicitly mention confidentiality.'],

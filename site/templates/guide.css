@@ -35,8 +35,15 @@ section .back{width:100%}
 #proof details>details{margin-left:16px}
 #proof .tag,#harness .tag,#setup .tag{margin-top:30px}
 #shuffle .note{margin:16px 0 0}
-#grid th:first-child{white-space:nowrap}
-@media(max-width:700px){.hero{padding:32px 0;gap:16px}.hero figure{width:min(80%,320px)}.hero .intro{font-size:21px;margin:18px 0}.letter div,.letter p{font-size:20px}figcaption{font-size:14px}.scheme div{gap:12px}#grid th:first-child{font-size:11px}}
+#grid th:first-child{white-space:nowrap;width:29%}
+#grid td.hit{background:var(--rust);color:white;border-color:var(--rust)}
+#grid td:not(.hit){color:#586863}
+#shuffle p{margin:0 0 14px}
+#shuffle label{font-size:13px;margin-right:6px}
+#shuffle select{margin:4px 0 14px}
+#grid table{margin-bottom:12px}
+#trace{font-weight:600}
+@media(max-width:700px){.hero{padding:32px 0;gap:16px}.hero figure{width:min(80%,320px)}.hero .intro{font-size:21px;margin:18px 0}.letter div,.letter p{font-size:20px}figcaption{font-size:14px}.scheme div{gap:12px}#grid th:first-child{font-size:12px}#grid td{padding:3px 0}}
 
 nav .brand[aria-current]{text-decoration:none} #shuffle button{font-size:14px;padding:11px 13px}#same[aria-pressed=true]{background:var(--gold)}
 .turn{border-left:3px solid var(--rust);margin:24px 0;padding:3px 0 0 22px}.turn p{font:23px/1.45 var(--serif);margin:10px 0 12px}.turn.response{background:var(--mint);padding:19px 22px 4px;border-color:var(--ink)}.turn.response small{color:var(--ink)}.turn summary{font-size:15px;padding:9px 0}.turn details{margin-bottom:6px}.turn .raw{max-height:none;border:1px solid var(--line);padding:18px;margin:0 0 12px}
